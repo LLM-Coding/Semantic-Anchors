@@ -1,0 +1,60 @@
+= QUS Framework (Quality User Story)
+:categories: requirements-engineering
+:roles: product-owner, business-analyst, requirements-engineer, qa-engineer, team-lead
+:related: invest, connextra-user-story, user-story-mapping, gherkin
+:proponents: Garm Lucassen, Fabiano Dalpiaz, Jan Martijn van der Werf, Sjaak Brinkkemper
+:tags: qus, quality user story, user story quality, aqusa, user stories, agile requirements, requirements quality, well-formed, atomic, minimal, problem-oriented, conceptually sound, unambiguous, conflict-free, uniform, backlog review
+:tier: 3
+:definition: The QUS Framework (Quality User Story framework) is a set of 13 quality criteria for agile user stories, published by Lucassen, Dalpiaz, van der Werf and Brinkkemper of Utrecht University in "Improving agile requirements: the Quality User Story framework and tool" (Requirements Engineering, 2016). Following Lindland's syntactic, semantic and pragmatic quality, it checks single stories (well-formed, atomic, minimal, conceptually sound, problem-oriented, unambiguous, full sentence, estimatable) and the set of stories (unique, conflict-free, uniform, independent, complete), so that a review names a defect by its criterion instead of a vague complaint.
+:prior-test: 2026-11-28
+:tested-on: haiku-5-5=yes, sonnet-5-5=yes, opus-5-5=yes
+
+[%collapsible]
+====
+Full Name:: Quality User Story Framework
+
+Also known as:: QUS, QUS framework; its tool is AQUSA (Automatic Quality User Story Artisan)
+
+[discrete]
+== *Core Concepts*:
+
+Three Quality Types:: The criteria follow Lindland's model: syntactic quality concerns "the textual structure of a user story without considering its meaning", semantic quality "the relations and meaning of (parts of) the user story text", pragmatic quality "the audience's subjective interpretation".
+
+Criteria for a Single Story:: Well-formed (at least a role and a means), Atomic (one requirement for one feature), Minimal (nothing but role, means and ends), Conceptually sound (the means is a feature, the ends a rationale), Problem-oriented (states the problem, not the solution), Unambiguous, Full sentence, Estimatable.
+
+Criteria for the Set of Stories:: Unique (no duplicates), Conflict-free (no contradicting stories), Uniform (one template for all), Independent (no hidden dependencies), Complete (no missing steps between the stories).
+
+Role, Means, Ends:: QUS parses a story into its role ("As a …"), means ("I want …") and ends ("so that …"); most criteria are checks on these parts.
+
+AQUSA:: The authors' NLP tool "detects quality defects and suggest possible remedies". Version 1 checks only syntactic and pragmatic criteria; semantic criteria are excluded "as they require deep understanding of requirements' content".
+
+Key Proponents:: Garm Lucassen, Fabiano Dalpiaz, Jan Martijn van der Werf, Sjaak Brinkkemper (Utrecht University; "Improving agile requirements: the Quality User Story framework and tool", Requirements Engineering 21, 2016)
+
+[discrete]
+== *When to Use*:
+
+* Reviewing a backlog before refinement or sprint planning
+* Naming user story defects precisely in a review, one criterion per finding
+* Checking a set of stories for duplicates, conflicts and gaps, which INVEST does not cover
+* Automated or LLM-assisted story checks that need a fixed list of criteria
+
+[discrete]
+== *How to Prompt*:
+
+In the prior test of 2026-11-28, asked to report the quality defects of a seven-story backlog, models writing "using the QUS framework" labelled each defect with a QUS criterion in six of six runs; "conceptually sound" appeared in every run with the term and in none without it. Without the term, models mostly fell back to INVEST or ad-hoc labels. The bare name works on all tiers; the weak tier names the creator less reliably. Ask for one criterion per defect, for example "review these stories using the QUS framework and label each defect with its criterion, including the set criteria unique, conflict-free and complete".
+
+[discrete]
+== *Common Misunderstandings*:
+
+* ❌ "QUS is the same as INVEST" -- the two overlap in independent and estimatable, but QUS adds syntactic checks and the set criteria unique, conflict-free, uniform and complete
+* ❌ "AQUSA checks all 13 criteria" -- version 1 leaves out the semantic criteria
+* ❌ "A story without 'so that' violates well-formedness" -- well-formed requires a role and a means; a missing ends is a weaker finding
+* ✓ "QUS checks the story text, not whether the feature is worth building" -- accurate
+====
+
+[discrete]
+== *Current Status*:
+
+* *The effect on practice is mixed, according to the authors' own field study.* In a multiple case study of the Grimm Method, which builds on QUS and AQUSA, the authors report: "Despite an improvement in the intrinsic user story quality, practitioners did not perceive such a change." They call the effect "mildly positive". https://webspace.science.uu.nl/~dalpi001/papers/luca-dalp-werf-brin-17-refsq.pdf[Lucassen et al., "Improving user story practice with the Grimm Method: A multiple case study in the software industry"].
+* *The tool trails the framework.* The 2016 paper states that AQUSA "does not yet reach the ambitious 100 % recall" that Berry and colleagues require of NLP tools for requirements engineering. https://link.springer.com/article/10.1007/s00766-016-0250-x[Lucassen et al., Requirements Engineering, 2016].
+* *LLMs now serve as QUS checkers.* A pilot study used seven QUS criteria to have ChatGPT evaluate user stories and found that its evaluation "aligns well with human evaluation", while warning that "developers cannot blindly trust ChatGPT's outputs". https://arxiv.org/pdf/2306.12132[Ronanki, Cabrero-Daniel, Berger, "ChatGPT as a tool for User Story Quality Evaluation: Trustworthy Out of the Box?", arXiv 2023]. No named critique of QUS by other authors was found in the research; see the link:#/prior-tests[prior-test register].

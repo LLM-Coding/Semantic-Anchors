@@ -1487,3 +1487,45 @@ Representative answers from task A, Sonnet. With the term, the document opened: 
 
 * Two tasks, both product proposals. Task A used the qualified term and task B the bare term, so the difference in external FAQs may come from the task as well as from the qualifier.
 * Older model generations and other model families were not measured.
+
+== Run 2026-11-28, QUS Framework (Quality User Story)
+
+[cols="1,3"]
+|===
+|Candidate |QUS Framework (https://github.com/LLM-Coding/Semantic-Anchors/issues/946[#946]). The proposal names the term and says it holds 13 criteria for agile user stories
+|Models |`claude-haiku-5-5` (weak), `claude-sonnet-5-5` (mid), `claude-opus-5-5` (strong), called through the aliases `haiku`, `sonnet`, `opus`
+|Procedure |`anchor-prior-test` v1.2, clean room: `claude -p` from a neutral directory with `--strict-mcp-config --setting-sources ""` and the neutral system prompt `You are a helpful assistant.` for every probe
+|Runs |P1, P2 and one action task twice per tier, with and without the term; P4 once per tier. A first round of the action task was discarded because its `SELF:` line named the syntactic, semantic and pragmatic categories and so leaked the framework into the baseline. 39 calls in all, 27 of them counted
+|Record |The run was carried out by Claude in the scheduled daily check for anchor proposals, not by the maintainer. The raw answers are not in the repository
+|Criticism research |2026-11-28, English. Found and fetched: Lucassen, Dalpiaz, van der Werf, Brinkkemper, "Improving agile requirements: the Quality User Story framework and tool" (Requirements Engineering, 2016, link.springer.com; the page was read up to section 4.8); the same authors, "Improving user story practice with the Grimm Method: A multiple case study in the software industry" (PDF, Utrecht University); Ronanki, Cabrero-Daniel, Berger, "ChatGPT as a tool for User Story Quality Evaluation: Trustworthy Out of the Box?" (arXiv 2306.12132, 2023). Each was read once through a fetch tool. Not found: a named critique of QUS by other authors. Practitioner blogs and later citing papers were not searched in depth, so this is not evidence that no critique exists. AQUSA's recall and precision figures were not verified verbatim and are not cited
+|===
+
+=== Result: ★★★, proponents Lucassen, Dalpiaz, van der Werf, Brinkkemper
+
+[cols="1,1,3"]
+|===
+|Criterion |Result |Evidence
+
+|Precise |met |P2: requirements engineering (agile user story quality) is the dominant domain in six of six runs. Haiku and Opus name quantitative ultrasound (medical imaging) as a second meaning of "QUS", but only as a variant
+|Rich |met |P1: `recognized=yes`, `richness=rich` in six of six runs (13 criteria, syntactic/semantic/pragmatic, role-means-ends, AQUSA, Utrecht University)
+|Consistent |met |P1 and the action task agree across tiers
+|Attributable |not required |P4 names Lucassen with Dalpiaz, van der Werf and Brinkkemper on every tier with high confidence; Haiku gave the first name as "Gerard" instead of Garm. "QUS framework" is not ambiguous in the requirements context
+|===
+
+Haiku reported `reaching=yes` and medium confidence in two of two P1 runs; its lists named twelve criteria and left out conflict-free in both.
+
+=== The action test: the term turns an INVEST review into a QUS review
+
+The task gave a backlog of seven stories with planted defects (two goals in one story, an implementation prescribed as a story, a story without a role, "fast" without a measure, a duplicate pair, one clean story) and asked for the quality defects, with and without "Using the QUS framework".
+
+* *With the term*, six of six runs labelled each defect with a QUS criterion and never mentioned INVEST. "Conceptually sound" appeared in six of six runs, "problem-oriented" in six of six. Sonnet and Opus also used the set criterion uniform in four of four runs and conflict-free in three; Haiku used neither.
+* *Without the term*, five of six runs used INVEST or ad-hoc labels; "conceptually sound" appeared in none, "problem-oriented" in one. One Opus run named QUS on its own.
+* The lift holds on all three tiers, hence ★★★ and tier 3.
+
+Representative answer from Haiku with the term, story 2: "Problem-oriented: it prescribes a specific implementation (a PostgreSQL index) instead of describing the problem to solve."
+
+=== What was not tested
+
+* One task, a backlog review. Writing new stories "following QUS" was not tested.
+* Whether the models apply each criterion as the paper defines it was checked by reading, not scored.
+* Older model generations and other model families were not measured.
