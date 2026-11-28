@@ -22,7 +22,7 @@ Three Quality Types:: The criteria follow Lindland's model: syntactic quality co
 
 Criteria for a Single Story:: Well-formed (at least a role and a means), Atomic (one requirement for one feature), Minimal (nothing but role, means and ends), Conceptually sound (the means is a feature, the ends a rationale), Problem-oriented (states the problem, not the solution), Unambiguous, Full sentence, Estimatable.
 
-Criteria for the Set of Stories:: Unique (no duplicates), Conflict-free (no contradicting stories), Uniform (one template for all), Independent (no hidden dependencies), Complete (no missing steps between the stories).
+Criteria for the Set of Stories:: Unique (no duplicates), Conflict-free (no contradicting stories), Uniform (one template for all), Independent (self-contained, with no inherent dependency on another story), Complete (implementing the set yields a feature-complete application, with no missing steps).
 
 Role, Means, Ends:: QUS parses a story into its role ("As a …"), means ("I want …") and ends ("so that …"); most criteria are checks on these parts.
 

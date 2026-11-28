@@ -22,7 +22,7 @@ Drei Qualitätsarten:: Die Kriterien folgen Lindlands Modell: Syntaktische Quali
 
 Kriterien für die einzelne Story:: Well-formed (mindestens Rolle und Mittel), Atomic (eine Anforderung für ein Feature), Minimal (nur Rolle, Mittel und Zweck), Conceptually sound (das Mittel ist ein Feature, der Zweck eine Begründung), Problem-oriented (nennt das Problem, nicht die Lösung), Unambiguous, Full sentence, Estimatable.
 
-Kriterien für die Menge der Stories:: Unique (keine Duplikate), Conflict-free (keine widersprüchlichen Stories), Uniform (eine Vorlage für alle), Independent (keine versteckten Abhängigkeiten), Complete (keine fehlenden Schritte zwischen den Stories).
+Kriterien für die Menge der Stories:: Unique (keine Duplikate), Conflict-free (keine widersprüchlichen Stories), Uniform (eine Vorlage für alle), Independent (in sich abgeschlossen, ohne inhärente Abhängigkeit von einer anderen Story), Complete (die Umsetzung der Menge ergibt eine funktionsvollständige Anwendung, ohne fehlende Schritte).
 
 Rolle, Mittel, Zweck:: QUS zerlegt eine Story in Rolle („As a …“), Mittel („I want …“) und Zweck („so that …“); die meisten Kriterien prüfen diese Teile.
 
