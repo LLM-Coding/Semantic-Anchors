@@ -1,0 +1,60 @@
+= QUS Framework (Quality User Story)
+:categories: requirements-engineering
+:roles: product-owner, business-analyst, requirements-engineer, qa-engineer, team-lead
+:related: invest, connextra-user-story, user-story-mapping, gherkin
+:proponents: Garm Lucassen, Fabiano Dalpiaz, Jan Martijn van der Werf, Sjaak Brinkkemper
+:tags: QUS, Quality User Story, User-Story-Qualität, AQUSA, User Stories, agile Anforderungen, Anforderungsqualität, well-formed, atomic, minimal, problem-oriented, conceptually sound, unambiguous, conflict-free, uniform, Backlog-Review
+:tier: 3
+:definition: Das QUS Framework (Quality User Story Framework) ist ein Satz von 13 Qualitätskriterien für agile User Stories, veröffentlicht von Lucassen, Dalpiaz, van der Werf und Brinkkemper (Universität Utrecht) in „Improving agile requirements: the Quality User Story framework and tool“ (Requirements Engineering, 2016). Nach Lindlands syntaktischer, semantischer und pragmatischer Qualität prüft es die einzelne Story (well-formed, atomic, minimal, conceptually sound, problem-oriented, unambiguous, full sentence, estimatable) und die Menge der Stories (unique, conflict-free, uniform, independent, complete), sodass ein Review jeden Mangel mit seinem Kriterium benennt statt mit einer vagen Klage.
+:prior-test: 2026-11-28
+:tested-on: haiku-5-5=yes, sonnet-5-5=yes, opus-5-5=yes
+
+[%collapsible]
+====
+Vollständiger Name:: Quality User Story Framework
+
+Auch bekannt als:: QUS, QUS Framework; sein Werkzeug heißt AQUSA (Automatic Quality User Story Artisan)
+
+[discrete]
+== *Kernkonzepte*:
+
+Drei Qualitätsarten:: Die Kriterien folgen Lindlands Modell: Syntaktische Qualität betrifft „the textual structure of a user story without considering its meaning“, semantische Qualität „the relations and meaning of (parts of) the user story text“, pragmatische Qualität „the audience's subjective interpretation“.
+
+Kriterien für die einzelne Story:: Well-formed (mindestens Rolle und Mittel), Atomic (eine Anforderung für ein Feature), Minimal (nur Rolle, Mittel und Zweck), Conceptually sound (das Mittel ist ein Feature, der Zweck eine Begründung), Problem-oriented (nennt das Problem, nicht die Lösung), Unambiguous, Full sentence, Estimatable.
+
+Kriterien für die Menge der Stories:: Unique (keine Duplikate), Conflict-free (keine widersprüchlichen Stories), Uniform (eine Vorlage für alle), Independent (in sich abgeschlossen, ohne inhärente Abhängigkeit von einer anderen Story), Complete (die Umsetzung der Menge ergibt eine funktionsvollständige Anwendung, ohne fehlende Schritte).
+
+Rolle, Mittel, Zweck:: QUS zerlegt eine Story in Rolle („As a …“), Mittel („I want …“) und Zweck („so that …“); die meisten Kriterien prüfen diese Teile.
+
+AQUSA:: Das NLP-Werkzeug der Autoren „detects quality defects and suggest possible remedies“. Version 1 prüft nur syntaktische und pragmatische Kriterien; die semantischen bleiben außen vor, „as they require deep understanding of requirements' content“.
+
+Hauptvertreter:: Garm Lucassen, Fabiano Dalpiaz, Jan Martijn van der Werf, Sjaak Brinkkemper (Universität Utrecht; „Improving agile requirements: the Quality User Story framework and tool“, Requirements Engineering 21, 2016)
+
+[discrete]
+== *Wann verwenden*:
+
+* Ein Backlog vor dem Refinement oder der Sprint-Planung prüfen
+* Mängel an User Stories im Review genau benennen, ein Kriterium pro Befund
+* Eine Menge von Stories auf Duplikate, Widersprüche und Lücken prüfen, die INVEST nicht abdeckt
+* Automatische oder LLM-gestützte Story-Prüfungen, die eine feste Kriterienliste brauchen
+
+[discrete]
+== *Wie prompten*:
+
+Im Prior-Test vom 28.11.2026 sollten Modelle die Qualitätsmängel eines Backlogs mit sieben Stories nennen. Mit „using the QUS framework“ versahen sie in sechs von sechs Läufen jeden Mangel mit einem QUS-Kriterium; „conceptually sound“ erschien in jedem Lauf mit dem Begriff und in keinem ohne ihn. Ohne den Begriff griffen die Modelle meist auf INVEST oder eigene Bezeichnungen zurück. Der bloße Name wirkt auf allen Stufen; das schwache Modell nennt den Urheber weniger zuverlässig. Verlangen Sie ein Kriterium pro Mangel, etwa „review these stories using the QUS framework and label each defect with its criterion, including the set criteria unique, conflict-free and complete“.
+
+[discrete]
+== *Häufige Missverständnisse*:
+
+* ❌ „QUS ist dasselbe wie INVEST“ -- beide überschneiden sich bei independent und estimatable, doch QUS ergänzt syntaktische Prüfungen und die Mengenkriterien unique, conflict-free, uniform und complete
+* ❌ „AQUSA prüft alle 13 Kriterien“ -- Version 1 lässt die semantischen Kriterien aus
+* ❌ „Eine Story ohne ‚so that‘ verletzt well-formed“ -- well-formed verlangt Rolle und Mittel; ein fehlender Zweck ist ein schwächerer Befund
+* ✓ „QUS prüft den Text der Story, nicht, ob sich das Feature lohnt“ -- zutreffend
+====
+
+[discrete]
+== *Aktueller Stand*:
+
+* *Die Wirkung in der Praxis ist gemischt, nach der Feldstudie der Autoren selbst.* In einer Mehrfach-Fallstudie zur Grimm-Methode, die auf QUS und AQUSA aufbaut, berichten die Autoren: „Despite an improvement in the intrinsic user story quality, practitioners did not perceive such a change.“ Sie nennen den Effekt „mildly positive“. https://webspace.science.uu.nl/~dalpi001/papers/luca-dalp-werf-brin-17-refsq.pdf[Lucassen et al., „Improving user story practice with the Grimm Method: A multiple case study in the software industry“].
+* *Das Werkzeug bleibt hinter dem Framework zurück.* Das Paper von 2016 hält fest, dass AQUSA „does not yet reach the ambitious 100 % recall“, den Berry und Kollegen von NLP-Werkzeugen für das Requirements Engineering verlangen. https://link.springer.com/article/10.1007/s00766-016-0250-x[Lucassen et al., Requirements Engineering, 2016].
+* *LLMs dienen heute als QUS-Prüfer.* Eine Pilotstudie ließ ChatGPT User Stories nach sieben QUS-Kriterien bewerten; die Bewertung „aligns well with human evaluation“, doch „developers cannot blindly trust ChatGPT's outputs“. https://arxiv.org/pdf/2306.12132[Ronanki, Cabrero-Daniel, Berger, „ChatGPT as a tool for User Story Quality Evaluation: Trustworthy Out of the Box?“, arXiv 2023]. Eine benannte Kritik an QUS durch andere Autoren fand die Recherche nicht; siehe das link:#/prior-tests[Prior-Test-Register].

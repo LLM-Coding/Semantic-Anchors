@@ -724,6 +724,11 @@ Source: https://github.com/LLM-Coding/Semantic-Anchors
 - **Proponents:** Bill Wake
 - **Core:** Independent, Negotiable, Valuable, Estimable, Small, Testable — criteria for well-formed user stories
 
+### QUS Framework (Quality User Story)
+- **Also known as:** QUS; tool: AQUSA
+- **Proponents:** Garm Lucassen, Fabiano Dalpiaz, Jan Martijn van der Werf, Sjaak Brinkkemper (Requirements Engineering, 2016)
+- **Core:** 13 user story quality criteria after Lindland's syntactic, semantic and pragmatic quality. Single story: well-formed, atomic, minimal, conceptually sound, problem-oriented, unambiguous, full sentence, estimatable. Set of stories: unique, conflict-free, uniform, independent, complete. Stories parsed into role, means, ends. Unlike INVEST it checks the set for duplicates, conflicts and gaps (complete = the set yields a feature-complete application). Ask for one criterion per defect ("review using the QUS framework, label each defect with its criterion")
+
 ### PRD
 - **Also known as:** Product Requirements Document, Product Spec, Feature Spec
 - **Proponents:** Marty Cagan, Roman Pichler

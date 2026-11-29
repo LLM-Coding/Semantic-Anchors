@@ -2,6 +2,14 @@
 
 A chronological record of all semantic anchors added to the catalog. Community contributors are credited with thanks.
 
+== 2026-11-28
+
+*New anchor -- QUS Framework (Quality User Story):*
+
+* *link:#/anchor/qus-framework[QUS Framework]* (Lucassen, Dalpiaz, van der Werf, Brinkkemper, 2016) -- https://github.com/LLM-Coding/Semantic-Anchors/issues/946[#946]: 13 quality criteria for agile user stories, for the single story and for the set. Asked to review a seven-story backlog, models labelled every defect with a QUS criterion in six of six runs with the term; without it, five of six runs fell back to INVEST or ad-hoc labels; one Opus run named QUS on its own. Tier ★★★. Proposed by https://github.com/TomTom101[@TomTom101] in https://github.com/LLM-Coding/Semantic-Anchors/issues/946[#946] -- thank you.
+
+Full detail in the link:#/prior-tests[prior-test register], run 2026-11-28, QUS Framework.
+
 == 2026-11-27
 
 *New anchor -- OSCAL (Open Security Controls Assessment Language):*

@@ -1487,3 +1487,45 @@ Typische Antworten aus Aufgabe A, Sonnet. Mit dem Begriff begann das Dokument: �
 
 * Zwei Aufgaben, beide Produktvorschläge. Aufgabe A nutzte den qualifizierten, Aufgabe B den bloßen Begriff; der Unterschied bei den externen FAQs kann daher von der Aufgabe wie vom Zusatz kommen.
 * Ältere Modellgenerationen und andere Modellfamilien wurden nicht gemessen.
+
+== Lauf vom 28.11.2026, QUS Framework (Quality User Story)
+
+[cols="1,3"]
+|===
+|Kandidat |QUS Framework (https://github.com/LLM-Coding/Semantic-Anchors/issues/946[#946]). Der Vorschlag nennt den Begriff und sagt, er umfasse 13 Kriterien für agile User Stories
+|Modelle |`claude-haiku-5-5` (schwach), `claude-sonnet-5-5` (mittel), `claude-opus-5-5` (stark), aufgerufen über die Aliasse `haiku`, `sonnet`, `opus`
+|Verfahren |`anchor-prior-test` v1.2, Reinraum: `claude -p` aus einem neutralen Verzeichnis mit `--strict-mcp-config --setting-sources ""` und dem neutralen System-Prompt `You are a helpful assistant.` für jede Probe
+|Läufe |P1, P2 und eine Aktionsaufgabe zweimal pro Stufe, mit und ohne Begriff; P4 einmal pro Stufe. Eine erste Runde der Aktionsaufgabe wurde verworfen, weil ihre `SELF:`-Zeile die Kategorien syntaktisch, semantisch und pragmatisch nannte und so das Framework in die Vergleichsläufe trug. 39 Aufrufe insgesamt, 27 davon gewertet
+|Nachweis |Den Lauf hat Claude im geplanten täglichen Check auf Anchor-Vorschläge durchgeführt, nicht der Maintainer. Die Rohantworten liegen nicht im Repository
+|Kritik-Recherche |28.11.2026, Englisch. Gefunden und abgerufen: Lucassen, Dalpiaz, van der Werf, Brinkkemper, „Improving agile requirements: the Quality User Story framework and tool“ (Requirements Engineering, 2016, link.springer.com; gelesen bis Abschnitt 4.8); dieselben Autoren, „Improving user story practice with the Grimm Method: A multiple case study in the software industry“ (PDF, Universität Utrecht); Ronanki, Cabrero-Daniel, Berger, „ChatGPT as a tool for User Story Quality Evaluation: Trustworthy Out of the Box?“ (arXiv 2306.12132, 2023). Jede Quelle wurde einmal über ein Fetch-Werkzeug gelesen. Nicht gefunden: eine benannte Kritik an QUS durch andere Autoren. Praxisblogs und spätere zitierende Arbeiten wurden nicht gründlich durchsucht; das ist also kein Beleg, dass keine Kritik existiert. Die Recall- und Precision-Werte von AQUSA wurden nicht wörtlich geprüft und werden nicht zitiert
+|===
+
+=== Ergebnis: ★★★, Proponenten Lucassen, Dalpiaz, van der Werf, Brinkkemper
+
+[cols="1,1,3"]
+|===
+|Kriterium |Ergebnis |Beleg
+
+|Precise |erfüllt |P2: Requirements Engineering (Qualität agiler User Stories) ist in sechs von sechs Läufen das vorherrschende Feld. Haiku und Opus nennen quantitativen Ultraschall (medizinische Bildgebung) als zweite Bedeutung von „QUS“, aber nur als Variante
+|Rich |erfüllt |P1: `recognized=yes`, `richness=rich` in sechs von sechs Läufen (13 Kriterien, syntaktisch/semantisch/pragmatisch, Rolle-Mittel-Zweck, AQUSA, Universität Utrecht)
+|Consistent |erfüllt |P1 und die Aktionsaufgabe stimmen über die Stufen überein
+|Attributable |nicht nötig |P4 nennt auf jeder Stufe Lucassen mit Dalpiaz, van der Werf und Brinkkemper, mit hoher Sicherheit; Haiku gab den Vornamen als „Gerard“ statt Garm an. „QUS Framework“ ist im Kontext des Requirements Engineering nicht mehrdeutig
+|===
+
+Haiku meldete in zwei von zwei P1-Läufen `reaching=yes` und mittlere Sicherheit; seine Listen nannten zwölf Kriterien und ließen beide Male conflict-free aus.
+
+=== Der Aktionstest: Der Begriff macht aus einem INVEST-Review ein QUS-Review
+
+Die Aufgabe gab ein Backlog mit sieben Stories und eingebauten Mängeln vor (zwei Ziele in einer Story, eine als Story verkleidete Implementierung, eine Story ohne Rolle, „fast“ ohne Maß, ein Duplikatpaar, eine saubere Story) und fragte nach den Qualitätsmängeln, mit und ohne „Using the QUS framework“.
+
+* *Mit dem Begriff* versahen sechs von sechs Läufen jeden Mangel mit einem QUS-Kriterium und erwähnten INVEST nie. „Conceptually sound“ erschien in sechs von sechs Läufen, „problem-oriented“ in sechs von sechs. Sonnet und Opus nutzten auch das Mengenkriterium uniform in vier von vier Läufen und conflict-free in dreien; Haiku keines von beiden.
+* *Ohne den Begriff* nutzten fünf von sechs Läufen INVEST oder eigene Bezeichnungen; „conceptually sound“ erschien in keinem, „problem-oriented“ in einem. Ein Opus-Lauf nannte QUS von sich aus.
+* Der Gewinn hält auf allen drei Stufen, daher ★★★ und Tier 3.
+
+Typische Antwort von Haiku mit dem Begriff, Story 2: „Problem-oriented: it prescribes a specific implementation (a PostgreSQL index) instead of describing the problem to solve.“
+
+=== Was nicht getestet wurde
+
+* Eine Aufgabe, ein Backlog-Review. Das Schreiben neuer Stories „nach QUS“ wurde nicht getestet.
+* Ob die Modelle jedes Kriterium so anwenden, wie das Paper es definiert, wurde gelesen, nicht bewertet.
+* Ältere Modellgenerationen und andere Modellfamilien wurden nicht gemessen.
