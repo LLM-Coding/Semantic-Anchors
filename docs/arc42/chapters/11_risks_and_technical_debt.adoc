@@ -9,10 +9,10 @@
 
 |**R-01**
 |Bundle-Size zu groß
-|Niedrig
 |Mittel
-|asciidoctor.js könnte den Load auf Mobile verlangsamen. Seit dem Wechsel auf `@asciidoctor/core` 4 (#953) ist der Chunk `asciidoctor-core` rund 106 KB gzip groß, etwa halb so groß wie mit Version 3 (ECharts wurde durch Card Grid ersetzt und entfernt)
-|Eigener Chunk, erst beim Öffnen des Anker-Modals geladen; Doku-Seiten und Anker-Seiten werden zur Build-Zeit vorgerendert und brauchen ihn nicht
+|Mittel
+|asciidoctor.js könnte den Load auf Mobile verlangsamen. Seit dem Wechsel auf `@asciidoctor/core` 4 (#953) ist der Vite-Chunk `asciidoctor-core` rund 106 KB gzip groß (gemessen am Produktions-Build in #956); das minifizierte Browser-Bundle von Version 3 hatte 202 KB gzip (ECharts wurde durch Card Grid ersetzt und entfernt)
+|Eigener Chunk, den nur das Anker-Modal ausführt (auch beim direkten Aufruf von `/anchor/<id>`, wo der Router das Modal öffnet); das vorgerenderte HTML braucht ihn nicht. Offen: Der Build trägt den Chunk als `modulepreload` in jede Seite ein, sodass jeder Seitenaufruf ihn herunterlädt
 
 |**R-02**
 |SEO-Probleme (Client-Side Rendering)

@@ -310,15 +310,15 @@ AsciiDoc wird an zwei Stellen in HTML umgewandelt, beide mit `@asciidoctor/core`
 
 **Build-Zeit (`scripts/render-docs.js`):**
 
-* Rendert alle Doku-Seiten und jedes Anker-Fragment (EN und DE) vorab nach `website/public/docs/`
+* Rendert eine im Skript fest eingetragene Liste von Doku-Seiten (z. B. About, Changelog, Leitfäden; die arc42-Dokumente gehören nicht dazu) und jedes Anker-Fragment (EN und DE) vorab nach `website/public/docs/`; `CONTRIBUTING.html` und `CONTRIBUTING.de.html` landen in `website/public/`
 * Optionen: `safe: 'safe'` (löst `include::` auf), `showtitle`, `sectanchors`, `idprefix: ''`, `idseparator: '-'`
-* Schreibt ein Inhaltsverzeichnis als eigene Datei `<name>.toc.html` daneben
-* Der Browser braucht für diese Seiten kein Asciidoctor
+* Enthält das gerenderte Dokument ein Inhaltsverzeichnis, schreibt es dieses als eigene Datei `<name>.toc.html` daneben; sonst löscht es eine vorhandene `<name>.toc.html`
+* Das vorgerenderte HTML braucht im Browser kein Asciidoctor
 
 **Laufzeit (`website/src/components/anchor-modal.js`):**
 
 * Rendert nur den Anker, den das Modal gerade zeigt
-* Lädt `@asciidoctor/core` erst beim ersten Öffnen per dynamischem `import()`; Vite legt es in einen eigenen Chunk `asciidoctor-core` (`website/vite.config.js`)
+* Führt `@asciidoctor/core` erst beim ersten Öffnen per dynamischem `import()` aus; Vite legt es in einen eigenen Chunk `asciidoctor-core` (`website/vite.config.js`). Der Build trägt diesen Chunk aber als `modulepreload` in jede HTML-Seite ein, der Browser lädt ihn also bei jedem Seitenaufruf herunter
 * Optionen: `safe: 'secure'` (keine `include::`, kein Dateizugriff), `showtitle`, `sectanchors`
 * Kein Cache für gerendertes HTML; nur das geladene Modul wird wiederverwendet
 
