@@ -19,7 +19,7 @@
 
 const fs = require('fs')
 const path = require('path')
-const Asciidoctor = require('@asciidoctor/core')
+const { loadFile } = require('@asciidoctor/core')
 const { getAnchorDefinition } = require('./lib/anchor-definition')
 const { injectByline } = require('./lib/byline')
 const { lazyImages } = require('./lib/lazy-images')
@@ -27,7 +27,6 @@ const { hideSectionAnchors } = require('./lib/section-anchors')
 const { exampleImageHtml, exampleImageFor } = require('./lib/example-image')
 const { rewriteAnchorXrefs } = require('./lib/anchor-xrefs')
 
-const asciidoctor = Asciidoctor()
 const ROOT = path.join(__dirname, '..')
 
 /** Minimal HTML escape for text injected into rendered fragments. */
@@ -118,7 +117,7 @@ function rewriteLegacyHashLinks(html) {
   return html.replace(/href="#\//g, 'href="/Semantic-Anchors/')
 }
 
-function renderFile(
+async function renderFile(
   srcPath,
   destPath,
   quiet = false,
@@ -131,12 +130,12 @@ function renderFile(
     fs.mkdirSync(path.dirname(destPath), { recursive: true })
     // loadFile (not convertFile) so we can read the document header metadata
     // (author, revision date) that embedded-mode rendering otherwise drops.
-    const doc = asciidoctor.loadFile(srcPath, OPTS)
-    // getAuthor()/getRevisionDate() return a truthy Opal object that stringifies
-    // to '' when the source has no author/date, so normalize to trimmed strings.
+    const doc = await loadFile(srcPath, OPTS)
+    // getAuthor()/getRevisionDate() return null when the source has no
+    // author/date, so normalize to trimmed strings.
     const author = String(doc.getAuthor() || '').trim()
     const revdate = String(doc.getRevisionDate() || '').trim()
-    const html = hideSectionAnchors(injectByline(String(doc.convert()), author, revdate))
+    const html = hideSectionAnchors(injectByline(String(await doc.convert()), author, revdate))
     const { toc, body } = extractToc(transform(rewriteLegacyHashLinks(html)))
     fs.writeFileSync(destPath, prependHtml + body + appendHtml(doc), 'utf-8')
     if (!quiet) console.log(`Rendered: ${path.relative(ROOT, destPath)}`)
@@ -153,189 +152,212 @@ function renderFile(
   }
 }
 
-const WEB_DOCS = path.join(ROOT, 'website/public/docs')
-const WEB_PUBLIC = path.join(ROOT, 'website/public')
+async function main() {
+  const WEB_DOCS = path.join(ROOT, 'website/public/docs')
+  const WEB_PUBLIC = path.join(ROOT, 'website/public')
 
-renderFile(path.join(ROOT, 'docs/about.adoc'), path.join(WEB_DOCS, 'about.html'))
-renderFile(path.join(ROOT, 'docs/about.de.adoc'), path.join(WEB_DOCS, 'about.de.html'))
+  await renderFile(path.join(ROOT, 'docs/about.adoc'), path.join(WEB_DOCS, 'about.html'))
+  await renderFile(path.join(ROOT, 'docs/about.de.adoc'), path.join(WEB_DOCS, 'about.de.html'))
 
-renderFile(path.join(ROOT, 'CONTRIBUTING.adoc'), path.join(WEB_PUBLIC, 'CONTRIBUTING.html'))
-// The German CONTRIBUTING source is docs/CONTRIBUTING.de.adoc — the file
-// contributors actually maintain. It is the translation counterpart of the
-// root CONTRIBUTING.adoc, so both sources sit next to their siblings in the
-// repo rather than in the build output directory.
-renderFile(
-  path.join(ROOT, 'docs/CONTRIBUTING.de.adoc'),
-  path.join(WEB_PUBLIC, 'CONTRIBUTING.de.html')
-)
-
-renderFile(path.join(ROOT, 'docs/changelog.adoc'), path.join(WEB_DOCS, 'changelog.html'))
-
-renderFile(path.join(ROOT, 'docs/agentskill.adoc'), path.join(WEB_DOCS, 'agentskill.html'))
-renderFile(path.join(ROOT, 'docs/agentskill.de.adoc'), path.join(WEB_DOCS, 'agentskill.de.html'))
-
-renderFile(
-  path.join(ROOT, 'docs/rejected-proposals.adoc'),
-  path.join(WEB_DOCS, 'rejected-proposals.html')
-)
-renderFile(
-  path.join(ROOT, 'docs/rejected-proposals.de.adoc'),
-  path.join(WEB_DOCS, 'rejected-proposals.de.html')
-)
-
-// all-anchors.adoc uses include:: directives — resolved automatically in Node.js
-renderFile(path.join(ROOT, 'docs/all-anchors.adoc'), path.join(WEB_DOCS, 'all-anchors.html'))
-
-renderFile(
-  path.join(ROOT, 'docs/spec-driven-workflow.adoc'),
-  path.join(WEB_DOCS, 'spec-driven-workflow.html')
-)
-
-renderFile(
-  path.join(ROOT, 'docs/brownfield-workflow.adoc'),
-  path.join(WEB_DOCS, 'brownfield-workflow.html')
-)
-renderFile(
-  path.join(ROOT, 'docs/brownfield-workflow.de.adoc'),
-  path.join(WEB_DOCS, 'brownfield-workflow.de.html')
-)
-
-renderFile(
-  path.join(ROOT, 'docs/brownfield-experiment-report.adoc'),
-  path.join(WEB_DOCS, 'brownfield-experiment-report.html')
-)
-
-renderFile(
-  path.join(ROOT, 'docs/brownfield-fair-comparison.adoc'),
-  path.join(WEB_DOCS, 'brownfield-fair-comparison.html')
-)
-
-renderFile(
-  path.join(ROOT, 'docs/socratic-recovery-skill.adoc'),
-  path.join(WEB_DOCS, 'socratic-recovery-skill.html')
-)
-
-renderFile(
-  path.join(ROOT, 'docs/arc42-documentation-skill.adoc'),
-  path.join(WEB_DOCS, 'arc42-documentation-skill.html')
-)
-renderFile(
-  path.join(ROOT, 'docs/arc42-documentation-skill.de.adoc'),
-  path.join(WEB_DOCS, 'arc42-documentation-skill.de.html')
-)
-
-renderFile(
-  path.join(ROOT, 'docs/anchor-prior-test.adoc'),
-  path.join(WEB_DOCS, 'anchor-prior-test.html')
-)
-renderFile(
-  path.join(ROOT, 'docs/anchor-prior-test.de.adoc'),
-  path.join(WEB_DOCS, 'anchor-prior-test.de.html')
-)
-
-renderFile(path.join(ROOT, 'docs/prior-tests.adoc'), path.join(WEB_DOCS, 'prior-tests.html'))
-renderFile(path.join(ROOT, 'docs/prior-tests.de.adoc'), path.join(WEB_DOCS, 'prior-tests.de.html'))
-
-renderFile(
-  path.join(ROOT, 'docs/harness-inventory.adoc'),
-  path.join(WEB_DOCS, 'harness-inventory.html')
-)
-
-renderFile(
-  path.join(ROOT, 'docs/training-data-vs-practice.adoc'),
-  path.join(WEB_DOCS, 'training-data-vs-practice.html')
-)
-// Article (#867)
-renderFile(
-  path.join(ROOT, 'docs/prompting-ux-design.adoc'),
-  path.join(WEB_DOCS, 'prompting-ux-design.html')
-)
-renderFile(
-  path.join(ROOT, 'docs/prompting-ux-design.de.adoc'),
-  path.join(WEB_DOCS, 'prompting-ux-design.de.html')
-)
-// Generated by scripts/generate-style-gallery.js (#872)
-renderFile(
-  path.join(ROOT, 'docs/style-gallery.adoc'),
-  path.join(WEB_DOCS, 'style-gallery.html'),
-  false,
-  '',
-  lazyImages
-)
-renderFile(
-  path.join(ROOT, 'docs/style-gallery.de.adoc'),
-  path.join(WEB_DOCS, 'style-gallery.de.html'),
-  false,
-  '',
-  lazyImages
-)
-renderFile(
-  path.join(ROOT, 'docs/socratic-recovery-skill.de.adoc'),
-  path.join(WEB_DOCS, 'socratic-recovery-skill.de.html')
-)
-
-renderFile(
-  path.join(ROOT, 'docs/anchor-evaluations.adoc'),
-  path.join(WEB_DOCS, 'anchor-evaluations.html')
-)
-renderFile(
-  path.join(ROOT, 'docs/spec-driven-workflow.de.adoc'),
-  path.join(WEB_DOCS, 'spec-driven-workflow.de.html')
-)
-
-// Render every anchor (EN + DE) to its own fragment for the pre-rendered
-// /anchor/<id> and /de/anchor/<id> pages (#597). ~315 small documents;
-// logged as a single summary line to keep the build output readable.
-const ANCHORS_SRC = path.join(ROOT, 'docs/anchors')
-const ANCHORS_OUT = path.join(WEB_DOCS, 'anchors')
-const anchorSources = fs
-  .readdirSync(ANCHORS_SRC)
-  .filter((f) => f.endsWith('.adoc') && !f.startsWith('_'))
-const anchorIds = new Set(
-  anchorSources.filter((f) => !f.endsWith('.de.adoc')).map((f) => f.replace(/\.adoc$/, ''))
-)
-const germanIds = new Set(
-  anchorSources.filter((f) => f.endsWith('.de.adoc')).map((f) => f.replace(/\.de\.adoc$/, ''))
-)
-let anchorFragments = 0
-for (const file of fs.readdirSync(ANCHORS_SRC).sort()) {
-  if (!file.endsWith('.adoc')) continue
-  // Cross-references <<id,text>> point at the pre-rendered anchor pages (#860).
-  const lang = file.endsWith('.de.adoc') ? 'de' : 'en'
-  renderFile(
-    path.join(ANCHORS_SRC, file),
-    path.join(ANCHORS_OUT, file.replace(/\.adoc$/, '.html')),
-    true,
-    answerBlockHtml(`docs/anchors/${file}`),
-    (html) => rewriteAnchorXrefs(html, { lang, anchorIds, germanIds }),
-    // Example image below the anchor text, like in the modal; '' without one.
-    // The file name comes from the English anchor (validated by extract-metadata).
-    (doc) =>
-      exampleImageHtml(
-        exampleImageFor(path.join(ANCHORS_SRC, file)),
-        String(doc.getDocumentTitle({ sanitize: true }) || ''),
-        lang
-      )
+  await renderFile(path.join(ROOT, 'CONTRIBUTING.adoc'), path.join(WEB_PUBLIC, 'CONTRIBUTING.html'))
+  // The German CONTRIBUTING source is docs/CONTRIBUTING.de.adoc — the file
+  // contributors actually maintain. It is the translation counterpart of the
+  // root CONTRIBUTING.adoc, so both sources sit next to their siblings in the
+  // repo rather than in the build output directory.
+  await renderFile(
+    path.join(ROOT, 'docs/CONTRIBUTING.de.adoc'),
+    path.join(WEB_PUBLIC, 'CONTRIBUTING.de.html')
   )
-  anchorFragments++
-}
-console.log(`Rendered: ${anchorFragments} anchor fragments to website/public/docs/anchors/`)
 
-// Render contracts page from JSON
-require('./render-contracts.js')
+  await renderFile(path.join(ROOT, 'docs/changelog.adoc'), path.join(WEB_DOCS, 'changelog.html'))
 
-// Copy evaluation report (self-contained HTML)
-const evalReport = path.join(ROOT, 'evaluations/report.html')
-if (fs.existsSync(evalReport)) {
-  fs.copyFileSync(evalReport, path.join(WEB_PUBLIC, 'evaluation-report.html'))
-  console.log(`Copied: ${path.relative(ROOT, path.join(WEB_PUBLIC, 'evaluation-report.html'))}`)
-}
+  await renderFile(path.join(ROOT, 'docs/agentskill.adoc'), path.join(WEB_DOCS, 'agentskill.html'))
+  await renderFile(
+    path.join(ROOT, 'docs/agentskill.de.adoc'),
+    path.join(WEB_DOCS, 'agentskill.de.html')
+  )
 
-// Copy diagrams referenced by the docs
-for (const diagram of ['workflow-diagram.svg', 'landmark-regions.svg', 'landmark-regions.de.svg']) {
-  const source = path.join(ROOT, 'docs', diagram)
-  if (fs.existsSync(source)) {
-    fs.copyFileSync(source, path.join(WEB_DOCS, diagram))
-    console.log(`Copied: ${path.relative(ROOT, path.join(WEB_DOCS, diagram))}`)
+  await renderFile(
+    path.join(ROOT, 'docs/rejected-proposals.adoc'),
+    path.join(WEB_DOCS, 'rejected-proposals.html')
+  )
+  await renderFile(
+    path.join(ROOT, 'docs/rejected-proposals.de.adoc'),
+    path.join(WEB_DOCS, 'rejected-proposals.de.html')
+  )
+
+  // all-anchors.adoc uses include:: directives — resolved automatically in Node.js
+  await renderFile(
+    path.join(ROOT, 'docs/all-anchors.adoc'),
+    path.join(WEB_DOCS, 'all-anchors.html')
+  )
+
+  await renderFile(
+    path.join(ROOT, 'docs/spec-driven-workflow.adoc'),
+    path.join(WEB_DOCS, 'spec-driven-workflow.html')
+  )
+
+  await renderFile(
+    path.join(ROOT, 'docs/brownfield-workflow.adoc'),
+    path.join(WEB_DOCS, 'brownfield-workflow.html')
+  )
+  await renderFile(
+    path.join(ROOT, 'docs/brownfield-workflow.de.adoc'),
+    path.join(WEB_DOCS, 'brownfield-workflow.de.html')
+  )
+
+  await renderFile(
+    path.join(ROOT, 'docs/brownfield-experiment-report.adoc'),
+    path.join(WEB_DOCS, 'brownfield-experiment-report.html')
+  )
+
+  await renderFile(
+    path.join(ROOT, 'docs/brownfield-fair-comparison.adoc'),
+    path.join(WEB_DOCS, 'brownfield-fair-comparison.html')
+  )
+
+  await renderFile(
+    path.join(ROOT, 'docs/socratic-recovery-skill.adoc'),
+    path.join(WEB_DOCS, 'socratic-recovery-skill.html')
+  )
+
+  await renderFile(
+    path.join(ROOT, 'docs/arc42-documentation-skill.adoc'),
+    path.join(WEB_DOCS, 'arc42-documentation-skill.html')
+  )
+  await renderFile(
+    path.join(ROOT, 'docs/arc42-documentation-skill.de.adoc'),
+    path.join(WEB_DOCS, 'arc42-documentation-skill.de.html')
+  )
+
+  await renderFile(
+    path.join(ROOT, 'docs/anchor-prior-test.adoc'),
+    path.join(WEB_DOCS, 'anchor-prior-test.html')
+  )
+  await renderFile(
+    path.join(ROOT, 'docs/anchor-prior-test.de.adoc'),
+    path.join(WEB_DOCS, 'anchor-prior-test.de.html')
+  )
+
+  await renderFile(
+    path.join(ROOT, 'docs/prior-tests.adoc'),
+    path.join(WEB_DOCS, 'prior-tests.html')
+  )
+  await renderFile(
+    path.join(ROOT, 'docs/prior-tests.de.adoc'),
+    path.join(WEB_DOCS, 'prior-tests.de.html')
+  )
+
+  await renderFile(
+    path.join(ROOT, 'docs/harness-inventory.adoc'),
+    path.join(WEB_DOCS, 'harness-inventory.html')
+  )
+
+  await renderFile(
+    path.join(ROOT, 'docs/training-data-vs-practice.adoc'),
+    path.join(WEB_DOCS, 'training-data-vs-practice.html')
+  )
+  // Article (#867)
+  await renderFile(
+    path.join(ROOT, 'docs/prompting-ux-design.adoc'),
+    path.join(WEB_DOCS, 'prompting-ux-design.html')
+  )
+  await renderFile(
+    path.join(ROOT, 'docs/prompting-ux-design.de.adoc'),
+    path.join(WEB_DOCS, 'prompting-ux-design.de.html')
+  )
+  // Generated by scripts/generate-style-gallery.js (#872)
+  await renderFile(
+    path.join(ROOT, 'docs/style-gallery.adoc'),
+    path.join(WEB_DOCS, 'style-gallery.html'),
+    false,
+    '',
+    lazyImages
+  )
+  await renderFile(
+    path.join(ROOT, 'docs/style-gallery.de.adoc'),
+    path.join(WEB_DOCS, 'style-gallery.de.html'),
+    false,
+    '',
+    lazyImages
+  )
+  await renderFile(
+    path.join(ROOT, 'docs/socratic-recovery-skill.de.adoc'),
+    path.join(WEB_DOCS, 'socratic-recovery-skill.de.html')
+  )
+
+  await renderFile(
+    path.join(ROOT, 'docs/anchor-evaluations.adoc'),
+    path.join(WEB_DOCS, 'anchor-evaluations.html')
+  )
+  await renderFile(
+    path.join(ROOT, 'docs/spec-driven-workflow.de.adoc'),
+    path.join(WEB_DOCS, 'spec-driven-workflow.de.html')
+  )
+
+  // Render every anchor (EN + DE) to its own fragment for the pre-rendered
+  // /anchor/<id> and /de/anchor/<id> pages (#597). ~315 small documents;
+  // logged as a single summary line to keep the build output readable.
+  const ANCHORS_SRC = path.join(ROOT, 'docs/anchors')
+  const ANCHORS_OUT = path.join(WEB_DOCS, 'anchors')
+  const anchorSources = fs
+    .readdirSync(ANCHORS_SRC)
+    .filter((f) => f.endsWith('.adoc') && !f.startsWith('_'))
+  const anchorIds = new Set(
+    anchorSources.filter((f) => !f.endsWith('.de.adoc')).map((f) => f.replace(/\.adoc$/, ''))
+  )
+  const germanIds = new Set(
+    anchorSources.filter((f) => f.endsWith('.de.adoc')).map((f) => f.replace(/\.de\.adoc$/, ''))
+  )
+  let anchorFragments = 0
+  for (const file of fs.readdirSync(ANCHORS_SRC).sort()) {
+    if (!file.endsWith('.adoc')) continue
+    // Cross-references <<id,text>> point at the pre-rendered anchor pages (#860).
+    const lang = file.endsWith('.de.adoc') ? 'de' : 'en'
+    await renderFile(
+      path.join(ANCHORS_SRC, file),
+      path.join(ANCHORS_OUT, file.replace(/\.adoc$/, '.html')),
+      true,
+      answerBlockHtml(`docs/anchors/${file}`),
+      (html) => rewriteAnchorXrefs(html, { lang, anchorIds, germanIds }),
+      // Example image below the anchor text, like in the modal; '' without one.
+      // The file name comes from the English anchor (validated by extract-metadata).
+      (doc) =>
+        exampleImageHtml(
+          exampleImageFor(path.join(ANCHORS_SRC, file)),
+          String(doc.getDocumentTitle({ sanitize: true }) || ''),
+          lang
+        )
+    )
+    anchorFragments++
+  }
+  console.log(`Rendered: ${anchorFragments} anchor fragments to website/public/docs/anchors/`)
+
+  // Render contracts page from JSON
+  require('./render-contracts.js')
+
+  // Copy evaluation report (self-contained HTML)
+  const evalReport = path.join(ROOT, 'evaluations/report.html')
+  if (fs.existsSync(evalReport)) {
+    fs.copyFileSync(evalReport, path.join(WEB_PUBLIC, 'evaluation-report.html'))
+    console.log(`Copied: ${path.relative(ROOT, path.join(WEB_PUBLIC, 'evaluation-report.html'))}`)
+  }
+
+  // Copy diagrams referenced by the docs
+  for (const diagram of [
+    'workflow-diagram.svg',
+    'landmark-regions.svg',
+    'landmark-regions.de.svg',
+  ]) {
+    const source = path.join(ROOT, 'docs', diagram)
+    if (fs.existsSync(source)) {
+      fs.copyFileSync(source, path.join(WEB_DOCS, diagram))
+      console.log(`Copied: ${path.relative(ROOT, path.join(WEB_DOCS, diagram))}`)
+    }
   }
 }
+
+main().catch((err) => {
+  console.error(err)
+  process.exit(1)
+})

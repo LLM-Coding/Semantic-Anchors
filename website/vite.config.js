@@ -16,9 +16,6 @@ export default defineConfig({
           if (id.includes('node_modules/@asciidoctor/core')) {
             return 'asciidoctor-core'
           }
-          if (id.includes('node_modules/asciidoctor-opal-runtime')) {
-            return 'asciidoctor-opal'
-          }
           return undefined
         },
       },

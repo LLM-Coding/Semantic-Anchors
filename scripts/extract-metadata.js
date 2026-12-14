@@ -11,7 +11,7 @@
 const fs = require('fs')
 const path = require('path')
 const { execFileSync } = require('child_process')
-const asciidoctor = require('@asciidoctor/core')()
+const { load } = require('@asciidoctor/core')
 const { getAnchorDefinition } = require('./lib/anchor-definition')
 const { isSafeExampleImage } = require('./lib/example-image')
 
@@ -94,9 +94,9 @@ function decodeHtmlEntities(str) {
 /**
  * Parse a single anchor file
  */
-function parseAnchorFile(filePath) {
+async function parseAnchorFile(filePath) {
   const content = fs.readFileSync(filePath, 'utf-8')
-  const doc = asciidoctor.load(content, { safe: 'safe', attributes: { 'skip-front-matter': true } })
+  const doc = await load(content, { safe: 'safe', attributes: { 'skip-front-matter': true } })
 
   // Extract attributes
   const attributes = doc.getAttributes()
@@ -374,7 +374,7 @@ function generateMetadata(anchors, categories, roles) {
 /**
  * Main execution
  */
-function main() {
+async function main() {
   console.log('🔍 Extracting metadata from anchor files...\n')
 
   // Read all anchor files (excluding language-specific versions like .de.adoc)
@@ -393,10 +393,10 @@ function main() {
   const errors = []
   const warnings = []
 
-  files.forEach((file) => {
+  for (const file of files) {
     const filePath = path.join(ANCHORS_DIR, file)
     try {
-      const result = parseAnchorFile(filePath)
+      const result = await parseAnchorFile(filePath)
 
       if (result.errors) {
         errors.push({ file, issues: result.errors })
@@ -415,7 +415,7 @@ function main() {
       errors.push({ file, issues: [error.message] })
       console.error(`   ✗ ${file}: ${error.message}`)
     }
-  })
+  }
 
   console.log('')
 
@@ -487,4 +487,7 @@ function main() {
 }
 
 // Run
-main()
+main().catch((error) => {
+  console.error(error)
+  process.exit(1)
+})

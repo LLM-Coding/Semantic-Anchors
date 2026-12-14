@@ -15,8 +15,8 @@ function escapeHtml(value) {
 
 async function getAsciidoctor() {
   if (asciidoctor) return asciidoctor
-  const module = await import('@asciidoctor/core')
-  asciidoctor = module.default()
+  // asciidoctor 4: named, async exports instead of a factory (#953)
+  asciidoctor = await import('@asciidoctor/core')
   return asciidoctor
 }
 
@@ -275,13 +275,14 @@ export async function loadAnchorContent(anchorId) {
     // Convert AsciiDoc to HTML
     const asciidocEngine = await getAsciidoctor()
     if (superseded()) return
-    const htmlContent = asciidocEngine.convert(adocContent, {
+    const htmlContent = await asciidocEngine.convert(adocContent, {
       safe: 'secure',
       attributes: {
         showtitle: true,
         sectanchors: true,
       },
     })
+    if (superseded()) return
 
     // Extract title from HTML or use anchor ID.
     // Parse via DOMParser so entities like &amp; decode to their characters —
