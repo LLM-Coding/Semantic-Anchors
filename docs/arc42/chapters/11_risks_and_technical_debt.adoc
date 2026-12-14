@@ -9,10 +9,10 @@
 
 |**R-01**
 |Bundle-Size zu groß
+|Niedrig
 |Mittel
-|Mittel
-|asciidoctor.js könnte Bundle > 500KB machen, langsamer Load auf Mobile (ECharts wurde durch Card Grid ersetzt und entfernt)
-|Tree-Shaking, Code-Splitting, Lazy Loading AsciiDoc Renderer
+|asciidoctor.js könnte den Load auf Mobile verlangsamen. Seit dem Wechsel auf `@asciidoctor/core` 4 (#953) ist der Chunk `asciidoctor-core` rund 106 KB gzip groß, etwa halb so groß wie mit Version 3 (ECharts wurde durch Card Grid ersetzt und entfernt)
+|Eigener Chunk, erst beim Öffnen des Anker-Modals geladen; Doku-Seiten und Anker-Seiten werden zur Build-Zeit vorgerendert und brauchen ihn nicht
 
 |**R-02**
 |SEO-Probleme (Client-Side Rendering)
@@ -47,7 +47,7 @@
 |Niedrig
 |Niedrig
 |asciidoctor.js könnte bei vielen Ankern langsam sein
-|Lazy Loading, Caching von gerendertem HTML, Service Worker
+|Vorrendern zur Build-Zeit (`scripts/render-docs.js`); im Browser rendert das Modal nur den einen geöffneten Anker
 
 |**R-07**
 |Contribution Barriere zu hoch

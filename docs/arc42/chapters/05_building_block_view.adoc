@@ -306,40 +306,33 @@ export class SearchBar {
 
 ==== AsciiDoc Renderer
 
-**Verantwortung:**
-* Konvertiert .adoc → HTML
-* Syntax-Highlighting
-* Caching
+AsciiDoc wird an zwei Stellen in HTML umgewandelt, beide mit `@asciidoctor/core` 4 (asynchrone API, #953).
 
-**Implementierung:**
+**Build-Zeit (`scripts/render-docs.js`):**
+
+* Rendert alle Doku-Seiten und jedes Anker-Fragment (EN und DE) vorab nach `website/public/docs/`
+* Optionen: `safe: 'safe'` (löst `include::` auf), `showtitle`, `sectanchors`, `idprefix: ''`, `idseparator: '-'`
+* Schreibt ein Inhaltsverzeichnis als eigene Datei `<name>.toc.html` daneben
+* Der Browser braucht für diese Seiten kein Asciidoctor
+
+**Laufzeit (`website/src/components/anchor-modal.js`):**
+
+* Rendert nur den Anker, den das Modal gerade zeigt
+* Lädt `@asciidoctor/core` erst beim ersten Öffnen per dynamischem `import()`; Vite legt es in einen eigenen Chunk `asciidoctor-core` (`website/vite.config.js`)
+* Optionen: `safe: 'secure'` (keine `include::`, kein Dateizugriff), `showtitle`, `sectanchors`
+* Kein Cache für gerendertes HTML; nur das geladene Modul wird wiederverwendet
+
 ```javascript
-import Asciidoctor from 'asciidoctor';
-
-export class AsciiDocRenderer {
-  constructor() {
-    this.asciidoctor = Asciidoctor();
-    this.cache = new Map();
-  }
-
-  async render(filePath) {
-    if (this.cache.has(filePath)) {
-      return this.cache.get(filePath);
-    }
-
-    const response = await fetch(filePath);
-    const content = await response.text();
-
-    const html = this.asciidoctor.convert(content, {
-      safe: 'safe',
-      attributes: {
-        'source-highlighter': 'highlight.js'
-      }
-    });
-
-    this.cache.set(filePath, html);
-    return html;
-  }
+async function getAsciidoctor() {
+  if (asciidoctor) return asciidoctor
+  asciidoctor = await import('@asciidoctor/core')
+  return asciidoctor
 }
+
+const htmlContent = await asciidocEngine.convert(adocContent, {
+  safe: 'secure',
+  attributes: { showtitle: true, sectanchors: true },
+})
 ```
 
 ==== API Client
@@ -444,9 +437,9 @@ deploy --> ghpages
 
 **Input:** `docs/anchors/*.adoc`
 
-**Output:** `anchors.yml` (temporär)
+**Output:** `website/public/data/anchors.json`, `categories.json`, `roles.json`, `metadata.json`
 
-**Technologie:** Node.js, @asciidoctor/core
+**Technologie:** Node.js, @asciidoctor/core 4 (`load()` liest die Header-Attribute)
 
 ==== Validate Anchors Script
 
