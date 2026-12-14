@@ -339,6 +339,8 @@ Independent thinkers have arrived at the same idea, and practitioners have valid
 
 *Lynn Cole — "Prompting with pre-computed priors".* Systems architect Lynn Cole coined this three-word framing for _why_ anchors work, quote-sharing the catalog on https://www.linkedin.com/posts/lynn-cole_these-are-outstanding-when-i-talk-about-share-7467744538934145025-zkUW/[LinkedIn] (2026-06-03): "When I talk about prompting with pre-computed priors, this is basically what I'm talking about." A well-known term does not _describe_ a concept — it _conditions_ the model toward a dense region its training already built, so a few tokens buy rich, consistent activation.
 
+*Lauren Tan (poteto) — `/reframe`.* In her https://github.com/cursor/plugins/tree/main/pstack[pstack] plugin (MIT), the https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md[`reframe`] skill teaches "the expert words for what the operator is building": ranked terms, each with "what it lets them ask an agent for", terms borrowed from neighbouring fields that solved the same problem, and finally the user's own description rewritten in the new vocabulary. It reaches the same idea from the other side: this catalog collects tested terms in advance, `/reframe` digs up fresh ones on demand. Whether such a term activates the same knowledge in a fresh session, the skill leaves open; the link:#/anchor-prior-test[Anchor Prior Test] checks that for the Claude tiers it probes.
+
 == Contributing
 
 We welcome proposals for new semantic anchors! See our link:../CONTRIBUTING.adoc[Contributing Guide] for details on:
