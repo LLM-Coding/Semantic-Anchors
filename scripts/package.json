@@ -15,8 +15,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@asciidoctor/core": "^3.0.4",
-    "glob": "^8.1.0"
+    "@asciidoctor/core": "^3.0.4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
