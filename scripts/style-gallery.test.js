@@ -3,7 +3,7 @@ import fs from 'fs'
 import os from 'os'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import AsciidoctorFactory from '@asciidoctor/core'
+import { convert } from '@asciidoctor/core'
 import {
   galleryEntries,
   buildStyleGallery,
@@ -13,7 +13,6 @@ import {
 } from './lib/style-gallery.js'
 
 // #872: one homepage, many anchor names — the gallery puts the examples side by side.
-const Asciidoctor = () => AsciidoctorFactory()
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ANCHORS = path.join(ROOT, 'docs', 'anchors')
 
@@ -123,16 +122,16 @@ describe('buildStyleGallery', () => {
 describe('tile', () => {
   // CodeQL: escaping only `]` with a backslash leaves a `\` in the text free to
   // escape the closing bracket or quote. Character references carry no escapes.
-  it('keeps brackets and backslashes in a title from breaking the link macro', () => {
+  it('keeps brackets and backslashes in a title from breaking the link macro', async () => {
     const out = tile('A [b] c\\', 'x.webp', 'alt', '/Semantic-Anchors/anchor/x')
     expect(out.split('\n')[0]).toBe('.link:/Semantic-Anchors/anchor/x[A &#91;b&#93; c&#92;]')
-    const html = Asciidoctor().convert(out)
+    const html = await convert(out)
     expect(html).toContain('<a href="/Semantic-Anchors/anchor/x">A &#91;b&#93; c&#92;</a>')
   })
 
-  it('keeps commas, equals signs, carets and markup in a title literal', () => {
+  it('keeps commas, equals signs, carets and markup in a title literal', async () => {
     const out = tile('Foo a=b, c *x* _y_^', 'x.webp', 'alt', '/Semantic-Anchors/anchor/x')
-    const html = Asciidoctor().convert(out)
+    const html = await convert(out)
     // One plain link, no target, and no tags inside the link text.
     const [, attrs, inner] = html.match(/<a ([^>]*)>([^<]*)<\/a>/)
     expect(attrs).toBe('href="/Semantic-Anchors/anchor/x"')
@@ -141,9 +140,9 @@ describe('tile', () => {
     expect(text).toBe('Foo a=b, c *x* _y_^')
   })
 
-  it('keeps quotes and backslashes in the alt text from breaking the image macro', () => {
+  it('keeps quotes and backslashes in the alt text from breaking the image macro', async () => {
     const out = tile('T', 'x.webp', 'say "hi" \\', '')
-    const html = Asciidoctor().convert(out)
+    const html = await convert(out)
     expect(html).toContain('alt="say &quot;hi&quot; &#92;" width="720"')
   })
 })

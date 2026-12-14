@@ -4,12 +4,19 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 
 const require = createRequire(import.meta.url)
-const Asciidoctor = require('@asciidoctor/core')
+const { loadFile } = require('@asciidoctor/core')
 
 const root = path.join(import.meta.dirname, '..')
 const categories = JSON.parse(
   readFileSync(path.join(root, 'website/public/data/categories.json'), 'utf-8')
 )
+
+// Rendered once with render-docs.js settings; asciidoctor 4 is async (#953).
+const doc = await loadFile(path.join(root, 'docs/all-anchors.adoc'), {
+  safe: 'safe',
+  attributes: { idprefix: '', idseparator: '-' },
+})
+const html = await doc.convert()
 
 describe('all-anchors.adoc — every anchor has its catalog ID as a fragment (#715)', () => {
   /*
@@ -20,12 +27,6 @@ describe('all-anchors.adoc — every anchor has its catalog ID as a fragment (#7
    * derives 5072-rule), so the invariant is checked over the whole catalog
    * against what asciidoctor actually renders, with render-docs.js settings.
    */
-  const html = Asciidoctor()
-    .loadFile(path.join(root, 'docs/all-anchors.adoc'), {
-      safe: 'safe',
-      attributes: { idprefix: '', idseparator: '-' },
-    })
-    .convert()
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]))
   const anchorIds = [...new Set(categories.flatMap((c) => c.anchors))]
 
