@@ -166,7 +166,7 @@ Source: https://github.com/LLM-Coding/Semantic-Anchors
 ### Graceful Degradation
 - **Also known as:** fail-soft, degraded mode; on the web the counterpart of progressive enhancement
 - **Proponents:** Community (term of art from fault-tolerant systems and web development, no single originator)
-- **Core:** Keep working at a reduced level when a part fails or a capability is missing, instead of failing completely. Decide what is core, turn hard dependencies into soft ones, serve cheaper results under load, fall back to a simpler experience in less capable clients. The degraded path must be simple and tested, because it rarely runs; untested fallbacks can widen an outage. The term brings fallbacks and adaptive quality; state a specific isolation rule yourself ("degrade gracefully: without WebGL show the text of every slide")
+- **Core:** Keep working at a reduced level when a part fails or a capability is missing, instead of failing completely. Decide what is core, turn hard dependencies into soft ones, serve cheaper results under load, fall back to a simpler experience in less capable clients. The degraded path must be simple and tested, because it rarely runs; untested fallbacks can widen an outage. The term brings fallbacks and adaptive quality; state a specific isolation rule yourself ("a scene that fails to start shows its title; the rest of the deck keeps running")
 
 ### Defense in Depth
 - **Also known as:** layered security, defence in depth; Swiss cheese model in safety engineering

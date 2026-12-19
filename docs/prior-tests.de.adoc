@@ -1620,11 +1620,11 @@ Precise ist mit einer Spaltung erfüllt: Die Stufen führen mit verschiedenen Fe
 
 === Demoscene: ★★★ als Anker, nicht aufgenommen
 
-Schon die Baseline lieferte in sechs von sechs Läufen prozedurale Assets, synthetisierten Klang und eine von einer Uhr getriebene Timeline, weil die Aufgabe eine einzige HTML-Datei verlangte. Der Begriff fügte ein Größenlimit hinzu (Sonnet: „target under 32 KB, or under 8 KB minified for a "4k intro" feel“), einen Soundtrack im Takt (Opus: „a 4-on-the-floor kick from a pitch-swept sine“) und Retro-Effekte (Haiku: „Apply a restricted palette, cheap bloom from downsampled blurs, scanlines, and film grain for the retro look.“). Fünf Läufe minifizierten oder packten die Datei, zwei davon als Option. Der Begriff aktiviert auf allen Stufen zuverlässig. Vorgeschlagen wurde er nicht, weil der Contract, für den er getestet wurde, langsame Kamerafahrten, eine zurückhaltende Palette und nicht minifizierten Szenen-Code verlangt.
+Schon die Baseline lieferte in sechs von sechs Läufen prozedurale Assets, synthetisierten Klang und eine von einer Uhr getriebene Timeline, weil die Aufgabe eine einzige HTML-Datei verlangte. Der Begriff fügte ein Größenlimit hinzu (Sonnet: „target under 32 KB, or under 8 KB minified for a "4k intro" feel“), einen Soundtrack im Takt (Opus: „a 4-on-the-floor kick from a pitch-swept sine“) und Retro-Effekte (Haiku: „Apply a restricted palette, cheap bloom from downsampled blurs, scanlines, and film grain for the retro look.“). Fünf Läufe minifizierten oder packten die Datei, zwei davon als Option. Der Begriff aktiviert auf allen Stufen zuverlässig. Vorgeschlagen wurde er nicht, weil der Aufgaben-Prompt hinter dem Contract-Entwurf langsame, schwere Kamerafahrten, eine zurückhaltende Palette und nicht minifizierten Szenen-Code verlangt.
 
 === Twelve Principles of Animation: ★★★ als Anker, nicht aufgenommen
 
-Mit dem Begriff nannten sechs von sechs Läufen Anticipation, Follow-through und Secondary Action; ohne ihn keiner. Schon die Baseline bremste in sechs von sechs Läufen ab oder nutzte Easing. Der Begriff brachte mehr Overshoot, zum Beispiel Haiku: „The container rises slightly before descending, then follows a smooth arc toward the deck.“ Vorgeschlagen wurde er nicht, weil der Contract langsame, schwere Kamerafahrten verlangt, und die liefert schon die Baseline.
+Mit dem Begriff nannten sechs von sechs Läufen Anticipation, Follow-through und Secondary Action; ohne ihn keiner. Schon die Baseline bremste in sechs von sechs Läufen ab oder nutzte Easing. Der Begriff brachte mehr Overshoot, zum Beispiel Sonnet zur Titelzeile: „It fades and slides in with ease-out, overshoots slightly, then settles.“ Vorgeschlagen wurde er nicht, weil der Aufgaben-Prompt hinter dem Contract-Entwurf langsame, schwere Kamerafahrten verlangt und der Begriff Bewegung hinzufügt, über das Easing hinaus, das schon die Baseline liefert.
 
 === Storyboard: kein Anker
 
@@ -1632,7 +1632,7 @@ Beide Bedingungen beschrieben Szene und Animation pro Folie. Der Begriff fügte 
 
 === Was der Lauf für den Contract-Entwurf bedeutet
 
-Zwei Zeilen des Entwurfs in https://github.com/LLM-Coding/Semantic-Anchors/issues/960[#960] stützen sich jetzt auf Assertion-Evidence und Graceful Degradation. Der Entwurf ging von 223 auf 219 Wörter: Die Anker machen ihn genauer, nicht kürzer.
+Zwei Zeilen des Entwurfs in https://github.com/LLM-Coding/Semantic-Anchors/issues/960[#960] stützen sich jetzt auf Assertion-Evidence und Graceful Degradation. Der Entwurf ging von 223 auf 219 Wörter: Die Anker machen ihn genauer und sparen vier Wörter.
 
 === Was nicht getestet wurde
 

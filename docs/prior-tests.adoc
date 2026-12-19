@@ -1620,11 +1620,11 @@ Precise is met with a split: the tiers lead with different fields, and all three
 
 === Demoscene: ★★★ as an anchor, not added
 
-The baseline already produced procedural assets, synthesized sound and a clock-driven timeline in six of six runs, because the task asked for one HTML file. The term added a size limit (Sonnet: "target under 32 KB, or under 8 KB minified for a \"4k intro\" feel"), a beat-driven soundtrack (Opus: "a 4-on-the-floor kick from a pitch-swept sine") and retro effects (Haiku: "Apply a restricted palette, cheap bloom from downsampled blurs, scanlines, and film grain for the retro look."). Five runs minified or packed the file, two of them as an option. The term activates reliably on all tiers. It was not proposed, because the contract it was tested for asks for slow camera work, a restrained palette and unminified scene code.
+The baseline already produced procedural assets, synthesized sound and a clock-driven timeline in six of six runs, because the task asked for one HTML file. The term added a size limit (Sonnet: "target under 32 KB, or under 8 KB minified for a \"4k intro\" feel"), a beat-driven soundtrack (Opus: "a 4-on-the-floor kick from a pitch-swept sine") and retro effects (Haiku: "Apply a restricted palette, cheap bloom from downsampled blurs, scanlines, and film grain for the retro look."). Five runs minified or packed the file, two of them as an option. The term activates reliably on all tiers. It was not proposed, because the task prompt behind the contract draft asks for slow, weighty camera work, a restrained palette and scene code that is not minified.
 
 === Twelve Principles of Animation: ★★★ as an anchor, not added
 
-With the term, six of six runs named anticipation, follow-through and secondary action; without it, none did. The baseline already eased or decelerated in six of six runs. The term added more overshoot, for example Haiku: "The container rises slightly before descending, then follows a smooth arc toward the deck." It was not proposed, because the contract asks for slow, weighty camera work, which the baseline already gives.
+With the term, six of six runs named anticipation, follow-through and secondary action; without it, none did. The baseline already eased or decelerated in six of six runs. The term added more overshoot, for example Sonnet on the title line: "It fades and slides in with ease-out, overshoots slightly, then settles." It was not proposed, because the task prompt behind the contract draft asks for slow, weighty camera work, and the term adds movement on top of the easing the baseline already gives.
 
 === Storyboard: no anchor
 
@@ -1632,7 +1632,7 @@ Both conditions described scene and animation per slide. The term added a separa
 
 === What the run means for the contract draft
 
-Two lines of the draft in https://github.com/LLM-Coding/Semantic-Anchors/issues/960[#960] now rest on Assertion-Evidence and Graceful Degradation. The draft went from 223 to 219 words: the anchors make it more precise, not shorter.
+Two lines of the draft in https://github.com/LLM-Coding/Semantic-Anchors/issues/960[#960] now rest on Assertion-Evidence and Graceful Degradation. The draft went from 223 to 219 words: the anchors make it more precise and save four words.
 
 === What was not tested
 

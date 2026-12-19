@@ -45,6 +45,7 @@ Schlüsselvertreter:: Michael Nygard ("Release It!", Pragmatic Bookshelf, 2007),
 * <<fallacies-of-distributed-computing,Fallacies of Distributed Computing>>
 * <<cap-theorem,CAP Theorem>>
 * <<event-driven-architecture,Event-Driven Architecture>>
+* <<graceful-degradation,Graceful Degradation>>
 
 [discrete]
 == *Aktueller Status*:
