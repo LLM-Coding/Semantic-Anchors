@@ -33,3 +33,4 @@ Add a fifth, decisive judgement:
 - Separate **recall** (P1/P4) from **execution** (P3): a model may apply a move it cannot define.
 - State the model set and that older generations were not tested; frame any gap as a lower bound, not a ceiling.
 - If only one tier was available, lower the stated confidence and say so.
+- Write the record from the raw answers, not from memory. Recount every number by script before it goes into a verdict, the register or an issue. Check every quoted answer against the raw answer: it must be verbatim and must show the marker it is cited for. Check a quoted prompt, source or issue, and any statement about one, against its own text.
