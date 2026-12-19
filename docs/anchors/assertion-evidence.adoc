@@ -1,0 +1,74 @@
+= Assertion-Evidence Approach
+:categories: communication-presentation
+:roles: educator, technical-writer, consultant, team-lead, data-scientist
+:related: pyramid-principle, bluf, tufte-style, curse-of-knowledge, inverted-pyramid-style
+:proponents: Michael Alley
+:tags: assertion-evidence, assertion-evidence approach, assertion-evidence structure, assertion-evidence slides, A-E slides, sentence headline, message headline, visual evidence, presentation slides, slide design, scientific presentation, technical presentation, bullet list, PowerPoint defaults, Michael Alley, The Craft of Scientific Presentations
+:tier: 3
+:definition: The Assertion-Evidence Approach is Michael Alley's method for presentation slides, introduced in The Craft of Scientific Presentations (2003). Each slide states one message as a full-sentence headline of at most two lines and supports it with visual evidence such as pictures, graphs, tables or diagrams instead of a bulleted list; the speaker explains the evidence in their own words. It replaces the phrase headline and bullet list that PowerPoint's defaults suggest.
+:prior-test: 2026-12-19
+:tested-on: haiku-5-5=yes, sonnet-5-5=yes, opus-5-5=yes
+
+[%collapsible]
+====
+Full Name:: Assertion-Evidence Approach to presentation slides
+
+Also known as:: assertion-evidence structure, assertion-evidence slides, A-E approach; its headline is called a sentence headline or message headline
+
+[discrete]
+== *Core Concepts*:
+
+Messages, Not Topics:: Alley's tutorial puts the first principle in one line: "Build your talk on messages (not topics)." It adds that "a message is a complete sentence". The headline states what the slide claims, not what it is about.
+
+Visual Evidence, Not Bullet Lists:: The second principle: "Support these messages with visual evidence (not bullet lists)." Garner and Alley describe the slide body as the place "to visually depict evidence that supports, explains, organizes or interprets the headline". Their list of what counts: "pictures, graphs, tables, diagrams and words arranged visually".
+
+The Headline Has a Budget:: The slides in Garner and Alley's experiment followed Alley's criteria: "no more than two lines for the sentence assertion headlines, supporting those headlines with relevant graphics, and having as few words as possible for the bodies of the slides".
+
+The Speaker Carries the Detail:: Step 4 of the tutorial: "Explain evidence by fashioning sentences on the spot (after planning and practice)." Secondary details go "into the notes pages of the slides", not onto the slide.
+
+The Headlines Tell the Story:: The messages are written before the slides exist and "should tell a coherent and compelling story about your work". Read in order, the headlines are the argument of the talk.
+
+Defined Against a Default:: The approach names its opponent: "PowerPoint's defaults of a phrase headline supported by a bulleted list". It was "initially developed for scientific, engineering, and business communication purposes".
+
+Grounded in Multimedia Learning:: Garner and Alley argue that the structure integrates "six multimedia learning principles", and they test it that way: their assertion-evidence slides follow the six principles, their control slides violate them.
+
+Key Proponents:: Michael Alley (Penn State; "The Craft of Scientific Presentations", Springer, 2003, second edition 2013); Michael Alley and Kathryn A. Neeley ("Rethinking the design of presentation slides: A case for sentence headlines and visual evidence", Technical Communication, 2005); Joanna K. Garner and Michael Alley for the experiments
+
+[discrete]
+== *When to Use*:
+
+* Technical and scientific talks in which each slide has to carry one finding
+* Turning a deck of topic titles and bullet lists into a sequence of claims
+* Checking the argument of a talk by reading only its headlines in order
+* Asking an LLM to draft slides: one claim sentence and one piece of evidence per slide
+* Teaching slides, where comprehension counts for more than a deck that reads well on its own
+
+[discrete]
+== *How to Prompt*:
+
+In the prior test of 2026-12-19, asked to design three slides on how the shipping container changed world trade, models writing "using the assertion-evidence approach" gave every slide a full-sentence claim as its headline in six of six runs. Without the term, all six runs named their slides by a topic phrase such as "Before and After". The bare term was enough on all three tiers; the task did not name Alley. Five of six runs with the term also put a source citation on the slide. Ask for headline and evidence separately, for example "use the assertion-evidence approach: per slide one sentence headline of at most two lines and the visual that supports it; put the details into the speaker notes".
+
+[discrete]
+== *Common Misunderstandings*:
+
+* ❌ "Assertion-evidence means fewer words in the headline" -- a sentence headline is longer than a topic phrase; the slide body is where words are saved
+* ❌ "Any picture counts as evidence" -- the criterion is a relevant graphic that supports the headline, not decoration
+* ❌ "The slides double as the handout" -- secondary details belong in the notes pages; Alley proposes a handout built from them
+* ❌ "It bans text from the slide" -- the headline is a full sentence, and visual evidence may include tables and "words arranged visually"
+* ✓ "Each slide makes one claim and shows why it holds" -- accurate
+====
+
+== *Criticism*:
+
+* *The experiments compare against weak control slides, and the effect is modest.* David K. Farkas (University of Washington) objects that "to conduct a valid experiment Alley should compare his design with competently designed standard slides", and adds that "his findings, while statistically significant, are surprisingly modest". https://faculty.washington.edu/farkas/dfpubs/Farkas-Assessment%20Of%20Alleys%20Slide%20Design.pdf[Farkas, "A brief assessment of Michael Alley's ideas regarding the design of PowerPoint slides"] (1 March 2010; by its own footnote "an informal document").
+* *The speaker is left out of the argument.* Farkas: "while a phrase-style slide title may not convey the main idea of the slide, the speaker can and should." Long sentence headlines "can hinder the speaker in glossing the slide"; he suspects that less skilled speakers "are apt to read the slide title verbatim or else pause to let the audience read it".
+* *Not every assertion has a visual, and bullet points are not the problem.* Farkas: "if you require visual evidence for every assertion, there will be many useless visuals." One of his section titles reads "There is nothing inherently wrong with bullet points". He still grants "a good case for sentence-style slide titles", and for presentations that are not highly technical and serve marketing or similar purposes he names the alternative: "the ideas of Garr Reynolds, Nancy Duarte, and like-minded experts on aesthetic, high-impact graphics".
+* *Industry resists it, mostly over handouts.* Alley's own site says: "In industry, the biggest source of resistance to the assertion-evidence approach is the claim that assertion-evidence slides do not make an effective handout." https://www.assertion-evidence.com/handouts.html[Alley, "Creating Assertion-Evidence Handouts"]. Annie Phandinh reports interviews by Elizabeth Miller (2017) with seventeen students who used the approach in industry presentations: "Of those seventeen, ten experienced resistance to assertion-evidence approach by managers." https://www.assertion-evidence.com/internship-resistance.html[Phandinh, "Combating Industry Resistance to the Assertion-Evidence Approach with Technical Handouts"] (page undated).
+
+[discrete]
+== *Current Status*:
+
+* *The evidence comes from the proponent's own group.* Garner and Alley compared 110 engineering students and report that essay responses "revealed superior comprehension and fewer misconceptions for the assertion-evidence group as well as lower perceived cognitive load". https://www.ijee.ie/articles/Vol29-6/23_ijee2791ns.pdf[Garner and Alley, "How the Design of Presentation Slides Affects Audience Comprehension: A Case for the Assertion-Evidence Approach", International Journal of Engineering Education 29(6), 2013]. A second study, summarised on Alley's site, found that student presenters who built assertion-evidence slides "understood the content better" than those who built topic-subtopic slides. https://www.assertion-evidence.com/research-papers.html[assertion-evidence.com, "Research Papers"]. Our research found no replication by an independent group; that is a gap in our search, not a demonstrated absence.
+* *The prior points to a book with two editions.* Alley's site shows the second edition of "The Craft of Scientific Presentations" and says of it: "In 2003, this book introduced the assertion-evidence approach." https://www.assertion-evidence.com/books.html[assertion-evidence.com, "Books"]. The site's reference list cites the second edition of 2013. https://www.assertion-evidence.com/references.html[assertion-evidence.com, "References"].
+* *Tutorial and templates live on a second site.* The home page of assertion-evidence.com links its tutorial and templates to craftscicom.org, "The Craft of Scientific Communication". https://www.assertion-evidence.com/[assertion-evidence.com]; http://www.craftscicom.org/ae_tutorial.html[Alley, "Tutorial: Creating an Assertion-Evidence Presentation"].
+* *The lift holds on all three tiers, hence tier 3.* Measured on one task. See the link:#/prior-tests[prior-test register].

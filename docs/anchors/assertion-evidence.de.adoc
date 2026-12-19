@@ -1,0 +1,74 @@
+= Assertion-Evidence Approach
+:categories: communication-presentation
+:roles: educator, technical-writer, consultant, team-lead, data-scientist
+:related: pyramid-principle, bluf, tufte-style, curse-of-knowledge, inverted-pyramid-style
+:proponents: Michael Alley
+:tags: Assertion-Evidence, Assertion-Evidence-Ansatz, Assertion-Evidence-Struktur, Assertion-Evidence-Folien, A-E-Folien, Satz-Überschrift, Aussagesatz als Überschrift, Sentence Headline, visueller Beleg, Visual Evidence, Präsentationsfolien, Foliengestaltung, wissenschaftlicher Vortrag, technischer Vortrag, Aufzählung, PowerPoint-Voreinstellungen, Michael Alley, The Craft of Scientific Presentations
+:tier: 3
+:definition: Der Assertion-Evidence Approach ist Michael Alleys Methode für Präsentationsfolien, eingeführt in The Craft of Scientific Presentations (2003). Jede Folie nennt eine Aussage als ganzen Satz in der Überschrift, höchstens zwei Zeilen lang, und belegt sie mit einem visuellen Beleg wie Bild, Graph, Tabelle oder Diagramm statt mit einer Aufzählung; die Erklärung dazu spricht der Vortragende frei. Der Ansatz ersetzt die Stichwort-Überschrift mit Aufzählung, die PowerPoints Voreinstellungen nahelegen.
+:prior-test: 2026-12-19
+:tested-on: haiku-5-5=yes, sonnet-5-5=yes, opus-5-5=yes
+
+[%collapsible]
+====
+Vollständiger Name:: Assertion-Evidence Approach für Präsentationsfolien
+
+Auch bekannt als:: Assertion-Evidence-Struktur, Assertion-Evidence-Folien, A-E Approach; die Überschrift heißt Sentence Headline oder Message Headline
+
+[discrete]
+== *Kernkonzepte*:
+
+Aussagen, nicht Themen:: Alleys Tutorial fasst das erste Prinzip in eine Zeile: „Build your talk on messages (not topics).“ Es ergänzt: „a message is a complete sentence“. Die Überschrift sagt, was die Folie behauptet, nicht, wovon sie handelt.
+
+Visueller Beleg, keine Aufzählung:: Das zweite Prinzip: „Support these messages with visual evidence (not bullet lists).“ Garner und Alley beschreiben den Folienkörper als den Ort, „to visually depict evidence that supports, explains, organizes or interprets the headline“. Ihre Liste dessen, was zählt: „pictures, graphs, tables, diagrams and words arranged visually“.
+
+Die Überschrift hat ein Budget:: Die Folien in Garners und Alleys Experiment folgten Alleys Kriterien: „no more than two lines for the sentence assertion headlines, supporting those headlines with relevant graphics, and having as few words as possible for the bodies of the slides“.
+
+Die Details trägt der Vortragende:: Schritt 4 des Tutorials: „Explain evidence by fashioning sentences on the spot (after planning and practice).“ Nebensächliche Details gehören „into the notes pages of the slides“, nicht auf die Folie.
+
+Die Überschriften erzählen die Geschichte:: Die Aussagen entstehen, bevor es Folien gibt, und sie „should tell a coherent and compelling story about your work“. Hintereinander gelesen sind die Überschriften die Argumentation des Vortrags.
+
+Gegen eine Voreinstellung definiert:: Der Ansatz benennt seinen Gegner: „PowerPoint's defaults of a phrase headline supported by a bulleted list“. Er wurde „initially developed for scientific, engineering, and business communication purposes“.
+
+In der Multimedia-Lernforschung verankert:: Garner und Alley argumentieren, dass die Struktur „six multimedia learning principles“ vereint, und so prüfen sie sie auch: Ihre Assertion-Evidence-Folien folgen den sechs Prinzipien, ihre Vergleichsfolien verletzen sie.
+
+Hauptvertreter:: Michael Alley (Penn State; „The Craft of Scientific Presentations“, Springer, 2003, zweite Auflage 2013); Michael Alley und Kathryn A. Neeley („Rethinking the design of presentation slides: A case for sentence headlines and visual evidence“, Technical Communication, 2005); Joanna K. Garner und Michael Alley für die Experimente
+
+[discrete]
+== *Wann verwenden*:
+
+* Technische und wissenschaftliche Vorträge, in denen jede Folie ein Ergebnis tragen muss
+* Aus einem Foliensatz mit Thementiteln und Aufzählungen eine Folge von Behauptungen machen
+* Die Argumentation eines Vortrags prüfen, indem man nur die Überschriften der Reihe nach liest
+* Ein LLM Folien entwerfen lassen: ein Behauptungssatz und ein Beleg pro Folie
+* Lehrfolien, bei denen das Verstehen mehr zählt als ein Foliensatz, der sich allein lesen lässt
+
+[discrete]
+== *Wie prompten*:
+
+Im Prior-Test vom 19.12.2026 sollten Modelle drei Folien dazu entwerfen, wie der Schiffscontainer den Welthandel verändert hat. Mit „using the assertion-evidence approach“ gaben sie in sechs von sechs Läufen jeder Folie einen ganzen Behauptungssatz als Überschrift. Ohne den Begriff benannten alle sechs Läufe ihre Folien mit einem Themenstichwort wie „Before and After“. Der bloße Begriff reichte auf allen drei Stufen; die Aufgabe nannte Alley nicht. Fünf von sechs Läufen mit dem Begriff setzten außerdem eine Quellenangabe auf die Folie. Überschrift und Beleg lassen sich getrennt verlangen, etwa „use the assertion-evidence approach: per slide one sentence headline of at most two lines and the visual that supports it; put the details into the speaker notes“.
+
+[discrete]
+== *Häufige Missverständnisse*:
+
+* ❌ „Assertion-Evidence heißt weniger Wörter in der Überschrift“ -- eine Satz-Überschrift ist länger als ein Themenstichwort; gespart wird im Folienkörper
+* ❌ „Jedes Bild zählt als Beleg“ -- das Kriterium ist eine passende Grafik, die die Überschrift stützt, keine Dekoration
+* ❌ „Die Folien sind zugleich das Handout“ -- nebensächliche Details gehören in die Notizseiten; Alley schlägt ein Handout vor, das aus ihnen entsteht
+* ❌ „Text auf der Folie ist verboten“ -- die Überschrift ist ein ganzer Satz, und zum visuellen Beleg zählen auch Tabellen und „words arranged visually“
+* ✓ „Jede Folie stellt eine Behauptung auf und zeigt, warum sie stimmt“ -- zutreffend
+====
+
+== *Kritik*:
+
+* *Die Experimente vergleichen mit schwachen Vergleichsfolien, und der Effekt ist bescheiden.* David K. Farkas (University of Washington) wendet ein: „to conduct a valid experiment Alley should compare his design with competently designed standard slides“. Er ergänzt: „his findings, while statistically significant, are surprisingly modest“. https://faculty.washington.edu/farkas/dfpubs/Farkas-Assessment%20Of%20Alleys%20Slide%20Design.pdf[Farkas, „A brief assessment of Michael Alley's ideas regarding the design of PowerPoint slides“] (1. März 2010; laut eigener Fußnote „an informal document“).
+* *Der Vortragende fehlt in der Argumentation.* Farkas: „while a phrase-style slide title may not convey the main idea of the slide, the speaker can and should.“ Lange Satz-Überschriften „can hinder the speaker in glossing the slide“; er vermutet, dass weniger geübte Vortragende „are apt to read the slide title verbatim or else pause to let the audience read it“.
+* *Nicht jede Behauptung hat ein Bild, und Aufzählungen sind nicht das Problem.* Farkas: „if you require visual evidence for every assertion, there will be many useless visuals.“ Einer seiner Abschnitte heißt „There is nothing inherently wrong with bullet points“. Er räumt dennoch „a good case for sentence-style slide titles“ ein, und für Präsentationen, die nicht hochtechnisch sind und dem Marketing oder ähnlichen Zwecken dienen, nennt er die Alternative: „the ideas of Garr Reynolds, Nancy Duarte, and like-minded experts on aesthetic, high-impact graphics“.
+* *Die Industrie sträubt sich, meist wegen der Handouts.* Alleys eigene Website sagt: „In industry, the biggest source of resistance to the assertion-evidence approach is the claim that assertion-evidence slides do not make an effective handout.“ https://www.assertion-evidence.com/handouts.html[Alley, „Creating Assertion-Evidence Handouts“]. Annie Phandinh berichtet von Interviews, die Elizabeth Miller 2017 mit siebzehn Studierenden führte, die den Ansatz in Industriepräsentationen verwendet hatten: „Of those seventeen, ten experienced resistance to assertion-evidence approach by managers.“ https://www.assertion-evidence.com/internship-resistance.html[Phandinh, „Combating Industry Resistance to the Assertion-Evidence Approach with Technical Handouts“] (Seite ohne Datum).
+
+[discrete]
+== *Aktueller Stand*:
+
+* *Die Belege stammen aus der Gruppe des Urhebers.* Garner und Alley verglichen 110 Ingenieurstudierende und berichten, die Essay-Antworten „revealed superior comprehension and fewer misconceptions for the assertion-evidence group as well as lower perceived cognitive load“. https://www.ijee.ie/articles/Vol29-6/23_ijee2791ns.pdf[Garner und Alley, „How the Design of Presentation Slides Affects Audience Comprehension: A Case for the Assertion-Evidence Approach“, International Journal of Engineering Education 29(6), 2013]. Eine zweite Studie, auf Alleys Website zusammengefasst, ergab: Studierende, die Assertion-Evidence-Folien bauten, „understood the content better“ als jene, die Folien nach dem Muster Thema und Unterpunkte bauten. https://www.assertion-evidence.com/research-papers.html[assertion-evidence.com, „Research Papers“]. Unsere Recherche fand keine Replikation durch eine unabhängige Gruppe; das ist eine Lücke unserer Suche, kein Beleg, dass es keine gibt.
+* *Der Prior zeigt auf ein Buch mit zwei Auflagen.* Alleys Website zeigt die zweite Auflage von „The Craft of Scientific Presentations“ und sagt dazu: „In 2003, this book introduced the assertion-evidence approach.“ https://www.assertion-evidence.com/books.html[assertion-evidence.com, „Books“]. Die Literaturliste der Website nennt die zweite Auflage von 2013. https://www.assertion-evidence.com/references.html[assertion-evidence.com, „References“].
+* *Tutorial und Vorlagen liegen auf einer zweiten Website.* Die Startseite von assertion-evidence.com verlinkt Tutorial und Vorlagen auf craftscicom.org, „The Craft of Scientific Communication“. https://www.assertion-evidence.com/[assertion-evidence.com]; http://www.craftscicom.org/ae_tutorial.html[Alley, „Tutorial: Creating an Assertion-Evidence Presentation“].
+* *Der Gewinn hält auf allen drei Stufen, daher Tier 3.* Gemessen an einer Aufgabe. Siehe das link:#/prior-tests[Prior-Test-Register].

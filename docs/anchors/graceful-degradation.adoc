@@ -1,0 +1,72 @@
+= Graceful Degradation
+:categories: software-architecture, design-principles
+:roles: software-architect, software-developer, devops-engineer, ux-designer, qa-engineer
+:related: circuit-breaker, bulkhead, blast-radius, site-reliability-engineering, mobile-first, postels-law, defensive-programming
+:proponents: Community
+:tags: graceful degradation, degrade gracefully, fail-soft, fail soft, degraded mode, fallback, load shedding, soft dependency, hard dependency, partial failure, fault tolerance, resilience, progressive enhancement, feature detection, adaptive quality, reduced functionality, WebGL fallback
+:tier: 3
+:definition: Graceful Degradation is an established engineering term, without a single originator, for a system that keeps working at a reduced level when a part fails or a capability is missing, instead of failing completely. In fault-tolerant and distributed systems it means keeping the core function while non-essential work is dropped or simplified; in web development it means building for capable browsers and falling back to an experience that still delivers the essential content. The degraded path has to be designed, kept simple and tested, because it rarely runs.
+:prior-test: 2026-12-19
+:tested-on: haiku-5-5=yes, sonnet-5-5=yes, opus-5-5=yes
+
+[%collapsible]
+====
+Full Name:: Graceful Degradation, reduced function instead of failure
+
+Also known as:: fail-soft, degrading gracefully, degraded mode; in web development the counterpart of progressive enhancement
+
+[discrete]
+== *Core Concepts*:
+
+Reduced, Not Failed:: Wiktionary defines the term as "The ability of a system to maintain at least some of its functionality when portions are not working, or when certain features are not available." Wikipedia treats it as fail-soft: such a system "operates at a reduced level of performance after some component fails".
+
+One Idea, Three Fields:: Fault-tolerant systems lose capacity instead of stopping; Wikipedia's example is a building that runs "lighting at reduced levels" when grid power fails. Distributed services drop non-essential work. Web pages fall back to simpler behaviour in less capable browsers. The idea is the same; the mechanisms differ.
+
+Hard and Soft Dependencies:: AWS turns the idea into a design rule. The desired outcome: "When a component's dependencies are unhealthy, the component itself can still function, although in a degraded manner." The best practice carries the method in its title: "Implement graceful degradation to transform applicable hard dependencies into soft dependencies".
+
+Less Work Under Load:: Google's SRE book: "Graceful degradation takes the concept of load shedding one step further by reducing the amount of work that needs to be performed." Its example is a search that reads only a cache or uses "a less-accurate (but faster) ranking algorithm when overloaded".
+
+The Web Sense:: MDN calls it a design philosophy of building "a modern website/application that will work in the newest browsers, but falls back to an experience that while not as good still delivers essential content and functionality in older browsers".
+
+The Counterpart:: Progressive enhancement starts from the other end. Christian Heilmann in the W3C wiki: "Degrading gracefully means looking back whereas enhancing progressively means looking forward whilst keeping your feet on firm ground."
+
+Decide What Is Core:: Degrading needs a ranking of functions. AWS lists as an anti-pattern: "Not identifying the core business functionality needed."
+
+The Degraded Path Is Code Too:: AWS on the pathways taken when a component fails: they "need to be tested and should be significantly simpler than the primary pathway".
+
+[discrete]
+== *When to Use*:
+
+* Specifying what a service does when a dependency is down: which functions stay and which are dropped
+* Front-end work that depends on a capability the client may lack: WebGL, JavaScript, a fast GPU, a network connection
+* Overload protection: cheaper answers before no answers
+* Reviewing an error-handling design: is there a state between "works" and "error page"?
+* Prompting an agent for robustness requirements; the term brings fallbacks and adaptive quality that a bare task leaves out
+
+[discrete]
+== *How to Prompt*:
+
+In the prior test of 2026-12-19 the task was a browser slide deck whose slides are 3D scenes rendered with WebGL. With the sentence "The deck must degrade gracefully", six of six runs lowered quality when the measured frame time or frame rate missed its budget; without it, none did. Six of six gave every slide a fallback that carries its content when WebGL is missing, against three without the term. Isolating a single failing scene appeared in two of six runs only. The term brings the fallback and the adaptive quality; a specific isolation rule has to be stated. Name the capability that may be missing and what must survive, for example "degrade gracefully: without WebGL show the text of every slide; a scene that fails to start shows its title".
+
+[discrete]
+== *Common Misunderstandings*:
+
+* ❌ "Graceful degradation means catching errors" -- an error message is still a failure; the term asks for a reduced but useful result
+* ❌ "It is the same as progressive enhancement" -- both serve the same users from opposite starting points: the full version first, or the baseline first
+* ❌ "A fallback makes the system more reliable by itself" -- an untested fallback is a rarely used code path; Amazon reports an outage that its fallback logic made worse
+* ❌ "It is the same as fault tolerance" -- usage varies; Wikipedia reserves fault tolerance for handling faults "without any degradation or downtime" and calls a system that degrades gracefully "resilient"
+* ✓ "The system does less, on purpose, when it cannot do everything" -- accurate
+====
+
+== *Criticism*:
+
+* *Fallback paths are rarely exercised and can make an outage worse.* Jacob Gabrielson of Amazon Web Services writes about fallback, which he defines as "Use a different mechanism to achieve the same result", and "why we almost never use them at Amazon". His finding: "In our experience, fallback strategies increase the scope of impact of failures as well as increasing recovery times." He describes an outage of the Amazon retail website around 2001 in which the fallback "turned a partial website outage (not being able to display shipping speeds) into a full-site outage". The alternatives he names: "Improve the reliability of non-fallback cases", "let the calling system handle the failure", and "Convert fallback into failover" by running both paths all the time. https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems[Gabrielson, "Avoiding fallback in distributed systems", Amazon Builders' Library] (5 December 2019). The article criticises fallback, one common way to degrade; it does not use the term graceful degradation.
+* *Its advocates warn that the degraded mode is the untested one.* Mike Ulrich in Google's SRE book: "Remember that the code path you never use is the code path that (often) doesn't work." And: "Complex load shedding and graceful degradation can cause problems themselves". https://sre.google/sre-book/addressing-cascading-failures/[Ulrich, "Addressing Cascading Failures", chapter 22 of Site Reliability Engineering]. The AWS best practice that recommends graceful degradation says in the same text: "Generally, fallback strategies should be avoided." https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html[AWS Well-Architected, REL05-BP01].
+* *On the web, the term is the foil of progressive enhancement.* Aaron Gustafson describes the concept as "giving the latest and greatest browsers the full-course meal experience while tossing a few scraps to the sad folk unfortunate enough to be using Netscape 4". https://alistapart.com/article/understandingprogressiveenhancement/[Gustafson, "Understanding Progressive Enhancement", A List Apart] (7 October 2008). Christian Heilmann: "I might be an idealist but I really dislike the idea of graceful degradation." He grants cases in which it is viable, such as retrofitting an old product, and sums up the trade: it "means harder maintenance later on, but requires less initial work". https://www.w3.org/wiki/Graceful_degradation_versus_progressive_enhancement[Heilmann, "Graceful degradation versus progressive enhancement", W3C Wiki]. MDN takes the middle position: "In reality both approaches are valid and can often complement one another." https://developer.mozilla.org/en-US/docs/Glossary/Graceful_degradation[MDN, "Graceful degradation"].
+
+[discrete]
+== *Current Status*:
+
+* *No originator, and no dated first use was found.* https://en.wiktionary.org/wiki/graceful_degradation[Wiktionary] gives a definition without an etymology. Wikipedia has no article of its own: "Graceful degradation" redirects to https://en.wikipedia.org/wiki/Fault_tolerance[Fault tolerance]. Gustafson calls the concept "A carry-over from the engineering world" and dates its use on the web: "Since 1994, the web development community has beaten graceful degradation's drum." The catalog therefore lists `Community` as proponent and claims no coinage.
+* *The models split by field.* In the prior test of 2026-12-19 no tier named a creator. Asked for the bare term, the weak tier answered mainly about web development, the mid and strong tiers about fault-tolerant systems; all three named both. In a prompt the task sets the field, and the measured task came out the same on all tiers.
+* *The lift holds on all three tiers, hence tier 3.* Measured on one task. See the link:#/prior-tests[prior-test register].

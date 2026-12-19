@@ -2,6 +2,17 @@
 
 A chronological record of all semantic anchors added to the catalog. Community contributors are credited with thanks.
 
+== 2026-12-19
+
+*New anchors -- Assertion-Evidence Approach and Graceful Degradation:*
+
+* *link:#/anchor/assertion-evidence[Assertion-Evidence Approach]* (Michael Alley, 2003) -- https://github.com/LLM-Coding/Semantic-Anchors/issues/961[#961]: each slide states one message as a sentence headline and supports it with visual evidence instead of a bullet list. Asked to design three slides, models gave every slide a full-sentence claim as its headline in six of six runs with the term; without it, all six runs named their slides by topic phrases. Tier ★★★.
+* *link:#/anchor/graceful-degradation[Graceful Degradation]* (Community) -- https://github.com/LLM-Coding/Semantic-Anchors/issues/962[#962]: a system keeps working at a reduced level when a part fails or a capability is missing. Asked for the requirements of a WebGL slide deck, six of six runs with the term lowered quality on a measured frame time or frame rate, none without it; six of six gave every slide a fallback with its content, against three without it. Tier ★★★.
+
+Both terms came out of the contract proposal Cinematic Deck (https://github.com/LLM-Coding/Semantic-Anchors/issues/960[#960]). The same run tested Demoscene, Twelve Principles of Animation and Storyboard, which are not added here.
+
+Full detail in the link:#/prior-tests[prior-test register], run 2026-12-19, candidates from the contract proposal Cinematic Deck.
+
 == 2026-11-28
 
 *New anchor -- QUS Framework (Quality User Story):*

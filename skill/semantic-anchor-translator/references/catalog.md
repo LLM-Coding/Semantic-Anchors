@@ -163,6 +163,11 @@ Source: https://github.com/LLM-Coding/Semantic-Anchors
 - **Proponents:** Community (term of art from reliability and security engineering; borrowed from explosives, no single originator)
 - **Core:** The extent of what is affected when a failure, a compromise or a bad change happens — extent, not likelihood. Failure domains set its upper bound, not its actual reach; contained by cells and bulkheads, shuffle sharding, separate accounts, least privilege, canary and progressive rollouts. In a pull request it states who or what is affected if the change is wrong. Say which event you mean: small models lean to the security sense
 
+### Graceful Degradation
+- **Also known as:** fail-soft, degraded mode; on the web the counterpart of progressive enhancement
+- **Proponents:** Community (term of art from fault-tolerant systems and web development, no single originator)
+- **Core:** Keep working at a reduced level when a part fails or a capability is missing, instead of failing completely. Decide what is core, turn hard dependencies into soft ones, serve cheaper results under load, fall back to a simpler experience in less capable clients. The degraded path must be simple and tested, because it rarely runs; untested fallbacks can widen an outage. The term brings fallbacks and adaptive quality; state a specific isolation rule yourself ("a scene that fails to start shows its title; the rest of the deck keeps running")
+
 ### Defense in Depth
 - **Also known as:** layered security, defence in depth; Swiss cheese model in safety engineering
 - **Proponents:** US National Security Agency
@@ -792,6 +797,11 @@ Source: https://github.com/LLM-Coding/Semantic-Anchors
 ### Pyramid Principle
 - **Proponents:** Barbara Minto
 - **Core:** Start with answer, group supporting arguments, logical order
+
+### Assertion-Evidence Approach
+- **Also known as:** assertion-evidence structure, A-E slides; sentence headline plus visual evidence
+- **Proponents:** Michael Alley (The Craft of Scientific Presentations, 2003; with Kathryn A. Neeley, Technical Communication, 2005)
+- **Core:** Each slide states one message as a full-sentence headline of at most two lines and supports it with visual evidence (pictures, graphs, tables, diagrams) instead of a bullet list. Build the talk on messages, not topics; the speaker explains the evidence, details go into the notes pages. Replaces PowerPoint's default of phrase headline plus bullets. Ask for headline and evidence separately ("use the assertion-evidence approach: one sentence headline and the visual that supports it per slide")
 
 ### MECE Principle
 - **Core:** Mutually Exclusive, Collectively Exhaustive — no overlaps, no gaps

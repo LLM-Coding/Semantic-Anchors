@@ -1,0 +1,72 @@
+= Graceful Degradation
+:categories: software-architecture, design-principles
+:roles: software-architect, software-developer, devops-engineer, ux-designer, qa-engineer
+:related: circuit-breaker, bulkhead, blast-radius, site-reliability-engineering, mobile-first, postels-law, defensive-programming
+:proponents: Community
+:tags: Graceful Degradation, degrade gracefully, Fail-Soft, Degraded Mode, eingeschränkter Betrieb, Notbetrieb, Fallback, Rückfallebene, Load Shedding, Soft Dependency, Hard Dependency, Teilausfall, Fehlertoleranz, Resilienz, Progressive Enhancement, Feature Detection, adaptive Qualität, reduzierte Funktion, WebGL-Fallback
+:tier: 3
+:definition: Graceful Degradation ist ein etablierter Begriff der Technik ohne einzelnen Urheber für ein System, das mit verminderter Leistung weiterarbeitet, wenn ein Teil ausfällt oder eine Fähigkeit fehlt, statt ganz zu versagen. In fehlertoleranten und verteilten Systemen heißt das: Die Kernfunktion bleibt, Unwesentliches entfällt oder wird vereinfacht. In der Web-Entwicklung heißt es: für leistungsfähige Browser bauen und auf eine Fassung zurückfallen, die den wesentlichen Inhalt noch liefert. Der eingeschränkte Pfad muss entworfen, einfach gehalten und getestet werden, weil er selten läuft.
+:prior-test: 2026-12-19
+:tested-on: haiku-5-5=yes, sonnet-5-5=yes, opus-5-5=yes
+
+[%collapsible]
+====
+Vollständiger Name:: Graceful Degradation, verminderte Funktion statt Ausfall
+
+Auch bekannt als:: Fail-Soft, Degrading Gracefully, Degraded Mode; in der Web-Entwicklung das Gegenstück zu Progressive Enhancement
+
+[discrete]
+== *Kernkonzepte*:
+
+Vermindert, nicht ausgefallen:: Wiktionary definiert den Begriff als „The ability of a system to maintain at least some of its functionality when portions are not working, or when certain features are not available.“ Wikipedia behandelt ihn als Fail-Soft: Ein solches System „operates at a reduced level of performance after some component fails“.
+
+Ein Gedanke, drei Felder:: Fehlertolerante Systeme verlieren Kapazität, statt stehenzubleiben; Wikipedias Beispiel ist ein Gebäude, das bei Stromausfall „lighting at reduced levels“ betreibt. Verteilte Dienste lassen Unwesentliches weg. Webseiten fallen in weniger fähigen Browsern auf einfacheres Verhalten zurück. Der Gedanke ist derselbe; die Mechanismen unterscheiden sich.
+
+Harte und weiche Abhängigkeiten:: AWS macht aus dem Gedanken eine Entwurfsregel. Das gewünschte Ergebnis: „When a component's dependencies are unhealthy, the component itself can still function, although in a degraded manner.“ Die Best Practice trägt die Methode im Titel: „Implement graceful degradation to transform applicable hard dependencies into soft dependencies“.
+
+Weniger Arbeit unter Last:: Googles SRE-Buch: „Graceful degradation takes the concept of load shedding one step further by reducing the amount of work that needs to be performed.“ Sein Beispiel ist eine Suche, die nur einen Cache liest oder „a less-accurate (but faster) ranking algorithm when overloaded“ verwendet.
+
+Der Web-Sinn:: MDN nennt es eine Entwurfsphilosophie, nämlich „a modern website/application that will work in the newest browsers, but falls back to an experience that while not as good still delivers essential content and functionality in older browsers“ zu bauen.
+
+Das Gegenstück:: Progressive Enhancement beginnt am anderen Ende. Christian Heilmann im W3C-Wiki: „Degrading gracefully means looking back whereas enhancing progressively means looking forward whilst keeping your feet on firm ground.“
+
+Festlegen, was Kern ist:: Wer vermindern will, braucht eine Rangfolge der Funktionen. AWS führt als Anti-Pattern: „Not identifying the core business functionality needed.“
+
+Auch der eingeschränkte Pfad ist Code:: AWS über die Pfade, die beim Ausfall einer Komponente greifen: Sie „need to be tested and should be significantly simpler than the primary pathway“.
+
+[discrete]
+== *Wann verwenden*:
+
+* Festlegen, was ein Dienst tut, wenn eine Abhängigkeit ausfällt: welche Funktionen bleiben und welche entfallen
+* Frontend-Arbeit, die von einer Fähigkeit abhängt, die dem Client fehlen kann: WebGL, JavaScript, eine schnelle GPU, eine Netzverbindung
+* Überlastschutz: billigere Antworten vor gar keinen Antworten
+* Einen Entwurf zur Fehlerbehandlung prüfen: Gibt es einen Zustand zwischen „funktioniert“ und „Fehlerseite“?
+* Einen Agenten nach Robustheitsanforderungen fragen; der Begriff bringt Fallbacks und adaptive Qualität mit, die eine bloße Aufgabe auslässt
+
+[discrete]
+== *Wie prompten*:
+
+Im Prior-Test vom 19.12.2026 war die Aufgabe ein Foliensatz im Browser, dessen Folien mit WebGL gerenderte 3D-Szenen sind. Mit dem Satz „The deck must degrade gracefully“ senkten sechs von sechs Läufen die Qualität, wenn die gemessene Frame-Zeit oder Frame-Rate ihr Budget verfehlte; ohne ihn tat das keiner. Sechs von sechs gaben jeder Folie einen Fallback, der ihren Inhalt trägt, wenn WebGL fehlt, gegenüber drei ohne den Begriff. Eine einzelne fehlschlagende Szene zu isolieren kam nur in zwei von sechs Läufen vor. Der Begriff bringt den Fallback und die adaptive Qualität; eine bestimmte Isolationsregel muss ausdrücklich dastehen. Im Prompt sollte stehen, welche Fähigkeit fehlen kann und was überleben muss, etwa „degrade gracefully: without WebGL show the text of every slide; a scene that fails to start shows its title“.
+
+[discrete]
+== *Häufige Missverständnisse*:
+
+* ❌ „Graceful Degradation heißt Fehler abfangen“ -- eine Fehlermeldung ist weiterhin ein Ausfall; der Begriff verlangt ein vermindertes, aber brauchbares Ergebnis
+* ❌ „Es ist dasselbe wie Progressive Enhancement“ -- beide dienen denselben Nutzern von entgegengesetzten Startpunkten: erst die Vollversion oder erst die Basis
+* ❌ „Ein Fallback macht das System von selbst zuverlässiger“ -- ein ungetesteter Fallback ist ein selten benutzter Codepfad; Amazon berichtet von einem Ausfall, den die eigene Fallback-Logik verschlimmerte
+* ❌ „Es ist dasselbe wie Fehlertoleranz“ -- der Sprachgebrauch schwankt; Wikipedia reserviert Fault Tolerance für den Umgang mit Fehlern „without any degradation or downtime“ und nennt ein System, das sich kontrolliert einschränkt, „resilient“
+* ✓ „Das System tut absichtlich weniger, wenn es nicht alles tun kann“ -- zutreffend
+====
+
+== *Kritik*:
+
+* *Fallback-Pfade laufen selten und können einen Ausfall verschlimmern.* Jacob Gabrielson von Amazon Web Services schreibt über Fallback, den er als „Use a different mechanism to achieve the same result“ definiert, und darüber, „why we almost never use them at Amazon“. Sein Befund: „In our experience, fallback strategies increase the scope of impact of failures as well as increasing recovery times.“ Er schildert einen Ausfall der Amazon-Retail-Website um 2001, bei dem der Fallback „turned a partial website outage (not being able to display shipping speeds) into a full-site outage“. Die Alternativen, die er nennt: „Improve the reliability of non-fallback cases“, „let the calling system handle the failure“ und „Convert fallback into failover“, indem beide Pfade ständig laufen. https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems[Gabrielson, „Avoiding fallback in distributed systems“, Amazon Builders' Library] (5. Dezember 2019). Der Artikel kritisiert Fallback, eine verbreitete Art, sich einzuschränken; den Begriff Graceful Degradation verwendet er nicht.
+* *Die Befürworter warnen selbst: Der eingeschränkte Modus ist der ungetestete.* Mike Ulrich in Googles SRE-Buch: „Remember that the code path you never use is the code path that (often) doesn't work.“ Und: „Complex load shedding and graceful degradation can cause problems themselves“. https://sre.google/sre-book/addressing-cascading-failures/[Ulrich, „Addressing Cascading Failures“, Kapitel 22 von Site Reliability Engineering]. Die AWS-Best-Practice, die Graceful Degradation empfiehlt, sagt im selben Text: „Generally, fallback strategies should be avoided.“ https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html[AWS Well-Architected, REL05-BP01].
+* *Im Web ist der Begriff die Kontrastfolie zu Progressive Enhancement.* Aaron Gustafson beschreibt das Konzept als „giving the latest and greatest browsers the full-course meal experience while tossing a few scraps to the sad folk unfortunate enough to be using Netscape 4“. https://alistapart.com/article/understandingprogressiveenhancement/[Gustafson, „Understanding Progressive Enhancement“, A List Apart] (7. Oktober 2008). Christian Heilmann: „I might be an idealist but I really dislike the idea of graceful degradation.“ Er nennt Fälle, in denen es tragfähig ist, etwa das Nachrüsten eines alten Produkts, und fasst den Tausch zusammen: Es „means harder maintenance later on, but requires less initial work“. https://www.w3.org/wiki/Graceful_degradation_versus_progressive_enhancement[Heilmann, „Graceful degradation versus progressive enhancement“, W3C-Wiki]. MDN nimmt die mittlere Position ein: „In reality both approaches are valid and can often complement one another.“ https://developer.mozilla.org/en-US/docs/Glossary/Graceful_degradation[MDN, „Graceful degradation“].
+
+[discrete]
+== *Aktueller Stand*:
+
+* *Kein Urheber, und eine datierte erste Verwendung wurde nicht gefunden.* https://en.wiktionary.org/wiki/graceful_degradation[Wiktionary] gibt eine Definition ohne Etymologie. Wikipedia hat keinen eigenen Artikel: „Graceful degradation“ leitet auf https://en.wikipedia.org/wiki/Fault_tolerance[Fault tolerance] weiter. Gustafson nennt das Konzept „A carry-over from the engineering world“ und datiert seinen Gebrauch im Web: „Since 1994, the web development community has beaten graceful degradation's drum.“ Der Katalog führt deshalb `Community` als Proponent und behauptet keine Prägung.
+* *Die Modelle teilen sich nach Fachgebiet.* Im Prior-Test vom 19.12.2026 nannte keine Stufe einen Urheber. Nach dem bloßen Begriff gefragt, antwortete das schwache Modell vor allem über Web-Entwicklung, das mittlere und das starke über fehlertolerante Systeme; alle drei nannten beides. Im Prompt legt die Aufgabe das Fachgebiet fest, und die gemessene Aufgabe fiel auf allen Stufen gleich aus.
+* *Der Gewinn hält auf allen drei Stufen, daher Tier 3.* Gemessen an einer Aufgabe. Siehe das link:#/prior-tests[Prior-Test-Register].

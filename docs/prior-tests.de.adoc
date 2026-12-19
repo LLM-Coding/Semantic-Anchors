@@ -1529,3 +1529,114 @@ Typische Antwort von Haiku mit dem Begriff, Story 2: „Problem-oriented: it pre
 * Eine Aufgabe, ein Backlog-Review. Das Schreiben neuer Stories „nach QUS“ wurde nicht getestet.
 * Ob die Modelle jedes Kriterium so anwenden, wie das Paper es definiert, wurde gelesen, nicht bewertet.
 * Ältere Modellgenerationen und andere Modellfamilien wurden nicht gemessen.
+
+== Lauf vom 19.12.2026, Kandidaten aus dem Contract-Vorschlag Cinematic Deck
+
+[cols="1,3"]
+|===
+|Kandidaten |Fünf Begriffe, die der Contract-Vorschlag Cinematic Deck (https://github.com/LLM-Coding/Semantic-Anchors/issues/960[#960]) als mögliche Bausteine nennt: Assertion-Evidence (Michael Alley), Graceful Degradation, Demoscene, Twelve Principles of Animation und Storyboard. Zwei Fragen: Besteht der Begriff als Anker, und ersetzt seine Nennung Regeln im Contract-Entwurf? Assertion-Evidence (https://github.com/LLM-Coding/Semantic-Anchors/issues/961[#961]) und Graceful Degradation (https://github.com/LLM-Coding/Semantic-Anchors/issues/962[#962]) wurden in den Katalog aufgenommen. Demoscene und Twelve Principles of Animation haben bestanden und noch keinen Vorschlag. Storyboard hat nicht bestanden
+|Modelle |`claude-haiku-5-5` (schwach), `claude-sonnet-5-5` (mittel), `claude-opus-5-5` (stark). Die aufgelösten Bezeichner stammen aus dem Feld `modelUsage` jeder Antwort
+|Verfahren |`anchor-prior-test` v1.2
+|Läufe |P1 zweimal pro Begriff und Stufe; P2 und P4 einmal pro Begriff und Stufe; eine Aktionsaufgabe pro Begriff, zweimal pro Stufe mit und ohne Begriff. 120 Proben und drei Reinraum-Prüfungen, 1,58 US-Dollar (Haiku 0,03, Sonnet 0,50, Opus 1,05)
+|Reinraum |Ein frischer `claude -p`-Prozess pro Probe mit `--strict-mcp-config --setting-sources "" --tools "" --output-format json`, dem neutralen System-Prompt `You are a helpful assistant.`, `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` und ohne `CLAUDE_ADDITIONAL_DIRECTORIES` und `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD`. Jede Probe lief in einem eigenen, neu angelegten, leeren Git-Repository im Scratchpad der Session, außerhalb des Repositorys. Die Prüfung auf eigene Anweisungen fand auf keiner Stufe eine `CLAUDE.md`, einen Contract oder Memory, nur Hinweise des Harness (Commit-Attribution, Konto). Jede Probe endete nach einem Turn ohne Tool-Aufruf
+|Auswertung |Die Merkmale hat Claude im Antworttext gelesen und per Suchmuster nachgezählt; Claude hat auch den Contract-Entwurf geschrieben. Die Aktions-Prompts enthielten keine `SELF:`-Zeile
+|Nachweis |Den Lauf hat Claude in einer Session mit dem Maintainer durchgeführt und zuerst in https://github.com/LLM-Coding/Semantic-Anchors/issues/960#issuecomment-7868250885[einem Kommentar zu #960] berichtet. Die Rohantworten liegen nicht im Repository
+|Kritik-Recherche |19.12.2026, Englisch, nur für die beiden aufgenommenen Begriffe. Jede Seite wurde einmal abgerufen und als Text gelesen; jedes Zitat in den Anker-Dateien wurde gegen den abgerufenen Text geprüft. _Assertion-Evidence_, gefunden und abgerufen: assertion-evidence.com (Startseite, „Books“, „References“, „Research Papers“, „Creating Assertion-Evidence Handouts“, „Combating Resistance to the Assertion-Evidence Approach“ von Traci Nathans-Kelly, „Handling Resistance in Internship Presentations“ mit der Anmerkung von Annie Phandinh); das Tutorial und die Vorlagenseite auf craftscicom.org; Garner und Alley, „How the Design of Presentation Slides Affects Audience Comprehension“ (International Journal of Engineering Education 29(6), 2013, PDF auf ijee.ie); Garner, Alley, Sawarynski, Wolfe und Zappe, „Assertion-Evidence Slides Appear to Lead to Better Comprehension and Recall of More Complex Concepts“ (ASEE 2011, PDF auf peer.asee.org, in Teilen gelesen); David K. Farkas, „A brief assessment of Michael Alley's ideas regarding the design of PowerPoint slides“ (2010, PDF auf faculty.washington.edu). Nicht gelesen: Alley und Neeley (2005) und Alleys Buch, beide nach der Literaturliste der Website zitiert; die Studie von Garner, Alley und Aippersbach (2016), nach der Zusammenfassung der Website zitiert. Nicht gefunden: eine Replikation durch eine unabhängige Gruppe. Es lief eine Websuche nach Kritik; das ist also kein Beleg, dass keine existiert. _Graceful Degradation_, gefunden und abgerufen: Wiktionary, „graceful degradation“; Wikipedia, „Fault tolerance“, das Ziel der Weiterleitung von „Graceful degradation“; MDN Glossary, „Graceful degradation“; Christian Heilmann, „Graceful degradation versus progressive enhancement“ (W3C Wiki); Aaron Gustafson, „Understanding Progressive Enhancement“ (A List Apart, 07.10.2008); Mike Ulrich, „Addressing Cascading Failures“ (Site Reliability Engineering, Kapitel 22, sre.google); AWS Well-Architected REL05-BP01; Jacob Gabrielson, „Avoiding fallback in distributed systems“ (Amazon Builders' Library, 05.12.2019). Nicht gefunden: ein Urheber oder eine datierte Erstverwendung. Es lief eine Websuche nach der Herkunft; die Ingenieurliteratur der 1960er und 1970er Jahre wurde nicht durchsucht
+|===
+
+=== Erkennung, Mehrdeutigkeit und Zuschreibung
+
+[cols="2,2,3,3"]
+|===
+|Begriff |P1 |P2, vorherrschendes Feld des bloßen Begriffs |P4
+
+|Assertion-Evidence |`recognized=yes`, `richness=rich` in sechs von sechs Läufen |Präsentationsgestaltung auf allen drei Stufen; die Varianten sind Anwendungen einer Idee (Folien, Poster, Texte). Jede Stufe nennt außerdem Nachbarn, die sie vom Begriff abgrenzt: Claim-Evidence-Reasoning und das Toulmin-Modell (Sonnet, Opus), Assurance Cases (Haiku) |Michael Alley auf allen drei Stufen, `confidence=high`
+|Graceful Degradation |rich in sechs von sechs Läufen |Webentwicklung bei Haiku, fehlertolerante Systeme bei Sonnet und Opus; alle drei nennen beides |Auf keiner Stufe ein Urheber, `confidence=low`
+|Demoscene |rich in sechs von sechs Läufen |Subkultur der Computerkunst auf allen drei Stufen; die Varianten sind Größenklassen und Plattformen |Auf keiner Stufe ein einzelner Urheber; ein kollektiver Ursprung in der Cracker-Szene der 1980er Jahre
+|Twelve Principles of Animation |rich in sechs von sechs Läufen |Animation auf allen drei Stufen; die Varianten sind Übertragungen (Lasseter für Computeranimation, Motion Design) |Frank Thomas und Ollie Johnston auf allen drei Stufen, `confidence=high`
+|Storyboard |rich in sechs von sechs Läufen |Film und Animation auf allen drei Stufen; weitere Bedeutungen in UX, E-Learning und, bei Sonnet und Opus, Xcode |Webb Smith bei Sonnet und Opus, `confidence=med`; Haiku verstand die Frage nicht („I can't tell which storyboard you mean.“)
+|===
+
+Haiku meldete in neun von zehn P1-Läufen `reaching=yes`. Die drei vollständig gelesenen Haiku-Listen (Assertion-Evidence, Demoscene, Graceful Degradation) waren konkret.
+
+=== Die Aktionsaufgaben
+
+Jeder Prompt begann mit „Answer only from training knowledge; no tools; plain text.“ Die Bedingung mit Begriff fügte nur die Worte in eckigen Klammern hinzu.
+
+[cols="1,4"]
+|===
+|Begriff |Prompt
+
+|Assertion-Evidence |„[Using the assertion-evidence approach, d]/[D]esign three slides for a talk on how the shipping container changed world trade. For each slide, give the exact on-screen text and describe the visual. Keep it under 250 words.“
+|Graceful Degradation |„A speaker wants a browser slide deck in which every slide is a 3D scene rendered with WebGL. They present from their own laptop and share the link afterwards. [The deck must degrade gracefully.] Write the technical requirements in at most 10 bullets.“
+|Demoscene |„A speaker wants a 60-second animated opening for a conference talk about container shipping. It runs in the browser from one HTML file. [Build it as a demoscene production.] List your technical design decisions for assets, geometry, sound and rendering, in at most 10 bullets.“
+|Twelve Principles of Animation |„A browser-rendered 3D scene shows a harbour at dawn. A crane lowers a single shipping container onto a ship's deck while the camera moves in, and a title line appears. [Apply the Twelve Principles of Animation.] Describe how the container, the camera and the title should move, in at most 8 bullets.“
+|Storyboard |„A speaker plans an animated 3-slide talk on how the shipping container changed world trade. Each slide is a 3D scene. [Write a storyboard]/[Plan the talk] before anything is built. Keep it under 250 words.“
+|===
+
+=== Ergebnisse (Läufe von sechs)
+
+[cols="2,4,1,1"]
+|===
+|Begriff |Merkmal |Baseline |Mit Begriff
+
+|Assertion-Evidence |Die Überschrift jeder Folie ist eine Behauptung in einem ganzen Satz |0 |6
+| |Folie mit einem Themen-Stichwort benannt („Before and After“) |6 |0
+| |Quelle auf der Folie genannt |0 |5
+|Graceful Degradation |Qualität sinkt, wenn die gemessene Frame-Zeit oder Frame-Rate ihr Budget verfehlt |0 |6
+| |Fallback pro Folie, der den Inhalt der Folie trägt, wenn WebGL fehlt |3 |6
+| |Eine fehlschlagende Szene wird isoliert und zeigt ihren eigenen Fallback |0 |2
+|Demoscene |Größenlimit oder Größenklasse eines Intros genannt (4k, 32 KB, 64k) |0 |6
+| |Soundtrack mit Kick-Drum oder Hi-Hats |0 |6
+| |Schnitte oder Effekte an Beat oder BPM gebunden |0 |6
+| |Raymarching oder Signed Distance Fields |0 |5
+| |Datei minifiziert oder gepackt |0 |5
+| |Scanlines |0 |3
+| |Prozedurale Assets statt Bild- oder Modelldateien bevorzugt |6 |6
+| |Klang mit Web Audio synthetisiert |6 |6
+| |Timeline von einer einzigen Uhr getrieben |6 |6
+| |Zufallszahlen mit Seed |2 |3
+|Twelve Principles of Animation |Anticipation genannt |0 |6
+| |Follow-through genannt |0 |6
+| |Secondary Action genannt |0 |6
+| |Easing oder Abbremsen beschrieben |6 |6
+| |Overshoot |2 |5
+|Storyboard |Szene und Animation pro Folie beschrieben |6 |6
+| |Eigene Kamera-Zeile pro Folie |0 |3
+| |Text auf der Folie, Bildunterschrift oder Sprechtext pro Folie |0 |3
+|===
+
+=== Assertion-Evidence: ★★★, Proponent Michael Alley
+
+Der Begriff macht aus Themen-Titeln Behauptungen. Opus ohne den Begriff überschrieb seine erste Folie mit „Slide 1: The Box That Started It“. Mit dem Begriff lautete die Überschrift „Containers cut the cost of loading cargo by more than 97 percent“. Haiku mit dem Begriff: „Standard containers replaced hand-loaded cargo and cut handling costs“. Die bloße Form „assertion-evidence approach“ genügte; die Aufgabe nannte Alley nicht. Fünf von sechs Läufen mit dem Begriff setzten eine Quellenangabe auf die Folie, ohne ihn keiner.
+
+Precise, Rich und Consistent sind erfüllt; Attributable ist nicht nötig, und P4 nennt Alley auf jeder Stufe. Der Gewinn hält auf allen drei Stufen, daher Tier 3.
+
+=== Graceful Degradation: ★★★, Proponent `Community`
+
+Der Begriff trägt zwei Robustheitsregeln, die die bloße Aufgabe auslässt. Alle sechs Läufe mit dem Begriff senkten die Qualität anhand einer gemessenen Frame-Zeit oder Frame-Rate, zum Beispiel Opus: „Adapt quality automatically (pixel ratio, shadows, post-processing) when frame time exceeds the budget.“ Alle sechs gaben jeder Folie einen Fallback mit ihrem Inhalt; ohne den Begriff taten das drei, die anderen drei boten eine Meldung oder ein einzelnes statisches Bild. Eine einzelne fehlschlagende Szene isolierten nur zwei Läufe, Haiku: „Give every slide its own error boundary. If one scene fails to compile or load, show that slide's fallback and keep the rest of the deck running.“ Eine solche Regel muss man ausschreiben.
+
+Precise ist mit einer Spaltung erfüllt: Die Stufen führen mit verschiedenen Feldern, und alle drei nennen beide. Die Varianten wenden eine Idee, verminderte Funktion statt Ausfall, auf verschiedene Systeme an. Nach dem Vorbild des Blast-Radius-Laufs vom 23.11.2026 wurde das als nicht mehrdeutig gelesen; Attributable ist also nicht nötig, und `Community` steht. Der Gewinn hält auf allen drei Stufen, daher Tier 3.
+
+=== Demoscene: ★★★ als Anker, nicht aufgenommen
+
+Schon die Baseline lieferte in sechs von sechs Läufen prozedurale Assets, synthetisierten Klang und eine von einer Uhr getriebene Timeline, weil die Aufgabe eine einzige HTML-Datei verlangte. Der Begriff fügte ein Größenlimit hinzu (Sonnet: „target under 32 KB, or under 8 KB minified for a "4k intro" feel“), einen Soundtrack im Takt (Opus: „a 4-on-the-floor kick from a pitch-swept sine“) und Retro-Effekte (Haiku: „Apply a restricted palette, cheap bloom from downsampled blurs, scanlines, and film grain for the retro look.“). Fünf Läufe minifizierten oder packten die Datei, zwei davon als Option. Der Begriff aktiviert auf allen Stufen zuverlässig. Vorgeschlagen wurde er nicht, weil der Aufgaben-Prompt hinter dem Contract-Entwurf langsame, schwere Kamerafahrten, eine zurückhaltende Palette und nicht minifizierten Szenen-Code verlangt.
+
+=== Twelve Principles of Animation: ★★★ als Anker, nicht aufgenommen
+
+Mit dem Begriff nannten sechs von sechs Läufen Anticipation, Follow-through und Secondary Action; ohne ihn keiner. Schon die Baseline bremste in sechs von sechs Läufen ab oder nutzte Easing. Der Begriff brachte mehr Overshoot, zum Beispiel Sonnet zur Titelzeile: „It fades and slides in with ease-out, overshoots slightly, then settles.“ Vorgeschlagen wurde er nicht, weil der Aufgaben-Prompt hinter dem Contract-Entwurf langsame, schwere Kamerafahrten verlangt und der Begriff Bewegung hinzufügt, über das Easing hinaus, das schon die Baseline liefert.
+
+=== Storyboard: kein Anker
+
+Beide Bedingungen beschrieben Szene und Animation pro Folie. Der Begriff fügte in drei von sechs Läufen eine eigene Kamera-Zeile hinzu und in dreien Text auf der Folie oder Sprechtext pro Folie. Das bloße Wort hat mehrere Bedeutungen jenseits des Films, und keine Stufe nennt einen Urheber mit hoher Sicherheit. Es bleibt im Contract-Entwurf ein gewöhnliches Wort und wurde nicht vorgeschlagen; deshalb gibt es keinen Eintrag bei den abgelehnten Vorschlägen.
+
+=== Was der Lauf für den Contract-Entwurf bedeutet
+
+Zwei Zeilen des Entwurfs in https://github.com/LLM-Coding/Semantic-Anchors/issues/960[#960] stützen sich jetzt auf Assertion-Evidence und Graceful Degradation. Der Entwurf ging von 223 auf 219 Wörter: Die Anker machen ihn genauer und sparen vier Wörter.
+
+=== Was nicht getestet wurde
+
+* Eine Aktionsaufgabe pro Begriff. Eine zweite Aufgabe könnte eine Stufe verschieben.
+* Der Contract-Entwurf selbst wurde nicht auf Lift gegen eine Baseline und gegen die in einem Satz genannten Anker getestet.
+* Ob die Antworten jeden Begriff so anwenden, wie seine Quellen ihn definieren, wurde gelesen, nicht bewertet.
+* Ältere Modellgenerationen und andere Modellfamilien wurden nicht gemessen.
