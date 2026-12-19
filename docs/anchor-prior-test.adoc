@@ -93,7 +93,7 @@ A criteria matrix (four criteria × model tier), a prior-density judgement, a ti
 * Separate recall from execution. A model may apply a move it cannot define, and the reverse also happens.
 * State the model set. Older generations are usually unreachable and are not tested, so any gap is reported as a lower bound, not a ceiling.
 * If only one tier was available, say so and lower the stated confidence.
-* Write the record from the raw answers, not from memory. Every number is recounted by script. Every quote is read in the raw answer first: it must be verbatim and must show the marker it is cited for. Every statement about an issue, a prompt or a source is checked against that text.
+* Write the record from the raw answers, not from memory. Every number is recounted by script. Every quoted answer is checked against the raw answer: it must be verbatim and must show the marker it is cited for. A quoted prompt or source, and any statement about one, is checked against its own text.
 
 == Where the results live
 

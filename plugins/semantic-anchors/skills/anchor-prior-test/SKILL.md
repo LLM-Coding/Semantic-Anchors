@@ -33,7 +33,7 @@ Two facts drive the whole method:
 2. **Open a clean room.** Run a *fresh* `claude -p` process — **never a sub-agent** (sub-agents inherit this project's `CLAUDE.md` and memory and will give circular results). See `references/clean-room.md`.
 3. **Run the probe battery.** Four probe types across at least two model tiers (weak + strong), with at least two runs of the decisive probe. See `references/probe-battery.md`.
 4. **Score.** Map results to the four criteria, prior density, and a tier (★). See `references/scoring.md`.
-5. **Emit.** A verdict plus either a ready-to-post verdict comment for the proposal issue, or a `rejected-proposals.adoc` entry with the reason. First check every number and every quote against the raw answers (honesty rules in `references/scoring.md`).
+5. **Emit.** A verdict plus either a ready-to-post verdict comment for the proposal issue, or a `rejected-proposals.adoc` entry with the reason. First check every number and every quote against its source: the raw answers, the prompt or the cited text (honesty rules in `references/scoring.md`).
 
 ## Critical gotchas — do not skip
 

@@ -15,7 +15,7 @@ Full detail in the link:#/prior-tests[prior-test register], run 2026-12-19, cand
 
 *Anchor Prior Test -- the record is checked against the raw answers:*
 
-* The link:#/anchor-prior-test[Anchor Prior Test] skill, now v1.3, has a fifth honesty rule: before a number or a quote goes into a verdict or the register, the number is recounted by script and the quote is read in the raw answer. The rule comes from the retro of https://github.com/LLM-Coding/Semantic-Anchors/pull/963[#963], where review corrected three statements in the register that did not match the data or the source.
+* The link:#/anchor-prior-test[Anchor Prior Test] skill, now v1.3, has a fifth honesty rule. Before a number or a quote goes into a verdict or the register, the number is recounted by script and the quote is checked against its source: a quoted answer against the raw answer, a quoted prompt or source against its own text. The rule comes from the retro of https://github.com/LLM-Coding/Semantic-Anchors/pull/963[#963], where review corrected three statements in the register that did not match the data or the source.
 
 == 2026-11-28
 
