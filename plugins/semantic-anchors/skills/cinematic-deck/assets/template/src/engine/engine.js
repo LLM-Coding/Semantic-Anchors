@@ -28,6 +28,7 @@ export function start(deck) {
   const usesIdle = new Set() // slides whose update() reads ctx.idle
   let grabbed = null // { slide, beat, value } while the speaker has moved that handle
   let dirty = true
+  let dragging = null // the handle that is being pulled
   const spot = new THREE.Vector3() // reused for every projection
 
   document.title = deck.title
@@ -167,6 +168,7 @@ export function start(deck) {
     const def = deck.slides[now.slide]
     const handle = def.handle
     if (grabbed && (grabbed.slide !== line.slide || grabbed.beat !== line.beat)) grabbed = null
+    if (dragging !== handleNow()) dragging = null // the speaker went on while holding it
     const stage = stageOf(now.slide)
     write(def, stage)
     for (const s of stages) if (s) for (const l of s.labels) l.el.hidden = true
@@ -276,7 +278,6 @@ export function start(deck) {
   // ---------------------------------------------------------------- the handle
 
   const grip = $('handle')
-  let dragging = null // the handle that is being pulled
   const handleNow = () => {
     const handle = deck.slides[line.slide].handle
     return handle?.beat === line.beat ? handle : null
@@ -290,8 +291,7 @@ export function start(deck) {
     grip.setPointerCapture(e.pointerId)
   })
   grip.addEventListener('pointermove', (e) => {
-    // the speaker may have gone on with a key while still holding the handle
-    if (!dragging || dragging !== handleNow()) return
+    if (!dragging) return
     const { from, to } = dragging
     const [a, b] = [toScreen(from), toScreen(to)]
     if (!a || !b) return
