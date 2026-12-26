@@ -2,6 +2,16 @@
 
 A chronological record of all semantic anchors added to the catalog. Community contributors are credited with thanks.
 
+== 2026-12-26
+
+*Three contracts ask for content, not only for form (https://github.com/LLM-Coding/Semantic-Anchors/issues/965[#965]):*
+
+* *link:#/contracts[Crosscutting Concepts]* now starts with 8.1 Domain Model: the terms of the domain, the states of its main objects and the rules that connect them. The other five concepts move down by one, so 8.1 to 8.5 become 8.2 to 8.6. If you adopt the new text, renumber existing documents or keep their order.
+* *link:#/contracts[Architecture Documentation]* now opens with "Content comes before form": first settle what happens on failure, how data is restored and who may do what. It also tells the model to go on without a note if the `arc42-documentation` skill is not available.
+* *link:#/contracts[Backlog Management]* now asks for at least one Won't and the reason for it.
+
+*Tested before the change.* One small task per contract on Haiku 5.5, Sonnet 5.6 and Mistral Large 4, five runs each, old text against new, English only. The domain model got its own section in 0 of 15 answers with the old text and in 15 of 15 with the new one. How the backup is restored was settled in 6 of 14 answers and in 15 of 15, a Won't was named in 9 of 15 and in 14 of 15. In a blind comparison by Sonnet 5.6, the new text won 13 to 1 for Crosscutting Concepts and 12 to 1 for Architecture Documentation; Backlog Management ended 7 to 7. Numbers, limits and four new wordings that were not adopted: https://github.com/LLM-Coding/Semantic-Anchors/issues/965[#965].
+
 == 2026-12-19
 
 *New anchors -- Assertion-Evidence Approach and Graceful Degradation:*
