@@ -9,9 +9,10 @@ Der Contract ist kurz und immer geladen. Er wirkt auch ohne den Skill, aber dann
 
 == Was der Skill tut
 
-. *Fakten und Storyboard.* Der Agent prüft jede Zahl an einer Quelle und zeigt eine Zeile pro Beat, bevor er Code schreibt.
-. *Walking Skeleton.* Ein Befehl kopiert die Vorlage, installiert three.js, esbuild und die Schriften und prüft zwei Beispiel-Slides.
-. *Eine Slide nach der anderen.* Der Agent baut eine Szene aus einem kleinen Baukasten, prüft sie und sieht sich die Bilder an.
+. *Fakten.* Der Agent prüft jede Zahl an einer Quelle.
+. *Start.* Ein Befehl kopiert die Vorlage, installiert three.js, esbuild und die Schriften und prüft zwei Beispiel-Slides.
+. *Storyboard.* Der Agent schreibt `storyboard.md`, eine Zeile pro Beat, bevor er eine Szene baut. Der Check meldet einen Beat ohne Zeile.
+. *Eine Slide nach der anderen, Slide 1 zuerst.* Der Agent baut eine Szene aus einem kleinen Baukasten, prüft sie und sieht sich die Bilder an.
 . *Definition of Done.* `npm run check` spielt das Deck in einem Browser ohne Fenster ab und speichert von jedem Beat ein Bild.
 
 == Was der Check misst

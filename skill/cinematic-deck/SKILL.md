@@ -22,6 +22,7 @@ Do not write an engine. Copy the one in `assets/template/` and spend the time on
 
 | File | What it is |
 |---|---|
+| `storyboard.md` | one row per beat. **You write this first.** |
 | `src/deck.js` | title, accent colour, list of slides. **You edit this.** |
 | `src/slides/*.js` | one file per slide. **You write these.** The two that are there are examples: replace them. |
 | `src/engine/` | timeline, camera, light, scene kit, presenter keys. Leave it alone. |
@@ -30,22 +31,11 @@ Do not write an engine. Copy the one in `assets/template/` and spend the time on
 
 It needs Node with access to npm, and Chrome, Edge or Chromium for the check. If one of them is missing, say so before you start.
 
-## Step 1: Facts and storyboard
+## Step 1: Facts
 
 Check every fact and figure against a source. Note the source; it goes on the slide. Keep a list of what you corrected.
 
-Then show the storyboard, before any code, also when nobody is there to approve it. One row per beat:
-
-| Beat | Line on screen | What the scene shows as proof | What changes |
-|---|---|---|---|
-| 1.1 | One short sentence that claims something | The thing itself, at its real size | It arrives, grows, fills up, breaks |
-
-- One slide is one place with its own mood of light. Two to four beats belong to it.
-- The line says what the fact means, not only what it is. "A ton cost six dollars by hand and sixteen cents in a box" beats "Loading costs fell".
-- Cover the line and look at the scene in your mind. If nobody could guess what it is about, find another scene.
-- Everything else that the speaker says goes into `notes`.
-
-## Step 2: Walking skeleton
+## Step 2: Start the deck
 
 ```bash
 node <this skill>/scripts/new-deck.mjs deck-src
@@ -53,13 +43,26 @@ node <this skill>/scripts/new-deck.mjs deck-src
 
 This copies the template, installs its packages, and builds and checks the two example slides. When that passes, the machine can do everything the deck needs.
 
-Read [references/scenes.md](references/scenes.md) and one example slide. They are all you need to write scenes; do not read the engine or `check.mjs`. Replace the examples with your slide 1 and run `npm run check` in `deck-src`. Look at `check/sheet.png`. Go on only when slide 1 is right. If the handle belongs to a later slide, the check reports `has no handle` until that slide exists; this is the one failure you may leave for now.
+## Step 3: Storyboard
 
-## Step 3: One slide at a time
+Write `deck-src/storyboard.md` before any scene, and show it to the user. Do it also when nobody is there to approve it: it is where you notice that a scene proves nothing. One row per beat; the check reports a beat without one.
+
+- One slide is one place with its own mood of light. Two to four beats belong to it.
+- The line says what the fact means, not only what it is. "A ton cost six dollars by hand and sixteen cents in a box" beats "Loading costs fell".
+- Cover the line and look at the scene in your mind. If nobody could guess what it is about, find another scene.
+- Everything else that the speaker says goes into `notes`.
+
+## Step 4: Walking skeleton
+
+Read [references/scenes.md](references/scenes.md) and one example slide. They are all you need to write scenes; do not read the engine or `check.mjs`. Delete the examples, write slide 1 and nothing else, and run `npm run check` in `deck-src`. Open `check/sheet.png`. What is wrong on slide 1 would be wrong on every slide, so go on only when it is right.
+
+If the handle belongs to a later slide, the check reports `has no handle` until that slide exists; this is the one failure you may leave for now.
+
+## Step 5: One slide at a time
 
 Write the next slide, add it to `src/deck.js`, run `npm run check`, look at the pictures, repair, go on.
 
-## Step 4: Definition of done, per slide
+## Step 6: Definition of done, per slide
 
 1. `npm run check` reports no failure. Every warning is repaired or has a reason you can name.
 2. You opened the picture of every beat in `check/` and answered for each one:
@@ -71,7 +74,7 @@ Write the next slide, add it to `src/deck.js`, run `npm run check`, look at the 
 
 The check cannot judge the first three questions. They are the ones that decide whether the deck is good.
 
-## Step 5: Hand over
+## Step 7: Hand over
 
 Copy `deck.html` to where the user wants it and keep `deck-src/` next to it, without `node_modules/`. Tell the user:
 

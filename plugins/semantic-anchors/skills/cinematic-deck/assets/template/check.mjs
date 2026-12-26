@@ -2,7 +2,7 @@
 // Writes one picture per beat and sheet.png to check/. It cannot see whether a scene is good:
 // look at the pictures.
 import { createRequire } from 'node:module'
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
 const SMALLEST = 30 // px on a stage of 1920 x 1080, the same limit as in style.css
@@ -127,6 +127,12 @@ async function checkBeats() {
     await end(b)
   }
 
+  const storyboard = existsSync('storyboard.md') ? readFileSync('storyboard.md', 'utf8') : ''
+  for (const b of list) {
+    const row = storyboard.split('\n').find((r) => r.split('|')[1]?.trim() === b.name)
+    if (!row) fail(b.name, 'has no row in storyboard.md')
+    else if (!row.includes(b.line)) warn(b.name, 'has another line in storyboard.md than on screen')
+  }
   if (!list.some((b) => b.handle)) fail('deck', 'has no handle that the speaker can drag')
   for (const url of log.requests) fail('deck', `asks the network for ${url}`)
   for (const text of new Set(log.errors)) fail('deck', `error in the page: ${text}`)

@@ -9,9 +9,10 @@ The contract is short and always loaded. It works without the skill, but then ev
 
 == What the skill does
 
-. *Facts and storyboard.* The agent checks every figure against a source and shows one row per beat before it writes code.
-. *Walking skeleton.* One command copies the template, installs three.js, esbuild and the fonts, and checks two example slides.
-. *One slide at a time.* The agent writes a scene from a small kit of solid things, builds, checks and looks at the pictures.
+. *Facts.* The agent checks every figure against a source.
+. *Start.* One command copies the template, installs three.js, esbuild and the fonts, and checks two example slides.
+. *Storyboard.* The agent writes `storyboard.md`, one row per beat, before it writes a scene. The check reports a beat without a row.
+. *One slide at a time, slide 1 first.* The agent writes a scene from a small kit of solid things, builds, checks and looks at the pictures.
 . *Definition of done.* `npm run check` plays the deck in a headless browser and saves a picture of every beat.
 
 == What the check measures

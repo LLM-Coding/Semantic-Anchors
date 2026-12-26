@@ -91,6 +91,14 @@ body.bright #band {
   right: var(--margin);
 }
 
+/* Chromium leaves out the part of the canvas behind an opaque box, and for WebGL it cuts the hole
+   at the mirrored height: a black bar appears elsewhere. A box that is not quite opaque is safe. */
+.label,
+#handle,
+#panel {
+  opacity: 0.998;
+}
+
 /* A label stands on a thin stem, so that it does not cover what it names. */
 .label {
   position: fixed;

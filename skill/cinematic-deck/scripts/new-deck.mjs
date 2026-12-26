@@ -34,4 +34,8 @@ for (const [what, args] of [
     process.exit(status ?? 1)
   }
 }
-console.log('Ready. Replace the slides in src/slides/ and list yours in src/deck.js.')
+console.log(`
+The machine can build decks. Now, in this order:
+1. storyboard.md: replace the rows with yours, one per beat, and show them to the user.
+2. src/slides/: delete the examples, write slide 1 only, list it in src/deck.js.
+3. npm run check, then open check/sheet.png. Go on to slide 2 when slide 1 is right.`)
