@@ -68,7 +68,7 @@ Die beiden kleinen Modelle behalten den Namen und liefern eine andere Methode: K
 [TIP]
 ====
 Begriffe, die nicht als Semantic Anchors qualifizieren, können trotzdem als link:#/contracts[Semantic Contracts] nützlich sein.
-Ein Contract definiert, was ein Begriff in deinem Projekt bedeutet — entweder durch Komposition etablierter Anker oder durch eigene Definitionen, die nur in deinem Team existieren.
+Ein Contract definiert, was ein Begriff in deinem Team bedeutet, und zwar in jedem Projekt — meist durch Komposition mehrerer etablierter Anker, manchmal durch eine eigene Definition, die nur dein Team hat.
 ====
 
 == Wie wir bewerten
