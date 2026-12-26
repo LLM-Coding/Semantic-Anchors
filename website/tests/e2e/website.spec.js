@@ -615,3 +615,29 @@ test.describe('Style gallery (#872)', () => {
     await expect(guide).toBeVisible()
   })
 })
+
+test.describe('AsciiDoc renderer loading (#968)', () => {
+  // Invariant: only the anchor modal renders AsciiDoc in the browser, so only
+  // opening it may fetch the asciidoctor chunk. A page view must not, or every
+  // visitor pays ~100 KB gzip for a feature most never use.
+  const isAsciidoctorChunk = (url) => /\/assets\/asciidoctor[^/]*\.js$/.test(url)
+
+  test('a page view requests no asciidoctor chunk', async ({ page }) => {
+    const requested = []
+    page.on('request', (r) => isAsciidoctorChunk(r.url()) && requested.push(r.url()))
+    await page.goto('./')
+    await page.waitForSelector('.anchor-card', { timeout: 10000 })
+    await page.waitForLoadState('networkidle')
+    expect(requested).toEqual([])
+  })
+
+  test('opening an anchor modal requests the asciidoctor chunk', async ({ page }) => {
+    await page.goto('./')
+    await page.waitForSelector('.anchor-card', { timeout: 10000 })
+    await page.waitForLoadState('networkidle')
+    const chunk = page.waitForRequest((r) => isAsciidoctorChunk(r.url()))
+    await page.locator('.anchor-card').first().click()
+    await chunk
+    await expect(page.locator('#modal-content h1')).toBeVisible()
+  })
+})

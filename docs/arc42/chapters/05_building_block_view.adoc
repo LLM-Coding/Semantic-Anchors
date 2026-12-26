@@ -318,7 +318,7 @@ AsciiDoc wird an zwei Stellen in HTML umgewandelt, beide mit `@asciidoctor/core`
 **Laufzeit (`website/src/components/anchor-modal.js`):**
 
 * Rendert nur den Anker, den das Modal gerade zeigt
-* Führt `@asciidoctor/core` erst beim ersten Öffnen per dynamischem `import()` aus; Vite legt es in einen eigenen Chunk `asciidoctor-core` (`website/vite.config.js`). Der Build trägt diesen Chunk aber als `modulepreload` in jede HTML-Seite ein, der Browser lädt ihn also bei jedem Seitenaufruf herunter
+* Führt `@asciidoctor/core` erst beim ersten Öffnen per dynamischem `import()` aus; Vite legt es wegen des dynamischen Imports in einen eigenen Chunk `asciidoctor-core-<hash>.js`; `website/vite.config.js` vergibt nur den Dateinamen (`chunkFileNames`). Keine HTML-Seite referenziert den Chunk, der Browser lädt ihn erst beim Öffnen des Modals (geprüft vom E2E-Test „AsciiDoc renderer loading (#968)“ in `website/tests/e2e/website.spec.js`)
 * Optionen: `safe: 'secure'` (keine `include::`, kein Dateizugriff), `showtitle`, `sectanchors`
 * Kein Cache für gerendertes HTML; nur das geladene Modul wird wiederverwendet
 
