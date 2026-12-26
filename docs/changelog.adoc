@@ -4,10 +4,15 @@ A chronological record of all semantic anchors added to the catalog. Community c
 
 == 2026-12-26
 
+*New skill -- cinematic-deck:*
+
+* The link:#/cinematic-deck-skill[cinematic-deck] skill -- https://github.com/LLM-Coding/Semantic-Anchors/issues/971[#971] -- is the how-to behind the link:#/contract/cinematic-deck[Cinematic Deck] contract. It brings a tested engine (three.js, bundled into one offline HTML file), a kit for scenes, presenter controls and one command that starts a deck. Its check script plays the deck in a headless browser and measures text size, contrast, light, backward play, the drag handle and what happens when a scene fails. It found all 14 faults that were built into test decks on purpose.
+* The plugin version rises to 0.12.0, so that installations receive the skill with the next update.
+
 *New contract -- Cinematic Deck:*
 
 * The *link:#/contracts[Cinematic Deck]* contract (category Communication, EN + DE) -- https://github.com/LLM-Coding/Semantic-Anchors/issues/960[#960] -- describes a talk as a film the speaker steps through: one HTML file, every slide a live 3D scene, every step a beat with its own line. It combines *link:#/anchor/assertion-evidence[Assertion-Evidence]*, *link:#/anchor/graceful-degradation[Graceful Degradation]*, *link:#/anchor/walking-skeleton[Walking Skeleton]*, *link:#/anchor/thin-vertical-slice[Thin Vertical Slice]*, *link:#/anchor/definition-of-done[Definition of Done]* and *link:#/anchor/wcag-22-aa[WCAG 2.2 AA]*, and adds what no anchor covers: animation that also runs backward, and a handle the speaker can drag.
-* The contract refers to a skill `cinematic-deck` for the engine. The skill does not exist yet (https://github.com/LLM-Coding/Semantic-Anchors/issues/971[#971]); the contract was tested without it.
+* The contract refers to the skill `cinematic-deck` for the engine (see the entry above). It was tested without the skill.
 
 *Tested before the change.* Six finished decks per condition, built by Haiku 5.5 and Sonnet 5.6, English only. All six decks with the contract are divided into beats, against one of six without instructions and none of six with the anchor names alone. In a blind comparison by two Claude models, the contract won 19 of 24 verdicts against no instructions. It does not make the content richer, and a deck costs more: USD 0.52 instead of 0.05 with Haiku, 1.06 instead of 0.64 with Sonnet. Two late edits and the German text are not measured. Numbers and limits: https://github.com/LLM-Coding/Semantic-Anchors/issues/960[#960].
 

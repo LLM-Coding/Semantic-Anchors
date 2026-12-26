@@ -163,6 +163,7 @@ function initApp() {
   addRoute('/brownfield-fair-comparison', renderBrownfieldFairComparisonPage)
   addRoute('/socratic-recovery-skill', renderSocraticRecoverySkillPage)
   addRoute('/arc42-documentation-skill', renderArc42DocumentationSkillPage)
+  addRoute('/cinematic-deck-skill', renderCinematicDeckSkillPage)
   addRoute('/anchor-prior-test', renderAnchorPriorTestPage)
   addRoute('/prior-tests', renderPriorTestsPage)
   addRoute('/harness-inventory', renderHarnessInventoryPage)
@@ -340,6 +341,15 @@ function renderArc42DocumentationSkillPage() {
   pageContent.innerHTML = renderDocPage()
   updateActiveNavLink()
   loadDocContent('docs/arc42-documentation-skill.adoc')
+}
+
+function renderCinematicDeckSkillPage() {
+  const pageContent = document.getElementById('page-content')
+  if (!pageContent) return
+
+  pageContent.innerHTML = renderDocPage()
+  updateActiveNavLink()
+  loadDocContent('docs/cinematic-deck-skill.adoc')
 }
 
 function renderAnchorPriorTestPage() {
@@ -670,6 +680,8 @@ function handleLanguageChange() {
     loadDocContent('docs/socratic-recovery-skill.adoc')
   } else if (currentRoute === '/arc42-documentation-skill') {
     loadDocContent('docs/arc42-documentation-skill.adoc')
+  } else if (currentRoute === '/cinematic-deck-skill') {
+    loadDocContent('docs/cinematic-deck-skill.adoc')
   } else if (currentRoute === '/anchor-prior-test') {
     loadDocContent('docs/anchor-prior-test.adoc')
   } else if (currentRoute === '/prior-tests') {

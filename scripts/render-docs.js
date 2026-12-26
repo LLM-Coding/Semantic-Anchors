@@ -231,6 +231,15 @@ async function main() {
   )
 
   await renderFile(
+    path.join(ROOT, 'docs/cinematic-deck-skill.adoc'),
+    path.join(WEB_DOCS, 'cinematic-deck-skill.html')
+  )
+  await renderFile(
+    path.join(ROOT, 'docs/cinematic-deck-skill.de.adoc'),
+    path.join(WEB_DOCS, 'cinematic-deck-skill.de.html')
+  )
+
+  await renderFile(
     path.join(ROOT, 'docs/anchor-prior-test.adoc'),
     path.join(WEB_DOCS, 'anchor-prior-test.html')
   )

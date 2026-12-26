@@ -1,0 +1,94 @@
+= Skill: Cinematic Deck
+:toc:
+
+Das Projekt Semantic Anchors liefert einen **Claude Code Skill**, der einen Vortrag als Film baut, den die vortragende Person Schritt für Schritt steuert: eine HTML-Datei, die offline läuft, jede Slide eine live gerenderte 3D-Szene, jeder Schritt ein Beat mit eigener Zeile. Er ist das How-to zum link:#/contract/cinematic-deck[Contract Cinematic Deck]. Der Contract sagt, was ein Deck ausmacht; der Skill bringt die Engine und das Vorgehen mit.
+
+== Warum ein Contract *und* ein Skill
+
+Der Contract ist kurz und immer geladen. Er wirkt auch ohne den Skill, aber dann schreibt das Modell für jedes Deck eine neue Engine. Die Messungen in https://github.com/LLM-Coding/Semantic-Anchors/issues/960[#960] haben gezeigt, wo das schadet: zu kleine Quellenzeilen, ein Griff, der nur die Ansicht drehte, und eine fehlerhafte Szene, die alle anderen abschaltete. So etwas gehört in getesteten Code, nicht in noch mehr Text.
+
+== Was der Skill tut
+
+. *Fakten und Storyboard.* Der Agent prüft jede Zahl an einer Quelle und zeigt eine Zeile pro Beat, bevor er Code schreibt.
+. *Walking Skeleton.* Ein Befehl kopiert die Vorlage, installiert three.js, esbuild und die Schriften und prüft zwei Beispiel-Slides.
+. *Eine Slide nach der anderen.* Der Agent baut eine Szene aus einem kleinen Baukasten, prüft sie und sieht sich die Bilder an.
+. *Definition of Done.* `npm run check` spielt das Deck in einem Browser ohne Fenster ab und speichert von jedem Beat ein Bild.
+
+== Was der Check misst
+
+* Kein Text unter 30 Pixeln auf einer Bühne von 1920 × 1080, und ein Kontrast von mindestens 4,5 zu 1 gegen die Szene dahinter
+* Dasselbe Bild auf dem Hinweg und auf dem Rückweg, am Ende und in der Mitte jedes Beats
+* Ein Griff, der der Maus folgt und etwas in der Szene bewegt
+* Eine fehlerhafte Szene zeigt ihren Titel, und die anderen Slides laufen weiter; ohne WebGL bleibt der Text
+* Keine Anfrage ins Netz und kein Fehler auf der Seite
+* Eine eigene Zeile für jeden Beat, höchstens zweizeilig; kein Text, der sich überlappt oder abgeschnitten ist
+
+Er warnt außerdem vor dunklen Szenen, vor kleinen oder verdeckten Motiven und vor Zahlen ohne Quelle. Ob eine Szene ihre Zeile belegt, kann er nicht beurteilen. Deshalb verlangt das Vorgehen, dass der Agent jedes Bild ansieht.
+
+== Auf der Bühne
+
+[cols="1,3"]
+|===
+|Taste |Wirkung
+
+|Rechts, Leertaste
+|Nächster Beat
+
+|Links
+|Vorheriger Beat, rückwärts abgespielt
+
+|Umschalt + Pfeil
+|Von Hand vor- und zurückspulen
+
+|Hoch, Runter
+|Den Griff bewegen
+
+|N
+|Notizen, nächste Zeile und Uhr in einem zweiten Fenster
+
+|O
+|Übersicht aller Beats
+
+|F, B, ?
+|Vollbild, schwarzes Bild, alle Tasten
+|===
+
+Öffne `deck.html?bench` auf dem Laptop, mit dem du vorträgst. Das Deck läuft einmal durch und zeigt, ob es 60 Bilder pro Sekunde hält.
+
+== Installation
+
+Der Skill folgt der Spezifikation von https://agentskills.io[agentskills.io] und ist Teil des Claude-Code-Plugins von Semantic Anchors. Er braucht Node mit Zugriff auf npm und für den Check Chrome, Edge oder Chromium.
+
+**Empfohlen: Installation über den Claude Code Plugin Marketplace.** In einer beliebigen Claude-Code-Session:
+
+[source,text]
+----
+/plugin marketplace add LLM-Coding/Semantic-Anchors
+/plugin install semantic-anchors@semantic-anchors
+----
+
+**Alternative: den Skill von Hand einbinden**, wenn der Marketplace nicht verfügbar ist:
+
+[source,markdown]
+----
+## Skills
+
+Use the cinematic-deck skill from
+https://github.com/LLM-Coding/Semantic-Anchors/tree/main/skill/cinematic-deck
+when asked to build a cinematic deck.
+----
+
+== Was im Skill steckt
+
+* `SKILL.md` -- das Vorgehen und die Definition of Done
+* `references/scenes.md` -- wie man eine Szene schreibt: Kamera, Labels, Griff, Baukasten
+* `scripts/new-deck.mjs` -- startet ein Deck mit einem Befehl
+* `assets/template/` -- Engine, zwei Beispiel-Slides, `build.mjs` und `check.mjs`
+
+Die Vorlage installiert three.js (MIT), esbuild (MIT), playwright-core (Apache 2.0) und die Schriften Newsreader und Geist Mono (beide SIL Open Font License 1.1) aus npm.
+
+== Siehe auch
+
+* link:#/contract/cinematic-deck[Cinematic Deck] -- der Contract, den dieser Skill umsetzt
+* link:#/contract/presentation-planning[Präsentation planen] -- den Vortrag planen, bevor er gebaut wird
+* link:#/anchor/assertion-evidence[Assertion-Evidence Approach] -- die Idee hinter einer Zeile und einer Szene pro Beat

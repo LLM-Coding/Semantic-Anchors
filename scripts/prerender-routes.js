@@ -157,6 +157,17 @@ const ROUTES = [
       'Installierbarer Claude Code Skill mit der Prozedur zum Erstellen einer arc42-Architekturdokumentation: die Cross-Section-Traceability-Regeln, die Kapitel-11-Struktur (Risiken vs. Technische Schuld), das ADR-zu-Risiko-ID-Wiring und die sechsteilige Quality-Attribute-Scenario-Form. Das How-to-Gegenstück zum Architekturdokumentation-Contract.',
   },
   {
+    path: '/cinematic-deck-skill',
+    fragment: 'docs/cinematic-deck-skill.html',
+    title: 'Cinematic Deck Skill — Semantic Anchors',
+    description:
+      'Installable Claude Code Skill that builds a talk as a film the speaker steps through: one offline HTML file, every slide a live 3D scene. Brings a tested engine, a scene kit, presenter controls and a check for text size, contrast, light and backward play. The how-to companion to the Cinematic Deck contract.',
+    fragmentDe: 'docs/cinematic-deck-skill.de.html',
+    titleDe: 'Cinematic-Deck-Skill — Semantic Anchors',
+    descriptionDe:
+      'Installierbarer Claude Code Skill, der einen Vortrag als Film baut, den die vortragende Person steuert: eine HTML-Datei, die offline läuft, jede Slide eine 3D-Szene. Mit getesteter Engine, Szenen-Baukasten, Presenter-Steuerung und einem Check für Schriftgröße, Kontrast, Licht und Rückwärtslauf. Das How-to-Gegenstück zum Contract Cinematic Deck.',
+  },
+  {
     path: '/training-data-vs-practice',
     fragment: 'docs/training-data-vs-practice.html',
     title: 'An Anchor Delivers Only as Far as the Prior Reaches — Semantic Anchors',
