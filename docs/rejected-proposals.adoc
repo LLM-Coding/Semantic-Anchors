@@ -77,7 +77,7 @@ The two small models keep the name and deliver a different method: neither showe
 [TIP]
 ====
 Terms that don't qualify as semantic anchors can still be useful as link:#/contracts[Semantic Contracts].
-A contract defines what a term means in your project — either by composing established anchors or by providing custom definitions that only exist within your team.
+A contract defines what a term means in your team, in every project — usually by combining several established anchors, sometimes by a definition that only your team has.
 ====
 
 == How We Evaluate

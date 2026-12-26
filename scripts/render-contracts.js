@@ -125,8 +125,8 @@ function renderContractDetail(contract, lang, required = []) {
   const template = de ? contract.templateDe || contract.template : contract.template
   const backText = de ? '← Alle Semantic Contracts' : '← All Semantic Contracts'
   const intro = de
-    ? 'Ein Semantic Contract: Vokabular, das dein Projekt selbst mitliefert — zum Einsetzen in deine CLAUDE.md / AGENTS.md.'
-    : 'A semantic contract: vocabulary your project supplies itself — ready to drop into your CLAUDE.md / AGENTS.md.'
+    ? 'Ein Semantic Contract: Vokabular, das dein Team selbst mitliefert — zum Einsetzen in deine CLAUDE.md / AGENTS.md.'
+    : 'A semantic contract: vocabulary your team supplies itself — ready to drop into your CLAUDE.md / AGENTS.md.'
   const relatedHeading = de ? 'Verwandte Anker' : 'Related Anchors'
 
   return `
@@ -158,8 +158,8 @@ async function main() {
 <p class="text-[var(--color-text-secondary)] mb-6">
   Semantic Anchors reference public knowledge that LLMs already understand.
   But your team's conventions, templates, and definitions need Semantic Contracts.
-  A contract defines what a term means in your project — either by composing
-  established anchors or by providing custom definitions that only exist within your team.
+  A contract defines what a term means in your team, in every project — usually by combining
+  several established anchors, sometimes by a definition that only your team has.
 </p>
 <div class="grid gap-4 md:grid-cols-2">
   ${contracts.map((c) => renderContract(c, required(c.id, 'en'))).join('\n')}

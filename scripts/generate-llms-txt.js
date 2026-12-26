@@ -291,7 +291,7 @@ const DOC_PAGES = [
     title: 'Semantic Contracts',
     url: 'https://llm-coding.github.io/Semantic-Anchors/contracts',
     summary:
-      'Composable contracts that define what terms mean in your project — pick and copy into your AGENTS.md or CLAUDE.md.',
+      'Composable contracts that define what terms mean in your team, in every project — pick and copy into your AGENTS.md or CLAUDE.md.',
   },
   {
     title: 'AgentSkill',
@@ -530,8 +530,8 @@ function generateLlmsIndexTxt(bundles) {
     '',
     `## Semantic Contracts — ${contractCount} ready-made definitions to drop into a project`,
     '',
-    `- [All contracts as one text](${SITE_URL}contracts.txt): what terms mean in a project,` +
-      ' composed from anchors or defined by a team.',
+    `- [All contracts as one text](${SITE_URL}contracts.txt): what terms mean in a team, in every project,` +
+      ' combined from anchors or defined by the team.',
     `- [Contracts overview](${SITE_URL}contracts/): the same contracts as pages.`,
     '',
     `## Anchor bundles — the same ${anchorCount} terms in full, ${bundles.length} files`,
@@ -713,9 +713,9 @@ function generateLlmsTxt(contractCatalog) {
       lines.push('')
       lines.push('# Semantic Contracts')
       lines.push('')
-      lines.push('Semantic Contracts define what a term means in your project — either by')
-      lines.push('composing established anchors or by providing custom definitions that only')
-      lines.push('exist within your team.')
+      lines.push('Semantic Contracts define what a term means in your team, in every project —')
+      lines.push('usually by combining several established anchors, sometimes by a definition')
+      lines.push('that only your team has.')
       lines.push('Add them to your AGENTS.md or CLAUDE.md.')
       lines.push('Select and download: https://llm-coding.github.io/Semantic-Anchors/#/contracts')
       lines.push(
@@ -759,8 +759,8 @@ function generateContractsTxt(contractCatalog) {
   const lines = [
     '# Semantic Contracts',
     '',
-    `> ${contracts.length} composable contracts that define what terms mean in your project —`,
-    '> by composing established Semantic Anchors or by providing custom team definitions.',
+    `> ${contracts.length} composable contracts that define what terms mean in your team, in every project —`,
+    '> usually by combining several established Semantic Anchors, sometimes by a custom definition.',
     '> Add them to your AGENTS.md or CLAUDE.md.',
     '> Source: https://github.com/LLM-Coding/Semantic-Anchors',
     '> Select & copy: https://llm-coding.github.io/Semantic-Anchors/#/contracts',

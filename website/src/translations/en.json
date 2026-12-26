@@ -20,7 +20,7 @@
   "nav.categoryJump": "Jump to category",
   "nav.recentlyAdded": "Show only the most recently added anchors",
   "contracts.title": "Semantic Contracts",
-  "contracts.explanation": "Semantic Anchors reference public knowledge that LLMs already understand. But your team's conventions, templates, and definitions? Those need Semantic Contracts. A contract defines what a term means in your project — either by composing established anchors or by providing custom definitions that only exist within your team. Select the ones that fit and download them for your AGENTS.md or CLAUDE.md.",
+  "contracts.explanation": "Semantic Anchors reference public knowledge that LLMs already understand. But your team's conventions, templates, and definitions? Those need Semantic Contracts. A contract defines what a term means in your team, in every project — usually by combining several established anchors, sometimes by a definition that only your team has. Select the ones that fit and download them for your AGENTS.md or CLAUDE.md.",
   "contracts.linkedinLink": "Read the full story behind Semantic Contracts on LinkedIn →",
   "contracts.download": "Download",
   "contracts.copy": "Copy",

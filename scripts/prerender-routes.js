@@ -190,7 +190,7 @@ const ROUTES = [
     fragment: 'docs/contracts.html',
     title: 'Semantic Contracts — Semantic Anchors',
     description:
-      'Semantic Contracts define what terms mean in your project — composing established anchors or custom definitions for your AGENTS.md or CLAUDE.md.',
+      'Semantic Contracts define what terms mean in your team, in every project — established anchors combined, or your own definitions, for AGENTS.md or CLAUDE.md.',
   },
   {
     path: '/changelog',
@@ -718,8 +718,8 @@ function writeHomeVariant(shell, lang) {
         : 'Semantic Anchors - Shared Vocabulary for LLM Communication',
     description:
       lang === 'de'
-        ? `${anchorCount} semantische Anker und ${contractCount} semantische Contracts für präzise LLM-Kommunikation — kuratierte Methoden, Frameworks und Projektkonventionen.`
-        : `${anchorCount} semantic anchors and ${contractCount} semantic contracts for precise LLM communication — curated methodologies, frameworks, and composable project conventions.`,
+        ? `${anchorCount} semantische Anker und ${contractCount} semantische Contracts für präzise LLM-Kommunikation — kuratierte Methoden, Frameworks und Teamkonventionen.`
+        : `${anchorCount} semantic anchors and ${contractCount} semantic contracts for precise LLM communication — curated methodologies, frameworks, and composable team conventions.`,
     canonicalUrl: lang === 'de' ? `${SITE}/de/` : `${SITE}/`,
     enUrl: `${SITE}/`,
     deUrl: `${SITE}/de/`,
