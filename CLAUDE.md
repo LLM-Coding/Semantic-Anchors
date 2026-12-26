@@ -542,13 +542,14 @@ Chapter 11 separates Risks from Technical Debt into two subsections. Each Risk c
 
 ## Crosscutting Concepts
 
-arc42 leaves Chapter 8 open. We require five baseline crosscutting concepts, in this order:
+arc42 leaves Chapter 8 open. We require six baseline crosscutting concepts, in this order:
 
-- 8.1 Threat Model — STRIDE; threats get IDs (T-001…).
-- 8.2 Security — every mitigation references the T-IDs it closes.
-- 8.3 Test — testing pyramid; tests trace to Use Cases and Business Rules.
-- 8.4 Observability — logs, metrics, traces, audit trails.
-- 8.5 Error Handling — retry, circuit breaker, fallback, recovery.
+- 8.1 Domain Model — the terms of the domain, the states of its main objects, and the rules that connect them.
+- 8.2 Threat Model — STRIDE; threats get IDs (T-001…).
+- 8.3 Security — every mitigation references the T-IDs it closes.
+- 8.4 Test — testing pyramid; tests trace to Use Cases and Business Rules.
+- 8.5 Observability — logs, metrics, traces, audit trails.
+- 8.6 Error Handling — retry, circuit breaker, fallback, recovery.
 
 Add further Chapter 8.x concepts (persistence, i18n, accessibility, configuration, performance) only when the system actually has that concern.
 
@@ -564,7 +565,7 @@ At every layer boundary:
 
 Create EPICs and User Stories as GitHub issues from the specification.
 - User Stories follow INVEST criteria (Independent, Negotiable, Valuable, Estimable, Small, Testable)
-- Prioritize with MoSCoW (Must/Should/Could/Won't)
+- Prioritize with MoSCoW (Must/Should/Could/Won't). Name at least one Won't and say why
 - Mark dependencies between issues
 - Groom the backlog regularly as the project evolves
 
