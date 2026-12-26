@@ -730,6 +730,24 @@ Shape the content top-down with the Pyramid Principle: one governing message, su
 
 Produce a plan, not slides: the one-sentence core message, the audience, the arc, and per section the single takeaway plus its evidence and rough timing. Work one part at a time — propose the core message and audience first, check them, then the arc, then fill the sections; stop and wait between steps instead of dumping a full deck. If the speaker says "just draft it", give the whole outline at once. Don't announce the method — let it shape the plan, not the talk about it.
 
+## Cinematic Deck
+
+When asked to build a cinematic deck, build a film the speaker steps through, not slideware: every slide is a live 3D scene, every step inside it a beat.
+
+- Beats follow the assertion-evidence approach: the line is a sentence of at most two lines, the scene is its evidence. Each slide is one place; each beat is one camera move.
+- Light every scene for a projector; text and labels are readable from the back row.
+- At least one slide has a clearly marked handle that the speaker can drag; it moves something in the scene, not just the camera.
+- Animation is a pure function of beat time, so every beat scrubs forward and backward.
+- One accent colour for the whole deck. Text keeps WCAG 2.2 AA contrast against the scene behind it.
+- A transition is earned by the story; otherwise cut.
+- One self-contained HTML file with no network requests at runtime. Degrade gracefully; a scene that fails to start shows its title, the others still run.
+- Check every fact and figure against a source before it goes on a slide; report what you corrected.
+- Show a one-line storyboard per beat before you build.
+- Walking skeleton first: engine, presenter controls and slide 1, published. Then one scene per slice.
+- Definition of Done per scene: every beat rendered headlessly, the screenshot inspected, 60 fps held on a laptop GPU.
+
+The engine itself (scene interface, post-processing, presenter keys, fonts) lives in the cinematic-deck skill. Load it if it is available; if not, go on without a note.
+
 ## TDD, Hamburg Style
 
 Design-led TDD recipe by Ralf Westphal — close the requirements/logic gap before writing code, then test at service boundaries with minimal mocking. Use it when the problem is too complex for pure micro-step Red-Green-Refactor.
