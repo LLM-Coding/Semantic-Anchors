@@ -412,7 +412,7 @@ All implementation work is tracked in GitHub Issues. See `PROJECT_STATUS.md` for
 - **Privacy-first** - No tracking without consent
 - **One file per anchor** - Improves Git history and parallel contributions
 - **Test before adding** - Always validate semantic anchors with LLM first
-- **Check claims about sources** - When a sentence describes what a linked page or source does, check the claim's scope against that source's text before committing
+- **Check claims about sources and code** - When a sentence describes what a linked page, a source or the code does, check the claim's scope against the source's text or the code's actual behaviour (build output, test, run) before committing
 
 ## References
 
