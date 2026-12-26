@@ -168,7 +168,7 @@ export function start(deck) {
     const def = deck.slides[now.slide]
     const handle = def.handle
     if (grabbed && (grabbed.slide !== line.slide || grabbed.beat !== line.beat)) grabbed = null
-    if (dragging !== handleNow()) dragging = null // the speaker went on while holding it
+    letGo()
     const stage = stageOf(now.slide)
     write(def, stage)
     for (const s of stages) if (s) for (const l of s.labels) l.el.hidden = true
@@ -282,6 +282,10 @@ export function start(deck) {
     const handle = deck.slides[line.slide].handle
     return handle?.beat === line.beat ? handle : null
   }
+  /** Ends a drag when the speaker has gone on with a key while still holding the handle. */
+  function letGo() {
+    if (dragging !== handleNow()) dragging = null
+  }
   const grab = (value) => {
     grabbed = { slide: line.slide, beat: line.beat, value: clamp(value) }
     draw()
@@ -291,6 +295,7 @@ export function start(deck) {
     grip.setPointerCapture(e.pointerId)
   })
   grip.addEventListener('pointermove', (e) => {
+    letGo() // a key may have come since the last picture
     if (!dragging) return
     const { from, to } = dragging
     const [a, b] = [toScreen(from), toScreen(to)]
