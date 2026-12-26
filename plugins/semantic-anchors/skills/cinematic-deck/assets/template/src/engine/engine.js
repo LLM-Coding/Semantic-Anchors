@@ -150,10 +150,11 @@ export function start(deck) {
   }
 
   function failed(slide, error) {
+    const labels = stages[slide]?.labels ?? []
+    stages[slide] = null // first of all, whatever was thrown
+    for (const label of labels) label.el?.remove()
     console.error(`Slide ${slide + 1} failed; its title is shown instead.`, error)
-    report(`slide ${slide + 1} failed: ${error.message}`)
-    stages[slide]?.labels?.forEach((l) => l.el.remove())
-    stages[slide] = null
+    report(`slide ${slide + 1} failed: ${error?.message ?? error}`)
   }
 
   function report(text) {
@@ -434,9 +435,15 @@ function boxOf(stage, names) {
   for (const name of [names].flat()) {
     const part = stage.parts[name]
     if (!part) throw new Error(`no part "${name}": use ${Object.keys(stage.parts).join(', ')}`)
-    grow(box, part)
+    if (onStage(part)) grow(box, part)
   }
   return box
+}
+
+/** False if the object or any group around it is hidden. */
+function onStage(object) {
+  for (let o = object; o; o = o.parent) if (!o.visible) return false
+  return true
 }
 
 const small = new THREE.Box3()

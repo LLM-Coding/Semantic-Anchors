@@ -21,7 +21,8 @@ Der Contract ist kurz und immer geladen. Er wirkt auch ohne den Skill, aber dann
 * Kein Text, der sich überlappt oder abgeschnitten ist, am Ende jedes Beats und mit dem Griff an beiden Enden
 * Dasselbe Bild auf dem Hinweg und auf dem Rückweg, am Ende und in der Mitte jedes Beats
 * Ein Griff, der der Maus folgt und etwas in der Szene bewegt
-* Eine Szene, die sich nicht aufbauen oder kompilieren lässt, zeigt ihren Titel, und die anderen Slides laufen weiter; ohne WebGL bleibt der Text
+* Eine Szene, die sich nicht aufbauen lässt, zeigt ihren Titel, und die anderen Slides laufen weiter; dasselbe gilt für eine Szene, die sich nicht kompilieren lässt, erprobt an Slide 1
+* Ohne WebGL bleibt der Text
 * Keine Anfrage ins Netz und kein Fehler auf der Seite
 * Eine eigene Zeile für jeden Beat, höchstens zweizeilig
 

@@ -54,7 +54,7 @@ A part that is hidden at the end of its beat cannot be measured; the scene then 
 
 ## Labels
 
-`{ text, on: 'ship', beats: 1, after: 1.5, accent: true }` stands on a stem on top of the part, in beat 1, from second 1.5. Instead of `on`, use `at: [x, y, z]` or `at: (ctx) => [x, y, z]`. `beats` takes a list for several beats, such as `[1, 2]`; `after` counts in the first of them. While the part is hidden, so is its label. `text` may be a function of `ctx`, for a number that counts up. One label per beat carries the accent.
+`{ text, on: 'ship', beats: 1, after: 1.5, accent: true }` stands on a stem on top of the part, in beat 1, from second 1.5. Instead of `on`, use `at: [x, y, z]` or `at: (ctx) => [x, y, z]`. `beats` takes a list for several beats, such as `[1, 2]`; `after` counts in the first of them. While the part or a group around it is hidden, the label is hidden, too. `text` may be a function of `ctx`, for a number that counts up. One label per beat carries the accent.
 
 Three labels per picture are enough. If the check reports an overlap, move one with `at` or show them one after the other.
 

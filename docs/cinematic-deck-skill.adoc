@@ -21,7 +21,8 @@ The contract is short and always loaded. It works without the skill, but then ev
 * No text that overlaps or is cut off, at the end of every beat and with the handle at both ends
 * The same picture on the way forward and on the way back, at the end and in the middle of every beat
 * A handle that follows the mouse and moves something in the scene
-* A scene that cannot be built or compiled shows its title, and the other slides still run; without WebGL, the text remains
+* A scene that cannot be built shows its title, and the other slides still run; the same goes for a scene that cannot be compiled, tried out with slide 1
+* The text remains without WebGL
 * No request to the network and no error in the page
 * A line of its own for every beat, in two rows at most
 

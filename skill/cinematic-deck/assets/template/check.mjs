@@ -141,10 +141,13 @@ async function checkBeats() {
   return list
 }
 
-/** True if two pictures differ visibly. A few pixels at the edge of a letter do not count. */
+/**
+ * True if two pictures differ visibly. A few pixels at the edge of a letter do not count, but a
+ * faint change over a larger area does.
+ */
 async function differ(page, one, two) {
   if (one.equals(two)) return false
-  const count = await page.evaluate(
+  const [strong, faint] = await page.evaluate(
     async (pictures) => {
       const [a, b] = await Promise.all(
         pictures.map(async (png) => {
@@ -156,14 +159,18 @@ async function differ(page, one, two) {
           return paint.getImageData(0, 0, image.width, image.height).data
         })
       )
-      let n = 0
-      for (let i = 0; i < a.length; i += 4)
-        if (Math.max(...[0, 1, 2].map((c) => Math.abs(a[i + c] - b[i + c]))) > 24) n += 1
-      return n
+      let [strong, faint] = [0, 0]
+      for (let i = 0; i < a.length; i += 4) {
+        const change = Math.max(...[0, 1, 2].map((c) => Math.abs(a[i + c] - b[i + c])))
+        if (change > 24) strong += 1
+        if (change > 2) faint += 1
+      }
+      return [strong, faint]
     },
     [one, two].map((png) => png.toString('base64'))
   )
-  return count > (SIZE.width * SIZE.height) / 10_000
+  const pixels = SIZE.width * SIZE.height
+  return strong > pixels / 10_000 || faint > pixels / 1000
 }
 
 async function checkPicture(page, b) {
@@ -346,6 +353,10 @@ async function checkBrokenScenes() {
   // a scene that is built but cannot be compiled must not stop the deck either
   const { page } = await open('&break-compile=1').catch(() => ({}))
   if (!page) return fail('slide 1', 'stops the whole deck when it cannot be compiled')
+  await show(page, slides[0])
+  const title = await page.evaluate(() => window.deck.deck.slides[0].title)
+  if (!(await page.locator('#line').innerText()).startsWith(title))
+    fail('slide 1', 'does not show its title when it cannot be compiled')
   if (slides.length > 1) {
     await show(page, slides[1])
     if (await page.evaluate(() => document.body.classList.contains('failed')))
