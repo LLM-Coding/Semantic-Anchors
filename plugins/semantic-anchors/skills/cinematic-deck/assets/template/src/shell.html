@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- the browser itself blocks every request, so the deck cannot depend on the network -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:"
+    />
+    <title></title>
+    <style>
+      /*CSS*/
+    </style>
+  </head>
+  <body>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <header id="band">
+      <p id="line" aria-live="polite"></p>
+    </header>
+    <div id="labels"></div>
+    <p id="source"></p>
+    <p id="place" aria-hidden="true"></p>
+    <button id="handle" type="button" role="slider" aria-valuemin="0" aria-valuemax="100" hidden>
+      <span id="handle-text"></span>
+    </button>
+    <section id="overview" hidden></section>
+    <pre id="panel" hidden></pre>
+    <script>
+      /*JS*/
+    </script>
+  </body>
+</html>

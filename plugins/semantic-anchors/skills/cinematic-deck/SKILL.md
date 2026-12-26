@@ -1,0 +1,81 @@
+---
+name: cinematic-deck
+description: >-
+  Build a talk as a film the speaker steps through: one offline HTML file in
+  which every slide is a live 3D scene and every step is a beat with its own
+  line. Use when asked for a cinematic deck, a 3D presentation in the browser,
+  or an animated keynote. Brings a ready engine (three.js, bundled with
+  esbuild), a kit for scenes, presenter controls, and a check script that
+  measures text size, contrast, light, backward play and failing scenes. The
+  "Cinematic Deck" contract says what a deck has to be; this skill is the
+  how-to and the code.
+metadata:
+  author: LLM-Coding
+  version: "0.1"
+  source: https://github.com/LLM-Coding/Semantic-Anchors
+license: MIT
+---
+
+# Cinematic Deck
+
+Do not write an engine. Copy the one in `assets/template/` and spend the time on the scenes.
+
+| File | What it is |
+|---|---|
+| `src/deck.js` | title, accent colour, list of slides. **You edit this.** |
+| `src/slides/*.js` | one file per slide. **You write these.** The two that are there are examples: replace them. |
+| `src/engine/` | timeline, camera, light, scene kit, presenter keys. Leave it alone. |
+| `build.mjs` | bundles everything into `deck.html`, one file, no network requests |
+| `check.mjs` | plays the deck in a headless browser, measures it, saves a picture of every beat to `check/` |
+
+It needs Node with access to npm, and Chrome, Edge or Chromium for the check. If one of them is missing, say so before you start.
+
+## Step 1: Facts and storyboard
+
+Check every fact and figure against a source. Note the source; it goes on the slide. Keep a list of what you corrected.
+
+Then show the storyboard, before any code, also when nobody is there to approve it. One row per beat:
+
+| Beat | Line on screen | What the scene shows as proof | What changes |
+|---|---|---|---|
+| 1.1 | One short sentence that claims something | The thing itself, at its real size | It arrives, grows, fills up, breaks |
+
+- One slide is one place with its own mood of light. Two to four beats belong to it.
+- The line says what the fact means, not only what it is. "A ton cost six dollars by hand and sixteen cents in a box" beats "Loading costs fell".
+- Cover the line and look at the scene in your mind. If nobody could guess what it is about, find another scene.
+- Everything else that the speaker says goes into `notes`.
+
+## Step 2: Walking skeleton
+
+```bash
+node <this skill>/scripts/new-deck.mjs deck-src
+```
+
+This copies the template, installs its packages, and builds and checks the two example slides. When that passes, the machine can do everything the deck needs.
+
+Read [references/scenes.md](references/scenes.md) and one example slide. They are all you need to write scenes; do not read the engine or `check.mjs`. Replace the examples with your slide 1 and run `npm run check` in `deck-src`. Look at `check/sheet.png`. Go on only when slide 1 is right.
+
+## Step 3: One slide at a time
+
+Write the next slide, add it to `src/deck.js`, run `npm run check`, look at the pictures, repair, go on.
+
+## Step 4: Definition of done, per slide
+
+1. `npm run check` reports no failure. Every warning is repaired or has a reason you can name.
+2. You opened the picture of every beat in `check/` and answered for each one:
+   - Does the scene prove the line, or is it decoration?
+   - Is the subject big, whole and in front? Is anything important behind a label?
+   - Is there something around it that gives scale: a person, a neighbour, the ground with a shadow?
+   - Does it differ from the picture before by more than a label?
+3. The slide has notes for every beat.
+
+The check cannot judge the first three questions. They are the ones that decide whether the deck is good.
+
+## Step 5: Hand over
+
+Copy `deck.html` to where the user wants it and keep `deck-src/` next to it, without `node_modules/`. Tell the user:
+
+- which facts you corrected, with the source
+- that the file works offline: the page forbids itself every request, and the check has confirmed it
+- the keys: right and left for beats, `N` for notes in a second window, `O` for the overview, `F` for full screen, `?` for the rest
+- that 60 fps has not been measured on their machine, unless it has. `deck.html?bench` plays the whole deck once and shows the result. The engine lowers its quality by itself when frames take too long.
