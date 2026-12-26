@@ -17,7 +17,7 @@ export function createPresenter(deck) {
   const benching = new URLSearchParams(location.search).has('bench')
   let notes = null
   let started = null
-  let panel = null // what the panel shows: 'help', 'rate' or 'notes'
+  let panel = null // what the panel shows: 'help', 'rate', 'blocked' or 'result'
 
   const jump = (slide, beat) => {
     line.play(slide, beat)
@@ -71,6 +71,9 @@ export function createPresenter(deck) {
     $('panel').hidden = !panel
     if (panel === 'help') $('panel').textContent = HELP
     if (panel === 'rate') $('panel').textContent = 'measuring …'
+    if (panel === 'blocked')
+      $('panel').textContent =
+        'The browser blocked the notes window. Allow pop-ups and press N again.'
   }
 
   function current() {
@@ -93,7 +96,7 @@ export function createPresenter(deck) {
 
   function openNotes() {
     notes = open('', 'deck-notes', 'width=900,height=640')
-    if (!notes) return show('notes') // the browser blocked the window: show them here
+    if (!notes) return show('blocked') // never show the notes here: the audience sees this screen
     notes.document.title = 'Notes'
     notes.document.body.style.cssText =
       'margin:32px;font:26px/1.45 Georgia,serif;white-space:pre-wrap;color:#f7f5f0;background:#0b1118'
@@ -105,14 +108,14 @@ export function createPresenter(deck) {
     deck.redraw()
     if (notes?.closed) notes = null
     if (notes) notes.document.body.textContent = noteText()
-    if (panel === 'notes') $('panel').textContent = noteText()
   }
-  setInterval(() => (notes || panel === 'notes') && after(), 1000)
+  setInterval(() => notes && after(), 1000)
 
   function overview() {
     const box = $('overview')
     if (!box.hidden) return (box.hidden = true)
     const back = [line.slide, line.beat]
+    const restore = deck.remember()
     box.textContent = ''
     for (const [slide, beat] of deck.beats) {
       deck.show(slide, beat)
@@ -126,7 +129,7 @@ export function createPresenter(deck) {
       button.addEventListener('click', () => jump(slide, beat))
       box.append(button)
     }
-    line.seek(...back)
+    restore()
     box.hidden = false
   }
 
@@ -144,7 +147,8 @@ export function createPresenter(deck) {
     const sorted = [...times].sort((a, b) => a - b)
     const at = (q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]
     const late = times.filter((ms) => ms > 20).length / times.length
-    return { median: at(0.5), slow: at(0.99), late }
+    // 5 % tolerance on the median, because browsers round the times of frames
+    return { median: at(0.5), slow: at(0.99), late, holds: at(0.5) < 17.5 && late < 0.01 }
   }
 
   return {
@@ -159,11 +163,11 @@ export function createPresenter(deck) {
         if (deck.beats[at + 1]) line.next()
         else {
           done = true
-          const { median, slow, late } = summary(all.slice(5))
+          const { median, slow, late, holds } = summary(all.slice(5))
           const info = deck.view?.info() ?? {}
           $('panel').hidden = false
           $('panel').textContent = [
-            late < 0.01 ? 'The deck holds 60 fps.' : 'The deck does not hold 60 fps.',
+            holds ? 'The deck holds 60 fps.' : 'The deck does not hold 60 fps.',
             `median ${median.toFixed(1)} ms, slowest 1 % from ${slow.toFixed(1)} ms`,
             `${(late * 100).toFixed(1)} % of ${all.length} frames took longer than 20 ms`,
             `${info.size}, ${info.gpu}`,

@@ -149,7 +149,7 @@ export function createKit(scene, accent) {
           mesh.setColorAt(i, tint.set(p?.color ?? color))
         }
         mesh.instanceMatrix.needsUpdate = true
-        mesh.instanceColor.needsUpdate = true
+        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true // null for an empty set
       }
       mesh.arrange(place)
       return mesh

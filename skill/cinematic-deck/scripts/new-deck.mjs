@@ -1,14 +1,19 @@
 // Starts a deck: copies the template, installs its packages and runs the check on the examples.
 //   node <skill>/scripts/new-deck.mjs deck-src
-import { cpSync, existsSync } from 'node:fs'
+import { cpSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 
 const target = resolve(process.argv[2] ?? 'deck-src')
 const template = resolve(dirname(fileURLToPath(import.meta.url)), '../assets/template')
-if (existsSync(target)) {
-  console.error(`${target} already exists. Choose another folder.`)
+try {
+  mkdirSync(dirname(target), { recursive: true })
+  mkdirSync(target) // fails if it exists, so two calls never write into the same folder
+} catch (error) {
+  console.error(
+    error.code === 'EEXIST' ? `${target} already exists. Choose another folder.` : error.message
+  )
   process.exit(1)
 }
 cpSync(template, target, { recursive: true })

@@ -46,7 +46,7 @@ crane.visible = ctx.beat >= 1 // right: say it for every beat, not only for the 
 
 - `yaw` turns around the subject, `pitch` lifts the camera, both in degrees. A pitch of 8 to 15 is the height of a person's eyes, 25 to 40 is an overview.
 - Change the distance from beat to beat: a wide shot, then one part of it. That is what makes it look like a film.
-- A beat without `shot` keeps the camera still. Use it when only the scene should move.
+- The first beat needs a `shot`. A later beat without one keeps the camera still; use that when only the scene should move.
 - `open: { of, yaw, pitch, fill }` on the slide sets where the first move starts. Without it, the camera moves in a little.
 - `shot: { at: [x, y, z], look: [x, y, z] }` sets a camera by hand.
 
@@ -54,7 +54,7 @@ A part that is hidden at the end of its beat cannot be measured; the scene then 
 
 ## Labels
 
-`{ text, on: 'ship', beats: 1, after: 1.5, accent: true }` stands on a stem on top of the part, in beat 1, from second 1.5. Instead of `on`, use `at: [x, y, z]` or `at: (ctx) => [x, y, z]`. `beats` takes a list for several beats. `text` may be a function of `ctx`, for a number that counts up. One label per beat carries the accent.
+`{ text, on: 'ship', beats: 1, after: 1.5, accent: true }` stands on a stem on top of the part, in beat 1, from second 1.5. Instead of `on`, use `at: [x, y, z]` or `at: (ctx) => [x, y, z]`. `beats` takes a list for several beats, such as `[1, 2]`; `after` counts in the first of them. While the part is hidden, so is its label. `text` may be a function of `ctx`, for a number that counts up. One label per beat carries the accent.
 
 Three labels per picture are enough. If the check reports an overlap, move one with `at` or show them one after the other.
 

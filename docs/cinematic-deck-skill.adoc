@@ -17,13 +17,14 @@ The contract is short and always loaded. It works without the skill, but then ev
 == What the check measures
 
 * No text smaller than 30 pixels on a stage of 1920 × 1080, and a contrast of at least 4.5 to 1 against the scene behind it
+* No text that overlaps or is cut off, at the end of every beat and with the handle at both ends
 * The same picture on the way forward and on the way back, at the end and in the middle of every beat
 * A handle that follows the mouse and moves something in the scene
-* A scene that fails shows its title, and the other slides still run; without WebGL, the text remains
+* A scene that cannot be built or compiled shows its title, and the other slides still run; without WebGL, the text remains
 * No request to the network and no error in the page
-* A line of its own for every beat, in two rows at most; no text that overlaps or is cut off
+* A line of its own for every beat, in two rows at most
 
-It also warns about dark scenes, subjects that are small or hidden, and figures without a source. It cannot tell whether a scene proves its line. That is why the procedure makes the agent look at every picture.
+It also warns about dark scenes, subjects that are small or hidden, figures without a source, and text problems in the middle of a beat, while things are still moving. It cannot tell whether a scene proves its line. That is why the procedure makes the agent look at every picture.
 
 == On stage
 
@@ -44,7 +45,7 @@ It also warns about dark scenes, subjects that are small or hidden, and figures 
 |Move the handle
 
 |N
-|Notes, next line and clock in a second window
+|Notes, next line and clock in a second window; they never appear on the stage
 
 |O
 |Overview of all beats
@@ -53,7 +54,7 @@ It also warns about dark scenes, subjects that are small or hidden, and figures 
 |Full screen, black screen, all keys
 |===
 
-Open `deck.html?bench` on the laptop you present with. It plays the deck once and shows whether it holds 60 frames per second.
+Open `deck.html?bench` on the laptop you present with. It plays the deck once and shows whether it holds 60 frames per second: a median of 17.5 ms per frame at most, and fewer than 1 % of the frames above 20 ms.
 
 == Installation
 

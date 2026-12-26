@@ -103,6 +103,38 @@ describe('cinematic-deck timeline (#971)', () => {
     expect(line.now()).toEqual({ slide: 0, beat: 0, t: 2 })
   })
 
+  it.each(CASES)('scrubs by seconds, also across beats of different length (deck %i)', (seed) => {
+    const rnd = random(seed + 2000)
+    const beats = deck(rnd)[0]
+    const line = createTimeline([beats])
+    const length = beats.reduce((a, b) => a + b)
+    // seconds since the start of the slide
+    const clock = () => {
+      const { beat, t } = line.now()
+      return beats.slice(0, beat).reduce((a, b) => a + b, 0) + t
+    }
+    let expected = 0
+    for (let i = 0; i < 60; i++) {
+      const step = (rnd() - 0.45) * 5
+      expected = Math.min(length, Math.max(0, expected + step))
+      line.scrub(step)
+      expect(clock()).toBeCloseTo(expected, 6)
+    }
+  })
+
+  it('comes back to exactly the moment it was saved at', () => {
+    const line = createTimeline([[4, 4], [3]])
+    line.next()
+    line.advance(1.5)
+    const saved = line.save()
+    const before = line.now()
+    line.seek(1, 0)
+    line.restore(saved)
+    expect(line.now()).toEqual(before)
+    line.advance(1)
+    expect(line.now().t).toBeCloseTo(before.t + 1) // it still plays
+  })
+
   it('progress never jumps where one beat meets the next', () => {
     const seconds = [3, 2, 5]
     for (let beat = 0; beat < 3; beat++) {

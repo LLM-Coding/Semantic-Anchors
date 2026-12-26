@@ -99,7 +99,6 @@ body.bright #band {
   white-space: nowrap;
   padding: calc(8 * var(--u)) calc(18 * var(--u));
   background: rgb(11 17 24 / 0.9);
-  transform: translate(-50%, calc(-100% - 34 * var(--u)));
 }
 .label::after {
   content: '';
@@ -118,7 +117,6 @@ body.bright #band {
 /* The handle carries the accent colour and a word, so that everybody sees it can be moved. */
 #handle {
   position: fixed;
-  transform: translate(-50%, -50%);
   padding: calc(14 * var(--u)) calc(26 * var(--u));
   border: calc(4 * var(--u)) solid var(--paper);
   border-radius: 99vh;

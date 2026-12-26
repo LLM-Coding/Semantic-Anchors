@@ -53,7 +53,7 @@ node <this skill>/scripts/new-deck.mjs deck-src
 
 This copies the template, installs its packages, and builds and checks the two example slides. When that passes, the machine can do everything the deck needs.
 
-Read [references/scenes.md](references/scenes.md) and one example slide. They are all you need to write scenes; do not read the engine or `check.mjs`. Replace the examples with your slide 1 and run `npm run check` in `deck-src`. Look at `check/sheet.png`. Go on only when slide 1 is right.
+Read [references/scenes.md](references/scenes.md) and one example slide. They are all you need to write scenes; do not read the engine or `check.mjs`. Replace the examples with your slide 1 and run `npm run check` in `deck-src`. Look at `check/sheet.png`. Go on only when slide 1 is right. If the handle belongs to a later slide, the check reports `has no handle` until that slide exists; this is the one failure you may leave for now.
 
 ## Step 3: One slide at a time
 

@@ -19,7 +19,7 @@ const started = Date.now()
 const browser = await launch()
 const context = await browser.newContext({ viewport: SIZE })
 rmSync('check', { recursive: true, force: true })
-mkdirSync('check')
+mkdirSync('check/middle', { recursive: true })
 
 const beats = await checkBeats()
 await Promise.all([checkBrokenScenes(), checkWithoutWebGL()])
@@ -105,7 +105,11 @@ async function checkBeats() {
     b.end = await page.screenshot({ path: `check/${b.name}.png` })
     await checkPicture(page, b)
     await middle(b)
-    b.middle = await page.screenshot()
+    b.middle = await page.screenshot({ path: `check/middle/${b.name}.png` })
+    // things are on the move here, so an overlap is a warning and not a failure
+    await checkTexts(page, b.name, (where, what) => {
+      if (!failures.includes(`${where}: ${what}`)) warn(`${where} in the middle`, what)
+    })
     await end(b)
     if (b.handle) await checkHandle(page, b)
     if (i > 0 && b.line === list[i - 1].line) fail(b.name, 'shows the same line as the beat before')
@@ -115,9 +119,10 @@ async function checkBeats() {
   // backward: the same moments must give the same pictures
   for (const [i, b] of [...list.entries()].reverse()) {
     if (i < list.length - 1) await press('ArrowLeft')
-    if (!b.end.equals(await page.screenshot())) fail(b.name, 'looks different on the way back')
+    if (await differ(page, b.end, await page.screenshot()))
+      fail(b.name, 'looks different on the way back')
     await middle(b)
-    if (!b.middle.equals(await page.screenshot()))
+    if (await differ(page, b.middle, await page.screenshot()))
       fail(b.name, 'looks different in the middle when played backward')
     await end(b)
   }
@@ -130,39 +135,39 @@ async function checkBeats() {
   return list
 }
 
-async function checkPicture(page, b) {
-  const texts = await page.evaluate(readTexts)
-  const subject = await page.evaluate(() => window.deck.subject())
-  const hide = await page.addStyleTag({
-    content: 'body * { color: transparent !important; caret-color: transparent !important }',
-  })
-  const background = await page.screenshot()
-  await hide.evaluate((el) => el.remove())
-  const { brightness, contrast } = await page.evaluate(readPixels, {
-    png: background.toString('base64'),
-    texts,
-  })
+/** True if two pictures differ visibly. A few pixels at the edge of a letter do not count. */
+async function differ(page, one, two) {
+  if (one.equals(two)) return false
+  const count = await page.evaluate(
+    async (pictures) => {
+      const [a, b] = await Promise.all(
+        pictures.map(async (png) => {
+          const image = new Image()
+          image.src = `data:image/png;base64,${png}`
+          await image.decode()
+          const paint = new OffscreenCanvas(image.width, image.height).getContext('2d')
+          paint.drawImage(image, 0, 0)
+          return paint.getImageData(0, 0, image.width, image.height).data
+        })
+      )
+      let n = 0
+      for (let i = 0; i < a.length; i += 4)
+        if (Math.max(...[0, 1, 2].map((c) => Math.abs(a[i + c] - b[i + c]))) > 24) n += 1
+      return n
+    },
+    [one, two].map((png) => png.toString('base64'))
+  )
+  return count > (SIZE.width * SIZE.height) / 10_000
+}
 
-  for (const [i, t] of texts.entries()) {
-    const what = `"${t.text.slice(0, 40)}"`
-    const size = (t.size * 1080) / SIZE.height
-    if (size < SMALLEST - 0.1)
-      fail(b.name, `${what} is ${size.toFixed(0)} px high, the limit is ${SMALLEST}`)
-    if (contrast[i] < CONTRAST)
-      fail(b.name, `${what} has a contrast of ${contrast[i].toFixed(1)}, it needs ${CONTRAST}`)
-    if (t.left < 0 || t.top < 0 || t.right > SIZE.width || t.bottom > SIZE.height)
-      fail(b.name, `${what} is cut off at the edge`)
-    for (const o of texts.slice(i + 1))
-      if (t.left < o.right && o.left < t.right && t.top < o.bottom && o.top < t.bottom)
-        fail(b.name, `${what} overlaps "${o.text.slice(0, 40)}"`)
-    if (t.id === 'line' && t.rows > 2)
-      fail(b.name, `the line runs over ${t.rows} rows, two at most`)
-  }
+async function checkPicture(page, b) {
+  const brightness = await checkTexts(page, b.name, fail)
   if (brightness < DARK)
     warn(
       b.name,
       `is dark (${brightness.toFixed(0)} of 255, aim for ${DARK}): choose a brighter mood`
     )
+  const subject = await page.evaluate(() => window.deck.subject())
   if (subject) {
     const [w, h] = [subject.right - subject.left, subject.bottom - subject.top]
     if (Math.max(w, h) < 0.4) warn(b.name, 'shows its subject very small: raise shot.fill')
@@ -172,6 +177,36 @@ async function checkPicture(page, b) {
         `hides ${Math.round((1 - subject.seen) * 100)} % of its subject behind other things`
       )
   }
+}
+
+/** Size, contrast and place of every text that is on screen now. Returns the scene's brightness. */
+async function checkTexts(page, where, report) {
+  const texts = await page.evaluate(readTexts)
+  const hide = await page.addStyleTag({
+    content: 'body * { color: transparent !important; caret-color: transparent !important }',
+  })
+  const background = await page.screenshot()
+  await hide.evaluate((el) => el.remove())
+  const { brightness, contrast } = await page.evaluate(readPixels, {
+    png: background.toString('base64'),
+    texts,
+  })
+  for (const [i, t] of texts.entries()) {
+    const what = `"${t.text.slice(0, 40)}"`
+    const size = (t.size * 1080) / SIZE.height
+    if (size < SMALLEST - 0.1)
+      report(where, `${what} is ${size.toFixed(0)} px high, the limit is ${SMALLEST}`)
+    if (contrast[i] < CONTRAST)
+      report(where, `${what} has a contrast of ${contrast[i].toFixed(1)}, it needs ${CONTRAST}`)
+    if (t.left < 0 || t.top < 0 || t.right > SIZE.width || t.bottom > SIZE.height)
+      report(where, `${what} is cut off at the edge`)
+    for (const o of texts.slice(i + 1))
+      if (t.left < o.right && o.left < t.right && t.top < o.bottom && o.top < t.bottom)
+        report(where, `${what} overlaps "${o.text.slice(0, 40)}"`)
+    if (t.id === 'line' && t.rows > 2)
+      report(where, `the line runs over ${t.rows} rows, two at most`)
+  }
+  return brightness
 }
 
 function readTexts() {
@@ -250,16 +285,19 @@ async function checkHandle(page, b) {
     await cover.evaluate((el) => el.remove())
     return picture
   }
-  const [low, high] = [await stage(0), await stage(1)]
+  const low = await stage(0)
+  await checkTexts(page, `${b.name} with the handle at its start`, fail)
+  const high = await stage(1)
+  await checkTexts(page, `${b.name} with the handle at its end`, fail)
   if (low.equals(high)) fail(b.name, 'the handle moves nothing in the scene')
 
-  // take hold of it at one end and pull it to the other with the mouse
-  const middleOf = (box) => [box.x + box.width / 2, box.y + box.height / 2]
-  const target = middleOf(await page.locator('#handle').boundingBox())
+  // take hold of it at one end and pull it with the mouse to where its way ends
   await stage(0)
-  await page.mouse.move(...middleOf(await page.locator('#handle').boundingBox()))
+  const { x, y, width, height } = await page.locator('#handle').boundingBox()
+  const target = await page.evaluate(() => window.deck.handleEnd())
+  await page.mouse.move(x + width / 2, y + height / 2)
   await page.mouse.down()
-  await page.mouse.move(...target, { steps: 4 })
+  await page.mouse.move(target.x, target.y, { steps: 4 })
   await page.mouse.up()
   const value = Number(await page.locator('#handle').getAttribute('aria-valuenow'))
   if (value < 95)
@@ -298,6 +336,16 @@ async function checkBrokenScenes() {
     }
   }
   await Promise.all([work(), work()])
+
+  // a scene that is built but cannot be compiled must not stop the deck either
+  const { page } = await open('&break-compile=1').catch(() => ({}))
+  if (!page) return fail('slide 1', 'stops the whole deck when it cannot be compiled')
+  if (slides.length > 1) {
+    await show(page, slides[1])
+    if (await page.evaluate(() => document.body.classList.contains('failed')))
+      fail('slide 1', 'takes another slide down when it cannot be compiled')
+  }
+  await page.close()
 }
 
 async function checkWithoutWebGL() {

@@ -25,7 +25,8 @@ export function start(deck) {
   const stages = [] // built scenes; null for one that failed
   const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 0.1, 100)
   let idle = 0
-  let grabbed = null // the handle's value while the speaker has moved it
+  const usesIdle = new Set() // slides whose update() reads ctx.idle
+  let grabbed = null // { slide, beat, value } while the speaker has moved that handle
   let dirty = true
   const spot = new THREE.Vector3() // reused for every projection
 
@@ -51,8 +52,11 @@ export function start(deck) {
     return {
       beat,
       t,
-      idle,
       handle,
+      get idle() {
+        usesIdle.add(slide) // from now on this scene is drawn all the time
+        return idle
+      },
       /** 0 before the seconds [from, to] of that beat, 1 after them, eased in between. */
       k(of, from, to, ease = smooth) {
         const length = def.beats[of]?.seconds ?? 4
@@ -162,14 +166,14 @@ export function start(deck) {
     const now = line.now()
     const def = deck.slides[now.slide]
     const handle = def.handle
-    if (!handle || line.beat !== handle.beat) grabbed = null
+    if (grabbed && (grabbed.slide !== line.slide || grabbed.beat !== line.beat)) grabbed = null
     const stage = stageOf(now.slide)
     write(def, stage)
     for (const s of stages) if (s) for (const l of s.labels) l.el.hidden = true
     $('handle').hidden = true
     if (!stage) return
     try {
-      const ctx = momentWithHandle(now.slide, now.beat, now.t, grabbed)
+      const ctx = momentWithHandle(now.slide, now.beat, now.t, grabbed?.value)
       for (const flow of stage.kit.ambient) flow(idle)
       stage.update(ctx)
       const beat = def.beats[now.beat]
@@ -231,18 +235,17 @@ export function start(deck) {
   function place(stage, ctx, handle) {
     const u = Math.min(innerWidth / 1920, innerHeight / 1080)
     for (const label of stage.labels) {
-      const last = label.beats[label.beats.length - 1]
       const shown =
-        ctx.beat <= last &&
-        (ctx.beat > label.beats[0] || (ctx.beat === label.beats[0] && ctx.t >= (label.after ?? 0)))
+        label.beats.includes(ctx.beat) &&
+        (ctx.beat !== label.beats[0] || ctx.t >= (label.after ?? 0))
       const text = shown && (typeof label.text === 'function' ? label.text(ctx) : label.text)
-      const at = text && toScreen(label.on ? topOf(stage, label.on) : resolve(label.at, ctx))
+      const point = text && (label.on ? topOf(stage, label.on) : resolve(label.at, ctx))
+      const at = point && toScreen(point)
       label.el.hidden = !at
       if (!at) continue
       if (label.el.textContent !== text) label.el.textContent = text
-      const half = label.el.offsetWidth / 2 + 24 * u
-      label.el.style.left = `${clamp(at.x, half, innerWidth - half)}px`
-      label.el.style.top = `${clamp(at.y, innerHeight * BAND + 110 * u, innerHeight - 100 * u)}px`
+      const lowest = innerHeight - 100 * u
+      put(label.el, at.x, clamp(at.y, innerHeight * BAND + 110 * u, lowest) - 34 * u, 1)
     }
     if (handle && ctx.beat === handle.beat && line.beat === handle.beat) {
       const at = toScreen(alongHandle(handle, ctx.handle))
@@ -252,10 +255,19 @@ export function start(deck) {
       $('handle-text').textContent = handle.text?.(ctx.handle) ?? 'drag'
       el.setAttribute('aria-label', handle.label)
       el.setAttribute('aria-valuenow', Math.round(ctx.handle * 100))
-      const half = el.offsetWidth / 2 + 24 * u
-      el.style.left = `${clamp(at.x, half, innerWidth - half)}px`
-      el.style.top = `${clamp(at.y, innerHeight * BAND + 110 * u, innerHeight - 150 * u)}px`
+      put(el, at.x, clamp(at.y, innerHeight * BAND + 110 * u, innerHeight - 150 * u), 0.5)
     }
+  }
+
+  /**
+   * Puts an element's centre at x, and at y its middle (0.5) or its lower edge (1). Whole pixels
+   * only: on fractions, browsers draw the same text differently from time to time.
+   */
+  function put(el, x, y, share) {
+    const [w, h] = [el.offsetWidth, el.offsetHeight]
+    const edge = Math.min(24, innerWidth * 0.0125)
+    el.style.left = `${Math.round(clamp(x - w / 2, edge, innerWidth - w - edge))}px`
+    el.style.top = `${Math.round(y - h * share)}px`
   }
 
   const resolve = (at, ctx) => (typeof at === 'function' ? at(ctx) : at)
@@ -264,32 +276,38 @@ export function start(deck) {
   // ---------------------------------------------------------------- the handle
 
   const grip = $('handle')
-  let dragging = false
+  let dragging = null // the handle that is being pulled
+  const handleNow = () => {
+    const handle = deck.slides[line.slide].handle
+    return handle?.beat === line.beat ? handle : null
+  }
+  const grab = (value) => {
+    grabbed = { slide: line.slide, beat: line.beat, value: clamp(value) }
+    draw()
+  }
   grip.addEventListener('pointerdown', (e) => {
-    dragging = true
+    dragging = handleNow()
     grip.setPointerCapture(e.pointerId)
   })
   grip.addEventListener('pointermove', (e) => {
-    if (!dragging) return
-    const { from, to } = deck.slides[line.slide].handle
+    // the speaker may have gone on with a key while still holding the handle
+    if (!dragging || dragging !== handleNow()) return
+    const { from, to } = dragging
     const [a, b] = [toScreen(from), toScreen(to)]
     if (!a || !b) return
     const [dx, dy] = [b.x - a.x, b.y - a.y]
-    grabbed = clamp(((e.clientX - a.x) * dx + (e.clientY - a.y) * dy) / (dx * dx + dy * dy))
-    draw()
+    grab(((e.clientX - a.x) * dx + (e.clientY - a.y) * dy) / (dx * dx + dy * dy))
   })
   for (const end of ['pointerup', 'pointercancel'])
     grip.addEventListener(end, () => {
-      dragging = false
+      dragging = null
       grip.blur()
     })
 
   function nudge(step) {
-    const handle = deck.slides[line.slide].handle
-    if (!handle || handle.beat !== line.beat) return
+    if (!handleNow()) return
     const now = line.now()
-    grabbed = clamp(momentWithHandle(now.slide, now.beat, now.t, grabbed).handle + step)
-    draw()
+    grab(momentWithHandle(now.slide, now.beat, now.t, grabbed?.value).handle + step)
   }
 
   // ---------------------------------------------------------------- running
@@ -307,13 +325,20 @@ export function start(deck) {
     /** Draw one moment and nothing else; used for the overview and by check.mjs. */
     show(slide, beat, t, handle = null) {
       line.seek(slide, beat, t)
-      grabbed = handle
+      grabbed = handle === null ? null : { slide, beat, value: handle }
       draw()
-      if (handle !== null) {
-        grabbed = handle
+    },
+    /** Remember what is on stage; the returned function brings it back. */
+    remember() {
+      const [state, held] = [line.save(), grabbed]
+      return () => {
+        line.restore(state)
+        grabbed = held
         draw()
       }
     },
+    /** Where the end of the current handle's way lies on the screen. */
+    handleEnd: () => toScreen(handleNow().to),
     /** Where the subject of the current shot lies in the free picture area, from 0 to 1. */
     subject() {
       const now = line.now()
@@ -358,7 +383,12 @@ export function start(deck) {
     for (let i = 0; i < deck.slides.length; i++) {
       if (!checking) await new Promise((r) => setTimeout(r, 30))
       const stage = stageOf(i)
-      if (stage) view.three.compile(stage.scene, camera)
+      try {
+        if (options.get('break-compile') === String(i + 1)) throw new Error('broken on purpose')
+        if (stage) view.three.compile(stage.scene, camera)
+      } catch (error) {
+        failed(i, error)
+      }
     }
     draw()
   })
@@ -371,11 +401,12 @@ export function start(deck) {
     last = time
     const dt = Math.min(0.1, ms / 1000)
     const moved = line.advance(dt)
-    const flowing = stages[line.slide]?.kit.ambient.length > 0
+    const stage = stages[line.slide]
+    const flowing = Boolean(stage) && (stage.kit.ambient.length > 0 || usesIdle.has(line.slide))
     if (flowing) idle += dt
     if (moved || flowing || dirty) {
+      if (view?.watch(ms)) dirty = true // a new size clears the canvas
       draw()
-      view?.watch(ms)
     }
     presenter.tick(ms, moved || flowing)
     requestAnimationFrame(frame)
@@ -387,6 +418,12 @@ export function start(deck) {
 
 /** The bounding box of the visible parts with these names. */
 function measure(stage, names) {
+  const box = boxOf(stage, names)
+  if (box.isEmpty()) throw new Error(`"${names}" is not visible at the end of its beat`)
+  return box
+}
+
+function boxOf(stage, names) {
   stage.scene.updateMatrixWorld(true)
   const box = new THREE.Box3()
   for (const name of [names].flat()) {
@@ -394,7 +431,6 @@ function measure(stage, names) {
     if (!part) throw new Error(`no part "${name}": use ${Object.keys(stage.parts).join(', ')}`)
     grow(box, part)
   }
-  if (box.isEmpty()) throw new Error(`"${names}" is not visible at the end of its beat`)
   return box
 }
 
@@ -416,8 +452,10 @@ function grow(box, object) {
   for (const child of object.children) grow(box, child)
 }
 
+/** The point a label stands on, or null while the part is not visible yet. */
 function topOf(stage, name) {
-  const box = measure(stage, name)
+  const box = boxOf(stage, name)
+  if (box.isEmpty()) return null
   return [(box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2]
 }
 

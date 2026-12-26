@@ -77,9 +77,11 @@ export function createRenderer(canvas, { checking, fixed }) {
       pass.camera = camera
       composer.render()
     },
-    /** Called with the time of every animated frame. */
+    /** Called with the time of every animated frame. Returns true if the canvas was resized. */
     watch(ms) {
-      if (guard.watch(ms)) apply()
+      const changed = guard.watch(ms)
+      if (changed) apply()
+      return changed
     },
     info() {
       const gl = renderer.getContext()

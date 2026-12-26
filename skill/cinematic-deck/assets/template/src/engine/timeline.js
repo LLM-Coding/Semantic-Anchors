@@ -82,10 +82,29 @@ export function createTimeline(seconds, rewind = 2.5) {
 
     /** Move by hand inside the slide, in seconds, forward or backward. */
     scrub(dt) {
-      const beat = clamp(dt < 0 ? Math.ceil(p) - 1 : Math.floor(p), 0, beatsOf(slide) - 1)
-      p = clamp(p + dt / seconds[slide][beat], 0, beatsOf(slide))
+      const beats = seconds[slide]
+      let left = dt
+      while (left !== 0) {
+        const beat = left > 0 ? Math.floor(p) : Math.ceil(p) - 1
+        if (beat < 0 || beat >= beats.length) break // the end of the slide
+        const edge = left > 0 ? beat + 1 : beat
+        const room = (edge - p) * beats[beat] // seconds to the edge of this beat, with a sign
+        if (Math.abs(left) < Math.abs(room)) {
+          p += left / beats[beat]
+          left = 0
+        } else {
+          p = edge
+          left -= room
+        }
+      }
       target = Math.max(1, Math.ceil(p))
       held = true
+    },
+
+    /** The whole state, to come back to it after looking at other moments. */
+    save: () => ({ slide, p, target, held }),
+    restore(state) {
+      ;({ slide, p, target, held } = state)
     },
 
     /** Jump to a moment of a beat. Without `t`, to its end. */
