@@ -11,8 +11,8 @@
 |Bundle-Size zu groß
 |Mittel
 |Mittel
-|asciidoctor.js könnte Bundle > 500KB machen, langsamer Load auf Mobile (ECharts wurde durch Card Grid ersetzt und entfernt)
-|Tree-Shaking, Code-Splitting, Lazy Loading AsciiDoc Renderer
+|asciidoctor.js könnte den Load auf Mobile verlangsamen. Seit dem Wechsel auf `@asciidoctor/core` 4 (#953) ist der Vite-Chunk `asciidoctor-core` rund 106 KB gzip groß (gemessen am Produktions-Build in #956); das minifizierte Browser-Bundle von Version 3 hatte 202 KB gzip (ECharts wurde durch Card Grid ersetzt und entfernt)
+|Eigener Chunk, den nur das Anker-Modal ausführt (auch beim direkten Aufruf von `/anchor/<id>`, wo der Router das Modal öffnet); das vorgerenderte HTML braucht ihn nicht. Offen: Der Build trägt den Chunk als `modulepreload` in jede Seite ein, sodass jeder Seitenaufruf ihn herunterlädt
 
 |**R-02**
 |SEO-Probleme (Client-Side Rendering)
@@ -47,7 +47,7 @@
 |Niedrig
 |Niedrig
 |asciidoctor.js könnte bei vielen Ankern langsam sein
-|Lazy Loading, Caching von gerendertem HTML, Service Worker
+|Vorrendern zur Build-Zeit (`scripts/render-docs.js`); im Browser rendert das Modal nur den einen geöffneten Anker
 
 |**R-07**
 |Contribution Barriere zu hoch
