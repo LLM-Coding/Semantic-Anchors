@@ -21,6 +21,7 @@ Was im Interview auffällt, aber nicht ins Interview gehört.
 * [ ] *Anforderungsermittlung:* Das LLM soll zuerst intensiv über die Anforderungen nachdenken. Der Contract sagt das bisher nicht. Einen Satz dazu ergänzen und testen, ob dann mehr unerwartete Fragen kommen.
 * [ ] *Architekturdokumentation:* Die Architektur soll widerspruchsfrei sein. Der Contract verlangt das nicht, die Regeln dafür stehen nur im Skill `arc42-documentation`. Entscheiden, ob ein Satz dazu in den Contract gehört.
 * [ ] *Querschnittliche Konzepte:* Vor der Veröffentlichung belegen, wann und warum die Auflistung der Konzepte aus arc42 herausgefallen ist. Eine erste Suche fand dazu keine Quelle.
+* [ ] *Spezifikation, Architekturdokumentation, Querschnittliche Konzepte:* Die Contract-Texte mit den Qualitätskriterien abgleichen. Freigabe durch den Menschen, Beschränkung auf das Wichtige und Nachprüfbarkeit am System stehen bisher in keinem der drei.
 
 == 1. Spezifikation
 
@@ -28,7 +29,7 @@ Was im Interview auffällt, aber nicht ins Interview gehört.
 
 Ziel:: Einheitliche Spezifikationen, in denen sich jemand in einem Projekt immer wiederfindet und die nichts vergessen.
 Sinn und Zweck:: Ohne den Contract fehlten in Spezifikationen teilweise wichtige Teile, zum Beispiel ein Entity-Relationship-Modell oder die Akzeptanzkriterien. Stehen die Akzeptanzkriterien in Gherkin, sind sie zugleich Vorgaben für Behavior-Driven Development: Geht das LLM in die Umsetzung, kann es gleich diese Tests umsetzen und schreibt nicht erst Code und dann die Tests. Dass das wichtig ist, haben wir über Jahrzehnte im Software Development Lifecycle gelernt. Zurechtfinden soll sich in der Spezifikation vor allem das LLM.
-Qualitätskriterien:: Eine Spezifikation ist gut, wenn das LLM allein mit ihr korrekt umsetzen kann. Dass etwas fehlt, zeigt sich eigentlich erst später: wenn die Umsetzung nicht korrekt ist.
+Qualitätskriterien:: Eine Spezifikation ist gut, wenn das LLM allein mit ihr korrekt umsetzen kann. Außerdem muss der Mensch, der das Problem kennt, sie prüfen und freigeben können. Denn eine falsche Spezifikation setzt das LLM korrekt um, und das merkt nur ein Mensch. Dass etwas fehlt, zeigt sich eigentlich erst später: wenn die Umsetzung nicht korrekt ist.
 Offener Punkt:: Die Fully-Dressed-Use-Cases geben eine gute Struktur vor, sie fällt aber jedes Mal leicht unterschiedlich aus. Eine feste Ordner- und Dateistruktur mit Templates wäre zu groß für diesen Contract. Ein Skill wäre möglich, steht aber gerade nicht an.
 Entschieden:: Das Entity Model bleibt „nach Bedarf“, denn nicht jedes Problem braucht eines.
 
@@ -46,7 +47,7 @@ Qualitätskriterien:: Meist zeigen schon die Rückfragen, ob der Contract gut l�
 
 Ziel:: Eine qualitätsorientierte Architektur mit fundierten Entscheidungen erstellen.
 Sinn und Zweck:: Ohne diesen Contract arbeiten LLMs meist nicht mit einer Architektur. Viele arbeiten nur mit einem Technology Stack, und das ist für eine gescheite Architektur und Softwareentwicklung zu wenig. arc42 eignet sich hier sehr gut, weil die LLMs es kennen und damit immer wieder die gleiche Struktur aufbauen. Die Architektur ist quasi das Dashboard für den Software Engineer.
-Qualitätskriterien:: Die Architektur ist vollständig und widerspruchsfrei. Weil sie das Dashboard für den Software Engineer ist, braucht sie eine gute Visualisierung. Das sind die Sichten, die arc42 vorgibt. Eine Bausteinsicht mit Drilldown zum Beispiel gibt dem Menschen die Übersicht: Was sind die kritischen Elemente, und wie werden sie umgesetzt?
+Qualitätskriterien:: Alle wichtigen Entscheidungen und Risiken sind drin, und nichts, was keiner braucht. Die Architektur ist widerspruchsfrei. Weil sie das Dashboard für den Software Engineer ist, braucht sie eine gute Visualisierung. Das sind die Sichten, die arc42 vorgibt. Eine Bausteinsicht mit Drilldown zum Beispiel gibt dem Menschen die Übersicht: Was sind die kritischen Elemente, und wie werden sie umgesetzt?
 
 == 4. Querschnittliche Konzepte
 
@@ -54,7 +55,7 @@ Qualitätskriterien:: Die Architektur ist vollständig und widerspruchsfrei. Wei
 
 Ziel:: Das ganze System ist nicht nur ein Proof of Concept, sondern auch betreibbar. Dafür achtet das LLM vor allem auf die Security und auf andere Qualitätsaspekte.
 Sinn und Zweck:: Querschnittliche Konzepte sind wichtig, aber es gibt viel zu viele. Deswegen ist ihre Auflistung irgendwann aus arc42 herausgefallen. Manche sind trotzdem wichtiger als andere. Der Contract zählt sie auf, damit sie berücksichtigt werden.
-Qualitätskriterien:: Ob ein System wirklich betreibbar ist, erkennt man erst im Betrieb. Die Dokumentation kann aber schon gute Hinweise darauf geben, und das reicht: Wenn sie zeigt, dass sich jemand Gedanken zur Betreibbarkeit gemacht hat, ist das schon viel wert.
+Qualitätskriterien:: Ob ein System wirklich betreibbar ist, erkennt man erst im Betrieb. Die Dokumentation kann aber schon gute Hinweise darauf geben, wenn sich jemand Gedanken zur Betreibbarkeit gemacht hat. Ein überzeugender Text allein reicht nicht: Ein Konzept ist gut, wenn man es am System nachprüfen kann, zum Beispiel an einem Test für die Wiederherstellung.
 
 == 5. Schichtgrenzen
 
