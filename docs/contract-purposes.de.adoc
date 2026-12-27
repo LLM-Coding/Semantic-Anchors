@@ -20,6 +20,7 @@ Was im Interview auffällt, aber nicht ins Interview gehört.
 * [ ] *Spezifikation:* Alle Abschnitte in fester Reihenfolge nennen und testen, ob die Struktur der Use Cases dann von Lauf zu Lauf gleich bleibt.
 * [ ] *Anforderungsermittlung:* Das LLM soll zuerst intensiv über die Anforderungen nachdenken. Der Contract sagt das bisher nicht. Einen Satz dazu ergänzen und testen, ob dann mehr unerwartete Fragen kommen.
 * [ ] *Architekturdokumentation:* Die Architektur soll widerspruchsfrei sein. Der Contract verlangt das nicht, die Regeln dafür stehen nur im Skill `arc42-documentation`. Entscheiden, ob ein Satz dazu in den Contract gehört.
+* [ ] *Querschnittliche Konzepte:* Vor der Veröffentlichung belegen, wann und warum die Auflistung der Konzepte aus arc42 herausgefallen ist. Eine erste Suche fand dazu keine Quelle.
 
 == 1. Spezifikation
 
@@ -51,8 +52,8 @@ Qualitätskriterien:: Die Architektur ist vollständig und widerspruchsfrei. Wei
 
 `crosscutting-concepts` -- Architektur -- Basis-Konzepte für arc42 Kapitel 8, die jedes System dokumentiert: Domain Model, Threat Model, Security, Test, Observability, Error Handling
 
-Ziel:: _offen_
-Sinn und Zweck:: _offen_
+Ziel:: Das ganze System ist nicht nur ein Proof of Concept, sondern auch betreibbar. Dafür achtet das LLM vor allem auf die Security und auf andere Qualitätsaspekte.
+Sinn und Zweck:: Querschnittliche Konzepte sind wichtig, aber es gibt viel zu viele. Deswegen ist ihre Auflistung irgendwann aus arc42 herausgefallen. Manche sind trotzdem wichtiger als andere. Der Contract zählt sie auf, damit sie berücksichtigt werden.
 Qualitätskriterien:: _offen_
 
 == 5. Schichtgrenzen
