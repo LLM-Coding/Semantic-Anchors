@@ -79,6 +79,6 @@ The check cannot judge the first three questions. They are the ones that decide 
 Copy `deck.html` to where the user wants it and keep `deck-src/` next to it, without `node_modules/`. Tell the user:
 
 - which facts you corrected, with the source
-- that the file works offline: the page forbids itself every request, and the check has confirmed it
+- that the file works offline: the page blocks every script, font, image and connection from outside, and the check saw no request
 - the keys: right and left for beats, `N` for notes in a second window, `O` for the overview, `F` for full screen, `?` for the rest
 - that 60 fps has not been measured on their machine, unless it has. `deck.html?bench` plays the whole deck once and shows the result. The engine lowers its quality by itself when frames take too long.

@@ -26,9 +26,13 @@ export function start(deck) {
   const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 0.1, 100)
   let idle = 0
   const usesIdle = new Set() // slides whose update() reads ctx.idle
-  let grabbed = null // { slide, beat, value } while the speaker has moved that handle
+  // A moved handle and a drag belong to one beat. Both remember it and count for nothing elsewhere,
+  // so it does not matter when a key, the mouse and the next picture come in which order.
+  const here = () => `${line.slide}.${line.beat}`
+  let grabbed = null // { at, value } once the speaker has moved the handle of that beat
+  const held = () => (grabbed?.at === here() ? grabbed.value : null)
   let dirty = true
-  let dragging = null // the handle that is being pulled
+  let dragging = null // the beat whose handle is being pulled
   const spot = new THREE.Vector3() // reused for every projection
 
   document.title = deck.title
@@ -154,7 +158,7 @@ export function start(deck) {
     stages[slide] = null // first of all, whatever was thrown
     for (const label of labels) label.el?.remove()
     console.error(`Slide ${slide + 1} failed; its title is shown instead.`, error)
-    report(`slide ${slide + 1} failed: ${error?.message ?? error}`)
+    report(`slide ${slide + 1} failed: ${String(error?.message ?? error)}`)
   }
 
   function report(text) {
@@ -168,15 +172,15 @@ export function start(deck) {
     const now = line.now()
     const def = deck.slides[now.slide]
     const handle = def.handle
-    if (grabbed && (grabbed.slide !== line.slide || grabbed.beat !== line.beat)) grabbed = null
-    letGo()
+    if (held() === null) grabbed = null // left for good: the handle starts afresh next time
+    if (dragging !== here()) dragging = null
     const stage = stageOf(now.slide)
     write(def, stage)
     for (const s of stages) if (s) for (const l of s.labels) l.el.hidden = true
     $('handle').hidden = true
     if (!stage) return
     try {
-      const ctx = momentWithHandle(now.slide, now.beat, now.t, grabbed?.value)
+      const ctx = momentWithHandle(now.slide, now.beat, now.t, held())
       for (const flow of stage.kit.ambient) flow(idle)
       stage.update(ctx)
       const beat = def.beats[now.beat]
@@ -283,22 +287,17 @@ export function start(deck) {
     const handle = deck.slides[line.slide].handle
     return handle?.beat === line.beat ? handle : null
   }
-  /** Ends a drag when the speaker has gone on with a key while still holding the handle. */
-  function letGo() {
-    if (dragging !== handleNow()) dragging = null
-  }
   const grab = (value) => {
-    grabbed = { slide: line.slide, beat: line.beat, value: clamp(value) }
+    grabbed = { at: here(), value: clamp(value) }
     draw()
   }
   grip.addEventListener('pointerdown', (e) => {
-    dragging = handleNow()
+    dragging = here()
     grip.setPointerCapture(e.pointerId)
   })
   grip.addEventListener('pointermove', (e) => {
-    letGo() // a key may have come since the last picture
-    if (!dragging) return
-    const { from, to } = dragging
+    if (dragging !== here()) return
+    const { from, to } = handleNow()
     const [a, b] = [toScreen(from), toScreen(to)]
     if (!a || !b) return
     const [dx, dy] = [b.x - a.x, b.y - a.y]
@@ -313,7 +312,7 @@ export function start(deck) {
   function nudge(step) {
     if (!handleNow()) return
     const now = line.now()
-    grab(momentWithHandle(now.slide, now.beat, now.t, grabbed?.value).handle + step)
+    grab(momentWithHandle(now.slide, now.beat, now.t, held()).handle + step)
   }
 
   // ---------------------------------------------------------------- running
@@ -331,15 +330,15 @@ export function start(deck) {
     /** Draw one moment and nothing else; used for the overview and by check.mjs. */
     show(slide, beat, t, handle = null) {
       line.seek(slide, beat, t)
-      grabbed = handle === null ? null : { slide, beat, value: handle }
+      grabbed = handle === null ? null : { at: here(), value: handle }
       draw()
     },
     /** Remember what is on stage; the returned function brings it back. */
     remember() {
-      const [state, held] = [line.save(), grabbed]
+      const [state, value] = [line.save(), grabbed]
       return () => {
         line.restore(state)
-        grabbed = held
+        grabbed = value
         draw()
       }
     },

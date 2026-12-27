@@ -148,7 +148,7 @@ export function createPresenter(deck) {
     const at = (q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]
     const late = times.filter((ms) => ms > 20).length / times.length
     // 5 % tolerance on the median, because browsers round the times of frames
-    return { median: at(0.5), slow: at(0.99), late, holds: at(0.5) < 17.5 && late < 0.01 }
+    return { median: at(0.5), slow: at(0.99), late, holds: at(0.5) <= 17.5 && late < 0.01 }
   }
 
   return {
