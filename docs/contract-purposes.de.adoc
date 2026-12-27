@@ -4,7 +4,7 @@
 
 Dieses Dokument hält fest, wozu es jeden Semantic Contract gibt. Die Antworten stammen aus einem Interview mit dem Maintainer. Später sollen sie auf die Seiten der Contracts.
 
-*Stand:* 11 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
+*Stand:* 12 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
 
 Jeder Contract bekommt drei Angaben:
 
@@ -141,9 +141,9 @@ Qualitätskriterien:: Eine Retro hat etwas gebracht, wenn eine neue Sicherung be
 
 `documentation-style` -- Dokumentation -- Wie wir Dokumentation schreiben und bauen
 
-Ziel:: Dokumentation entsteht mit einem erprobten Docs-as-Code-Stack.
+Ziel:: Dokumentation entsteht mit einem erprobten Docs-as-Code-Stack: eine Quelle, aus der alle Ausgaben immer gleich erzeugt werden.
 Sinn und Zweck:: Ohne diesen Contract baut sich das LLM seinen Weg selbst. Schon zu oft hat es Dokumentation zum Beispiel als HTML geschrieben und das Menü immer wieder auf jede neue Seite kopiert. Auch die PDF-Erzeugung hat es immer wieder anders umgesetzt.
-Qualitätskriterien:: _offen_
+Qualitätskriterien:: Gute Dokumentation stimmt mit der Realität überein. Deshalb muss sie regelmäßig auf Documentation Drift geprüft werden. Sie ist gut lesbar und auf ihre Zielgruppe ausgerichtet.
 
 == 14. Sokratische Code-Theorie-Rekonstruktion
 
