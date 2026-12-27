@@ -4,7 +4,7 @@
 
 Dieses Dokument hält fest, wozu es jeden Semantic Contract gibt. Die Antworten stammen aus einem Interview mit dem Maintainer. Später sollen sie auf die Seiten der Contracts.
 
-*Stand:* 0 von 25 Contracts besprochen. Ein Feld mit _offen_ ist noch nicht beantwortet.
+*Stand:* 1 von 25 Contracts besprochen. Ein Feld mit _offen_ ist noch nicht beantwortet.
 
 Jeder Contract bekommt drei Angaben:
 
@@ -12,13 +12,20 @@ Ziel:: Was am Ergebnis anders ist, wenn der Contract wirkt.
 Sinn und Zweck:: Welches Problem ihn nötig gemacht hat und wem er hilft.
 Qualitätskriterien:: Woran man erkennt, dass ein Ergebnis nach diesem Contract gut ist.
 
+== Offene To-dos
+
+Was im Interview auffällt, aber nicht ins Interview gehört.
+
+* [ ] *Spezifikation:* Der Contract nennt nur fünf Abschnitte eines Use Case. Der Anchor zu den Cockburn Use Cases führt zusätzlich _Stakeholders & Interests_ und _Preconditions_ auf. Beide ergänzen.
+* [ ] *Spezifikation:* Alle Abschnitte in fester Reihenfolge nennen und testen, ob die Struktur der Use Cases dann von Lauf zu Lauf gleich bleibt.
+
 == 1. Spezifikation
 
 `specification` -- Anforderungen -- Was wir meinen, wenn wir 'Spec' sagen
 
 Ziel:: Einheitliche Spezifikationen, in denen sich jemand in einem Projekt immer wiederfindet und die nichts vergessen.
 Sinn und Zweck:: Ohne den Contract fehlten in Spezifikationen teilweise wichtige Teile, zum Beispiel ein Entity-Relationship-Modell oder die Akzeptanzkriterien. Stehen die Akzeptanzkriterien in Gherkin, sind sie zugleich Vorgaben für Behavior-Driven Development: Geht das LLM in die Umsetzung, kann es gleich diese Tests umsetzen und schreibt nicht erst Code und dann die Tests. Dass das wichtig ist, haben wir über Jahrzehnte im Software Development Lifecycle gelernt. Zurechtfinden soll sich in der Spezifikation vor allem das LLM.
-Qualitätskriterien:: Dass etwas fehlt, zeigt sich eigentlich erst später: wenn die Umsetzung nicht korrekt ist. _Kriterien, die vorher greifen: offen._
+Qualitätskriterien:: Eine Spezifikation ist gut, wenn das LLM allein mit ihr korrekt umsetzen kann. Dass etwas fehlt, zeigt sich eigentlich erst später: wenn die Umsetzung nicht korrekt ist.
 Offener Punkt:: Die Fully-Dressed-Use-Cases geben eine gute Struktur vor, sie fällt aber jedes Mal leicht unterschiedlich aus. Eine feste Ordner- und Dateistruktur mit Templates wäre zu groß für diesen Contract. Ein Skill wäre möglich, steht aber gerade nicht an.
 Entschieden:: Das Entity Model bleibt „nach Bedarf“, denn nicht jedes Problem braucht eines.
 
