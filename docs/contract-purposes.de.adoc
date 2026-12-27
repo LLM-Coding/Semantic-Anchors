@@ -4,7 +4,7 @@
 
 Dieses Dokument hält fest, wozu es jeden Semantic Contract gibt. Die Antworten stammen aus einem Interview mit dem Maintainer. Später sollen sie auf die Seiten der Contracts.
 
-*Stand:* 7 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
+*Stand:* 8 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
 
 Jeder Contract bekommt drei Angaben:
 
@@ -27,6 +27,8 @@ Was im Interview auffällt, aber nicht ins Interview gehört.
 * [ ] *Vertikale Schnitte:* Ein Spike ist im Contract „zeitlich begrenzt“, aber ein LLM hat kein Zeitgefühl. Ersetzen durch: „Ein Spike beantwortet genau eine Frage und endet mit der Antwort.“
 * [ ] *Nächstes Feature:* Der Contract beschreibt eine Schrittfolge. Nach ADR-007 gehört sie in einen Skill. Im Contract bleiben die Regeln, darunter das Merge-Risiko im Pull Request und „Das Dokument korrigieren, nie den Code“.
 * [ ] *Nächstes Feature:* Einen Pull Request pro Scheibe verlangen statt einen pro EPIC. Sonst widerspricht der Contract den Vertikalen Schnitten, bei denen der Mensch nach jeder Scheibe urteilt.
+* [ ] *Refactoring:* Der Contract verlangt nur, dass die Testsuite grün bleibt. Ein LLM kann dafür einfach die Tests anpassen. Ergänzen: „Ein Refactoring ändert keine Erwartung in einem Test.“
+* [ ] *Refactoring:* Bei ungetestetem Code sagt eine grüne Testsuite nichts. Ergänzen: Zuerst das heutige Verhalten mit Tests festhalten, erst danach umbauen.
 
 == 1. Spezifikation
 
@@ -98,9 +100,9 @@ Qualitätskriterien:: Am Pull Request sieht man, welcher Test welchen Use Case a
 
 `refactoring` -- Entwicklung -- Wie wir Refactorings sicher identifizieren und durchführen
 
-Ziel:: _offen_
-Sinn und Zweck:: _offen_
-Qualitätskriterien:: _offen_
+Ziel:: Der Code lässt sich danach leichter ändern, und das Programm tut genau dasselbe wie vorher.
+Sinn und Zweck:: Bittet man ein LLM aufzuräumen, fasst es gern alles auf einmal an: umbenennen, umbauen, nebenbei ein paar Fehler beheben und Funktionen ergänzen. Danach weiß niemand mehr, welche Änderung was bewirkt hat. Der Contract zwingt es, vorher zu sagen, was genau stinkt, und nur das zu beheben.
+Qualitätskriterien:: Ein Refactoring hat sich gelohnt, wenn der vorher benannte Code Smell weg ist und die nächste Änderung dadurch kleiner wird. Rückgängig macht man es, wenn niemand den Smell nennen kann oder sich das Verhalten geändert hat.
 
 == 10. Code-Qualität
 
