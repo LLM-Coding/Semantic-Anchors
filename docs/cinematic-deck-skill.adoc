@@ -1,0 +1,97 @@
+= Skill: Cinematic Deck
+:toc:
+
+The Semantic Anchors project ships a **Claude Code Skill** that builds a talk as a film the speaker steps through: one HTML file that runs offline, every slide a live 3D scene, every step a beat with its own line. It is the how-to companion to the link:#/contract/cinematic-deck[Cinematic Deck contract]. The contract says what a deck has to be; the skill brings the engine and the procedure.
+
+== Why a contract *and* a skill
+
+The contract is short and always loaded. It works without the skill, but then every deck gets a new engine written from scratch. The measurements in https://github.com/LLM-Coding/Semantic-Anchors/issues/960[#960] showed where that hurts: small source lines, a handle that only turned the view, and one failing scene that switched off all others. Such things belong into tested code, not into more text.
+
+== What the skill does
+
+. *Facts.* The agent checks every figure against a source.
+. *Start.* One command copies the template, installs three.js, esbuild and the fonts, and checks two example slides.
+. *Storyboard.* The agent writes `storyboard.md`, one row per beat, before it writes a scene. The check reports a beat without a row.
+. *One slide at a time, slide 1 first.* The agent writes a scene from a small kit of solid things, builds, checks and looks at the pictures.
+. *Definition of done.* `npm run check` plays the deck in a headless browser and saves a picture of every beat.
+
+== What the check measures
+
+* No text smaller than 30 pixels on a stage of 1920 × 1080, and a contrast of at least 4.5 to 1 against the scene behind it
+* No text that overlaps or is cut off, at the end of every beat and with the handle at both ends
+* The same picture on the way forward and on the way back, at the end and in the middle of every beat
+* A handle that follows the mouse and moves something in the scene
+* A scene that cannot be built shows its title, and the other slides still run; the same goes for a scene that cannot be compiled, tried out with slide 1
+* The text remains without WebGL
+* No request to the network and no error in the page
+* A line of its own for every beat, in two rows at most
+
+It also warns about dark scenes, subjects that are small or hidden, figures without a source, and text problems in the middle of a beat, while things are still moving. It cannot tell whether a scene proves its line. That is why the procedure makes the agent look at every picture.
+
+== On stage
+
+[cols="1,3"]
+|===
+|Key |What it does
+
+|Right, Space
+|Next beat
+
+|Left
+|Previous beat, played backward
+
+|Shift + arrow
+|Scrub by hand
+
+|Up, Down
+|Move the handle
+
+|N
+|Notes, next line and clock in a second window; they never appear on the stage
+
+|O
+|Overview of all beats
+
+|F, B, ?
+|Full screen, black screen, all keys
+|===
+
+Open `deck.html?bench` on the laptop you present with. It plays the deck once and shows whether it holds 60 frames per second: a median of 17.5 ms per frame at most, and fewer than 1 % of the frames above 20 ms.
+
+== Installation
+
+The skill follows the https://agentskills.io[agentskills.io] specification and ships in the Semantic Anchors Claude Code plugin. It needs Node with access to npm, and Chrome, Edge or Chromium for the check.
+
+**Recommended: install via the Claude Code Plugin Marketplace.** Run inside any Claude Code session:
+
+[source,text]
+----
+/plugin marketplace add LLM-Coding/Semantic-Anchors
+/plugin install semantic-anchors@semantic-anchors
+----
+
+**Alternative: reference the skill manually** when you cannot use the marketplace flow:
+
+[source,markdown]
+----
+## Skills
+
+Use the cinematic-deck skill from
+https://github.com/LLM-Coding/Semantic-Anchors/tree/main/skill/cinematic-deck
+when asked to build a cinematic deck.
+----
+
+== What's inside the skill
+
+* `SKILL.md` -- the procedure and the definition of done
+* `references/scenes.md` -- how to write a scene: shots, labels, handle, kit
+* `scripts/new-deck.mjs` -- starts a deck with one command
+* `assets/template/` -- engine, two example slides, `build.mjs` and `check.mjs`
+
+The template installs three.js (MIT), esbuild (MIT), playwright-core (Apache 2.0) and the fonts Newsreader and Geist Mono (both SIL Open Font License 1.1) from npm.
+
+== See also
+
+* link:#/contract/cinematic-deck[Cinematic Deck] -- the contract this skill implements
+* link:#/contract/presentation-planning[Presentation Planning] -- plan the talk before you build it
+* link:#/anchor/assertion-evidence[Assertion-Evidence Approach] -- the idea behind one line and one scene per beat

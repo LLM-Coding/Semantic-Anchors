@@ -276,6 +276,12 @@ const DOC_PAGES = [
       'Installable Claude Code Skill carrying the procedure for authoring an arc42 document — the cross-section rules arc42\u2019s own templates do not enforce. The how-to companion to the Architecture Documentation contract.',
   },
   {
+    title: 'Cinematic Deck Skill',
+    url: 'https://llm-coding.github.io/Semantic-Anchors/cinematic-deck-skill',
+    summary:
+      'Installable Claude Code Skill that builds a talk as one offline HTML file in which every slide is a live 3D scene. Engine, scene kit, presenter controls and a check script. The how-to companion to the Cinematic Deck contract.',
+  },
+  {
     title: 'Rejected Proposals',
     url: 'https://llm-coding.github.io/Semantic-Anchors/rejected-proposals',
     summary:

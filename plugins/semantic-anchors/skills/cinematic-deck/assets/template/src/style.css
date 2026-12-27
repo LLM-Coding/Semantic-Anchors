@@ -1,0 +1,214 @@
+@import '@fontsource-variable/newsreader/index.css';
+@import '@fontsource-variable/geist-mono/index.css';
+
+/* --u is one pixel of a 1920 x 1080 stage. Every size is a multiple of it, so the deck looks the
+   same on every projector. --smallest is the lower limit for text; check.mjs enforces it. */
+:root {
+  --u: min(100vw / 1920, 100vh / 1080);
+  --smallest: calc(30 * var(--u));
+  --margin: calc(72 * var(--u));
+  --ink: #0b1118;
+  --paper: #f7f5f0;
+  --veil: #0b1118;
+  --accent: #ffb000;
+  --on-accent: #0b1118;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Newsreader Variable', Georgia, serif;
+  user-select: none;
+}
+body.idle {
+  cursor: none;
+}
+p {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The line stands at the top, where heads in the front rows do not hide it. */
+#band {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 32vh;
+  padding: calc(44 * var(--u)) var(--margin) 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--veil) 88%, transparent) 60%,
+    color-mix(in srgb, var(--veil) 0%, transparent)
+  );
+}
+body.bright #band {
+  color: var(--ink);
+}
+#line {
+  max-width: 26em;
+  font-size: calc(76 * var(--u));
+  font-weight: 560;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+#source,
+#place,
+.label,
+#handle,
+#panel {
+  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+  font-size: var(--smallest);
+  line-height: 1.25;
+}
+#source,
+#place {
+  position: fixed;
+  bottom: calc(36 * var(--u));
+  padding: calc(8 * var(--u)) calc(16 * var(--u));
+  background: rgb(11 17 24 / 0.86);
+}
+#source {
+  left: var(--margin);
+  max-width: 74vw;
+}
+#source:empty {
+  display: none;
+}
+#place {
+  right: var(--margin);
+}
+
+/* Chromium leaves out the part of the canvas behind an opaque box, and for WebGL it cuts the hole
+   at the mirrored height: a black bar appears elsewhere. A box that is not quite opaque is safe. */
+.label,
+#handle,
+#panel {
+  opacity: 0.998;
+}
+
+/* A label stands on a thin stem, so that it does not cover what it names. */
+.label {
+  position: fixed;
+  font-size: calc(38 * var(--u));
+  font-weight: 560;
+  white-space: nowrap;
+  padding: calc(8 * var(--u)) calc(18 * var(--u));
+  background: rgb(11 17 24 / 0.9);
+}
+.label::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: calc(3 * var(--u));
+  height: calc(34 * var(--u));
+  background: inherit;
+}
+.label.accent {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* The handle carries the accent colour and a word, so that everybody sees it can be moved. */
+#handle {
+  position: fixed;
+  padding: calc(14 * var(--u)) calc(26 * var(--u));
+  border: calc(4 * var(--u)) solid var(--paper);
+  border-radius: 99vh;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: calc(34 * var(--u));
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: ew-resize;
+  touch-action: none;
+}
+#handle::before {
+  content: '\25C0\00A0';
+}
+#handle::after {
+  content: '\00A0\25B6';
+}
+#handle:focus-visible {
+  outline: calc(5 * var(--u)) solid var(--paper);
+  outline-offset: calc(5 * var(--u));
+}
+
+/* A scene that did not start: title and line stay readable on a plain background. */
+body.failed #stage,
+body.failed #labels {
+  visibility: hidden;
+}
+#line b {
+  display: block;
+  font-size: calc(120 * var(--u));
+  font-weight: 560;
+  margin-bottom: calc(40 * var(--u));
+}
+body.failed #band {
+  height: 100%;
+  padding-top: 24vh;
+  background: none;
+}
+body.black::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: #000;
+}
+
+#overview {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  padding: var(--margin);
+  background: var(--ink);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(28 * var(--u));
+  align-content: start;
+}
+#overview button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--smallest);
+  text-align: left;
+  cursor: pointer;
+}
+#overview canvas {
+  display: block;
+  width: 100%;
+  margin-bottom: calc(10 * var(--u));
+  outline: calc(4 * var(--u)) solid transparent;
+}
+#overview button:is(:hover, :focus-visible, .here) canvas {
+  outline-color: var(--accent);
+}
+#panel {
+  position: fixed;
+  right: var(--margin);
+  bottom: calc(110 * var(--u));
+  max-width: 60vw;
+  max-height: 60vh;
+  overflow: auto;
+  margin: 0;
+  padding: calc(28 * var(--u));
+  background: rgb(11 17 24 / 0.94);
+  white-space: pre-wrap;
+}
