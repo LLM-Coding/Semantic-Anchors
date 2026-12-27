@@ -4,7 +4,7 @@
 
 Dieses Dokument hält fest, wozu es jeden Semantic Contract gibt. Die Antworten stammen aus einem Interview mit dem Maintainer. Später sollen sie auf die Seiten der Contracts.
 
-*Stand:* 3 von 25 Contracts besprochen. Ein Feld mit _offen_ ist noch nicht beantwortet.
+*Stand:* 4 von 25 Contracts besprochen. Ein Feld mit _offen_ ist noch nicht beantwortet.
 
 Jeder Contract bekommt drei Angaben:
 
@@ -54,7 +54,7 @@ Qualitätskriterien:: Die Architektur ist vollständig und widerspruchsfrei. Wei
 
 Ziel:: Das ganze System ist nicht nur ein Proof of Concept, sondern auch betreibbar. Dafür achtet das LLM vor allem auf die Security und auf andere Qualitätsaspekte.
 Sinn und Zweck:: Querschnittliche Konzepte sind wichtig, aber es gibt viel zu viele. Deswegen ist ihre Auflistung irgendwann aus arc42 herausgefallen. Manche sind trotzdem wichtiger als andere. Der Contract zählt sie auf, damit sie berücksichtigt werden.
-Qualitätskriterien:: _offen_
+Qualitätskriterien:: Ob ein System wirklich betreibbar ist, erkennt man erst im Betrieb. Die Dokumentation kann aber schon gute Hinweise darauf geben, und das reicht: Wenn sie zeigt, dass sich jemand Gedanken zur Betreibbarkeit gemacht hat, ist das schon viel wert.
 
 == 5. Schichtgrenzen
 
