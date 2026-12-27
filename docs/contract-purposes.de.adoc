@@ -16,7 +16,7 @@ Qualitätskriterien:: Woran man erkennt, dass ein Ergebnis nach diesem Contract 
 
 Was im Interview auffällt, aber nicht ins Interview gehört.
 
-* [ ] *Spezifikation:* Der Contract nennt nur fünf Abschnitte eines Use Case. Der Anchor zu den Cockburn Use Cases führt zusätzlich _Stakeholders & Interests_ und _Preconditions_ auf. Beide ergänzen.
+* [ ] *Spezifikation:* Der Contract nennt nur fünf Abschnitte eines Use Case. Der Anchor zu den Cockburn Use Cases führt zusätzlich _Stakeholders & Interests_, _Preconditions_ und _Technology & Data Variations_ auf. Die ersten beiden ergänzen, beim dritten entscheiden, ob er hineingehört.
 * [ ] *Spezifikation:* Alle Abschnitte in fester Reihenfolge nennen und testen, ob die Struktur der Use Cases dann von Lauf zu Lauf gleich bleibt.
 
 == 1. Spezifikation
