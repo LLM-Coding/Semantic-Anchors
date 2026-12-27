@@ -4,7 +4,7 @@
 
 Dieses Dokument hält fest, wozu es jeden Semantic Contract gibt. Die Antworten stammen aus einem Interview mit dem Maintainer. Später sollen sie auf die Seiten der Contracts.
 
-*Stand:* 2 von 25 Contracts besprochen. Ein Feld mit _offen_ ist noch nicht beantwortet.
+*Stand:* 3 von 25 Contracts besprochen. Ein Feld mit _offen_ ist noch nicht beantwortet.
 
 Jeder Contract bekommt drei Angaben:
 
@@ -44,8 +44,8 @@ Qualitätskriterien:: Meist zeigen schon die Rückfragen, ob der Contract gut l�
 `architecture-documentation` -- Architektur -- Wie wir Architektur mit Diagrammen, ADRs und Entscheidungsbewertung dokumentieren
 
 Ziel:: Eine qualitätsorientierte Architektur mit fundierten Entscheidungen erstellen.
-Sinn und Zweck:: Die Architektur ist quasi das Dashboard für den Software Engineer. _Was ohne den Contract schiefging: offen._
-Qualitätskriterien:: Die Architektur ist vollständig und widerspruchsfrei. Weil sie das Dashboard für den Software Engineer ist, braucht sie eine gute Visualisierung.
+Sinn und Zweck:: Ohne diesen Contract arbeiten LLMs meist nicht mit einer Architektur. Viele arbeiten nur mit einem Technology Stack, und das ist für eine gescheite Architektur und Softwareentwicklung zu wenig. arc42 eignet sich hier sehr gut, weil die LLMs es kennen und damit immer wieder die gleiche Struktur aufbauen. Die Architektur ist quasi das Dashboard für den Software Engineer.
+Qualitätskriterien:: Die Architektur ist vollständig und widerspruchsfrei. Weil sie das Dashboard für den Software Engineer ist, braucht sie eine gute Visualisierung. Das sind die Sichten, die arc42 vorgibt. Eine Bausteinsicht mit Drilldown zum Beispiel gibt dem Menschen die Übersicht: Was sind die kritischen Elemente, und wie werden sie umgesetzt?
 
 == 4. Querschnittliche Konzepte
 
