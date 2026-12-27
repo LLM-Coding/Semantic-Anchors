@@ -4,7 +4,7 @@
 
 Dieses Dokument hält fest, wozu es jeden Semantic Contract gibt. Die Antworten stammen aus einem Interview mit dem Maintainer. Später sollen sie auf die Seiten der Contracts.
 
-*Stand:* 10 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
+*Stand:* 11 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
 
 Jeder Contract bekommt drei Angaben:
 
@@ -35,6 +35,8 @@ Was im Interview auffällt, aber nicht ins Interview gehört.
 * [ ] *Qualitätsprüfung:* „OWASP Top 10“ ohne Jahr ist mehrdeutig, A03 meint 2021 Injection und 2025 die Software-Lieferkette. Die Ausgabe nennen. Vorher testen, ob die Modelle die Ausgabe 2025 kennen.
 * [ ] *Qualitätsprüfung:* Festlegen, wann welches Review dran ist: Code-Review bei jedem Pull Request, Security-Review, wenn Eingaben, Rechte oder Abhängigkeiten betroffen sind, Architektur-Review, wenn sich die Architektur ändert.
 * [ ] *Qualitätsprüfung:* Belege verlangen: „Jeder Befund nennt Stelle und Fehlerfall, die schwersten zuerst.“
+* [ ] *Retro:* Das LLM kann „wiederkehrend“ nicht erkennen, denn es blickt nur auf die aktuelle Session. Eine kurze Liste der bisherigen Ursachen im Repository verlangen. Steht eine schon darauf, ist eine Sicherung fällig.
+* [ ] *Retro:* „Sicherungen entfernen, die nichts mehr fangen“ ist gefährlich, denn ein Test, der nie anschlägt, kann genau richtig wirken. Ersetzen durch: „Sicherungen entfernen, wenn der Fehler nicht mehr auftreten kann.“
 
 == 1. Spezifikation
 
@@ -130,9 +132,9 @@ Qualitätskriterien:: Ein guter Befund nennt die Stelle und einen konkreten Fall
 
 `retro` -- Qualität -- Wie wir aus einem Pull Request lernen, damit dieselbe Korrektur nicht zweimal nötig ist
 
-Ziel:: _offen_
-Sinn und Zweck:: _offen_
-Qualitätskriterien:: _offen_
+Ziel:: Denselben Fehler korrigiert der Mensch nur einmal. Danach verhindert ihn das Projekt selbst, nicht die Aufmerksamkeit des Menschen.
+Sinn und Zweck:: Ein LLM lernt aus einer Korrektur nichts für die nächste Session. Es entschuldigt sich, behebt die eine Stelle und macht den Fehler morgen wieder. Oder es schreibt eine weitere Regel in die `CLAUDE.md`, bis sie zu lang ist, um noch zu wirken. Der Contract sucht deshalb zuerst nach einem Test oder einem Design, das den Fehler unmöglich macht, und erst zuletzt nach einer Anweisung.
+Qualitätskriterien:: Eine Retro hat etwas gebracht, wenn eine neue Sicherung beim alten Code nachweislich anschlägt. In unserem Test gelang dieser Nachweis in 6 von 6 Läufen, nur mit den Anchors in 2 von 6. „Nichts geändert“ ist auch ein gutes Ergebnis. Pflichtübung ist sie, wenn am Ende nur gute Vorsätze stehen.
 
 == 13. Docs-as-Code
 
