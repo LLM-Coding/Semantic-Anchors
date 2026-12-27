@@ -4,7 +4,7 @@
 
 Dieses Dokument hält fest, wozu es jeden Semantic Contract gibt. Die Antworten stammen aus einem Interview mit dem Maintainer. Später sollen sie auf die Seiten der Contracts.
 
-*Stand:* 5 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
+*Stand:* 6 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
 
 Jeder Contract bekommt drei Angaben:
 
@@ -24,6 +24,7 @@ Was im Interview auffällt, aber nicht ins Interview gehört.
 * [ ] *Spezifikation, Architekturdokumentation, Querschnittliche Konzepte:* Die Contract-Texte mit den Qualitätskriterien abgleichen. Freigabe durch den Menschen, Beschränkung auf das Wichtige und Nachprüfbarkeit am System stehen bisher in keinem der drei.
 * [ ] *Backlog-Verwaltung:* „Backlog regelmäßig groomen“ sagt einem LLM nichts, denn es hat keinen Kalender. Durch einen Auslöser ersetzen, zum Beispiel „nach jedem abgeschlossenen EPIC“.
 * [ ] *Backlog-Verwaltung:* Von jedem Issue den Verweis auf Use Case und Akzeptanzkriterien verlangen. Ohne ihn fehlt die Brücke zur Spezifikation.
+* [ ] *Vertikale Schnitte:* Ein Spike ist im Contract „zeitlich begrenzt“, aber ein LLM hat kein Zeitgefühl. Ersetzen durch: „Ein Spike beantwortet genau eine Frage und endet mit der Antwort.“
 
 == 1. Spezifikation
 
@@ -72,16 +73,16 @@ Qualitätskriterien:: _offen_
 `backlog-management` -- Entwicklung -- Wie wir Implementierungsaufgaben erstellen und priorisieren
 
 Ziel:: Die Arbeit liegt in Stücken bereit, die ein LLM einzeln und in der richtigen Reihenfolge abarbeiten kann. Der Mensch sieht, was zuerst kommt und was bewusst nicht gebaut wird.
-Sinn und Zweck:: Ohne Backlog baut ein LLM gern alles auf einmal oder schneidet nach Technik: erst Datenbank, dann Backend, dann Oberfläche. Dann ist lange nichts benutzbar. Außerdem vergisst es zwischen zwei Sessions alles, die Issues sind also sein Gedächtnis. Der Backlog ist für beide da: Der Mensch steuert damit, das LLM arbeitet ihn ab.
+Sinn und Zweck:: Ohne Backlog baut ein LLM gern alles auf einmal. Außerdem vergisst es zwischen zwei Sessions alles, die Issues sind also sein Gedächtnis. Der Backlog ist für beide da: Der Mensch steuert damit, das LLM arbeitet ihn ab.
 Qualitätskriterien:: Ein Issue ist gut, wenn ein LLM es in einer frischen Session umsetzen kann, ohne den bisherigen Chat zu kennen. Dafür nennt es den Nutzen, den Use Case, die Akzeptanzkriterien und die Abhängigkeiten. Zurück geht alles wie „Backend implementieren“: kein Nutzen, kein Ende, nicht prüfbar.
 
 == 7. Vertikale Schnitte
 
 `vertical-slicing` -- Entwicklung -- Wie wir das erste Inkrement bauen und das System in dünnen End-to-End-Scheiben wachsen lassen
 
-Ziel:: _offen_
-Sinn und Zweck:: _offen_
-Qualitätskriterien:: _offen_
+Ziel:: Nach jedem Schritt gibt es etwas, das läuft und das ein Mensch ausprobieren kann. Fehler in Architektur und Verständnis zeigen sich früh, solange sie billig sind.
+Sinn und Zweck:: Ein LLM schreibt schnell sehr viel Code und schneidet gern nach Technik: erst Datenbank, dann Backend, dann Oberfläche. Dann ist lange nichts benutzbar, am Ende passt oft nichts zusammen, und der Mensch steht vor einem Berg, den er nicht mehr prüfen kann. Dünne Scheiben halten die Menge klein und holen nach jeder das Urteil des Menschen ein.
+Qualitätskriterien:: Eine Scheibe ist gut, wenn man ihren Nutzen in einem Satz sagen und in einer Minute vorführen kann. Zu dick ist sie, wenn der Satz ein „und“ braucht. Gar keine ist sie, wenn es nichts vorzuführen gibt, zum Beispiel „Datenbankschema angelegt“.
 
 == 8. Nächstes Feature
 
