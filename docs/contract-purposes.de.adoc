@@ -1,0 +1,244 @@
+= Ziel, Zweck und Qualitätskriterien der Semantic Contracts
+:toc:
+:toclevels: 1
+
+Dieses Dokument hält fest, wozu es jeden Semantic Contract gibt. Die Antworten stammen aus einem Interview mit dem Maintainer. Später sollen sie auf die Seiten der Contracts.
+
+*Stand:* 12 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
+
+Jeder Contract bekommt drei Angaben:
+
+Ziel:: Was am Ergebnis anders ist, wenn der Contract wirkt.
+Sinn und Zweck:: Welches Problem ihn nötig gemacht hat und wem er hilft.
+Qualitätskriterien:: Woran man erkennt, dass ein Ergebnis nach diesem Contract gut ist.
+
+== Offene To-dos
+
+Was im Interview auffällt, aber nicht ins Interview gehört.
+
+* [ ] *Spezifikation:* Der Contract nennt nur fünf Abschnitte eines Use Case. Der Anchor zu den Cockburn Use Cases führt zusätzlich _Stakeholders & Interests_, _Preconditions_ und _Technology & Data Variations_ auf. Die ersten beiden ergänzen, beim dritten entscheiden, ob er hineingehört.
+* [ ] *Spezifikation:* Alle Abschnitte in fester Reihenfolge nennen und testen, ob die Struktur der Use Cases dann von Lauf zu Lauf gleich bleibt.
+* [ ] *Anforderungsermittlung:* Das LLM soll zuerst intensiv über die Anforderungen nachdenken. Der Contract sagt das bisher nicht. Einen Satz dazu ergänzen und testen, ob dann mehr unerwartete Fragen kommen.
+* [ ] *Architekturdokumentation:* Die Architektur soll widerspruchsfrei sein. Der Contract verlangt das nicht, die Regeln dafür stehen nur im Skill `arc42-documentation`. Entscheiden, ob ein Satz dazu in den Contract gehört.
+* [ ] *Querschnittliche Konzepte:* Vor der Veröffentlichung belegen, wann und warum die Auflistung der Konzepte aus arc42 herausgefallen ist. Eine erste Suche fand dazu keine Quelle.
+* [ ] *Spezifikation, Architekturdokumentation, Querschnittliche Konzepte:* Die Contract-Texte mit den Qualitätskriterien abgleichen. Freigabe durch den Menschen, Beschränkung auf das Wichtige und Nachprüfbarkeit am System stehen bisher in keinem der drei.
+* [ ] *Backlog-Verwaltung:* „Backlog regelmäßig groomen“ sagt einem LLM nichts, denn es hat keinen Kalender. Durch einen Auslöser ersetzen, zum Beispiel „nach jedem abgeschlossenen EPIC“.
+* [ ] *Backlog-Verwaltung:* Von jedem Issue den Verweis auf Use Case und Akzeptanzkriterien verlangen. Ohne ihn fehlt die Brücke zur Spezifikation.
+* [ ] *Vertikale Schnitte:* Ein Spike ist im Contract „zeitlich begrenzt“, aber ein LLM hat kein Zeitgefühl. Ersetzen durch: „Ein Spike beantwortet genau eine Frage und endet mit der Antwort.“
+* [ ] *Nächstes Feature:* Der Contract beschreibt eine Schrittfolge. Nach ADR-007 gehört sie in einen Skill. Im Contract bleiben die Regeln, darunter das Merge-Risiko im Pull Request und „Das Dokument korrigieren, nie den Code“.
+* [ ] *Nächstes Feature:* Einen Pull Request pro Scheibe verlangen statt einen pro EPIC. Sonst widerspricht der Contract den Vertikalen Schnitten, bei denen der Mensch nach jeder Scheibe urteilt.
+* [ ] *Refactoring:* Der Contract verlangt nur, dass die Testsuite grün bleibt. Ein LLM kann dafür einfach die Tests anpassen. Ergänzen: „Ein Refactoring ändert keine Erwartung in einem Test.“
+* [ ] *Refactoring:* Bei ungetestetem Code sagt eine grüne Testsuite nichts. Ergänzen: Zuerst das heutige Verhalten mit Tests festhalten, erst danach umbauen.
+* [ ] *Code-Qualität:* SOLID lädt zu mehr Interfaces und Klassen ein, KISS zu weniger. Festlegen, dass im Zweifel KISS gewinnt, und YAGNI ergänzen. Vorher testen, ob der Zusatz am Ergebnis etwas ändert.
+* [ ] *Code-Qualität:* Ergänzen: „DRY gilt für Wissen, nicht für zufällig gleichen Code.“ Vorher testen.
+* [ ] *Code-Qualität:* Der Contract verlangt gleiche Begriffe, aber keine gleiche Struktur. Ergänzen: Die Struktur des Codes folgt den Bausteinen der Architektur.
+* [ ] *Qualitätsprüfung:* „OWASP Top 10“ ohne Jahr ist mehrdeutig, A03 meint 2021 Injection und 2025 die Software-Lieferkette. Die Ausgabe nennen. Vorher testen, ob die Modelle die Ausgabe 2025 kennen.
+* [ ] *Qualitätsprüfung:* Festlegen, wann welches Review dran ist: Code-Review bei jedem Pull Request, Security-Review, wenn Eingaben, Rechte oder Abhängigkeiten betroffen sind, Architektur-Review, wenn sich die Architektur ändert.
+* [ ] *Qualitätsprüfung:* Belege verlangen: „Jeder Befund nennt Stelle und Fehlerfall, die schwersten zuerst.“
+* [ ] *Retro:* Das LLM kann „wiederkehrend“ nicht erkennen, denn es blickt nur auf die aktuelle Session. Eine kurze Liste der bisherigen Ursachen im Repository verlangen. Steht eine schon darauf, ist eine Sicherung fällig.
+* [ ] *Retro:* „Sicherungen entfernen, die nichts mehr fangen“ ist gefährlich, denn ein Test, der nie anschlägt, kann genau richtig wirken. Ersetzen durch: „Sicherungen entfernen, wenn der Fehler nicht mehr auftreten kann.“
+* [ ] *Docs-as-Code:* Der Contract nennt den Stack, schließt den Eigenbau aber nicht aus. Ergänzen: „Kein HTML von Hand und keine eigenen Skripte für Menü oder PDF, beides erzeugt docToolchain.“ Vorher testen.
+* [ ] *Docs-as-Code:* Einen Auslöser für die Prüfung auf Documentation Drift ergänzen: „Vor jedem Release die Dokumentation gegen den Code prüfen.“ Kein Verweis auf die Dokumentations-Verifikation, denn Contracts werden einzeln übernommen.
+* [ ] *Docs-as-Code:* Die Zielgruppe verlangen: „Jedes Dokument nennt am Anfang, für wen es ist und was man danach kann.“
+
+== 1. Spezifikation
+
+`specification` -- Anforderungen -- Was wir meinen, wenn wir 'Spec' sagen
+
+Ziel:: Einheitliche Spezifikationen, in denen sich jemand in einem Projekt immer wiederfindet und die nichts vergessen.
+Sinn und Zweck:: Ohne den Contract fehlten in Spezifikationen teilweise wichtige Teile, zum Beispiel ein Entity-Relationship-Modell oder die Akzeptanzkriterien. Stehen die Akzeptanzkriterien in Gherkin, sind sie zugleich Vorgaben für Behavior-Driven Development: Geht das LLM in die Umsetzung, kann es gleich diese Tests umsetzen und schreibt nicht erst Code und dann die Tests. Dass das wichtig ist, haben wir über Jahrzehnte im Software Development Lifecycle gelernt. Zurechtfinden soll sich in der Spezifikation vor allem das LLM.
+Qualitätskriterien:: Eine Spezifikation ist gut, wenn das LLM allein mit ihr korrekt umsetzen kann. Außerdem muss der Mensch, der das Problem kennt, sie prüfen und freigeben können. Denn eine falsche Spezifikation setzt das LLM korrekt um, und das merkt nur ein Mensch. Dass etwas fehlt, zeigt sich eigentlich erst später: wenn die Umsetzung nicht korrekt ist.
+Offener Punkt:: Die Fully-Dressed-Use-Cases geben eine gute Struktur vor, sie fällt aber jedes Mal leicht unterschiedlich aus. Eine feste Ordner- und Dateistruktur mit Templates wäre zu groß für diesen Contract. Ein Skill wäre möglich, steht aber gerade nicht an.
+Entschieden:: Das Entity Model bleibt „nach Bedarf“, denn nicht jedes Problem braucht eines.
+
+== 2. Anforderungsermittlung
+
+`requirements-discovery` -- Anforderungen -- Wie wir Anforderungen klären, bevor wir Specs schreiben
+
+Ziel:: Das LLM fragt den Menschen vor der Maschine nach offenen Punkten, bis es denkt, dass es alles verstanden hat. Dazu gehört, dass es zuerst intensiv über die Anforderungen nachdenkt.
+Sinn und Zweck:: Ohne diesen Contract fragen LLMs selten nach.
+Qualitätskriterien:: Meist zeigen schon die Rückfragen, ob der Contract gut läuft: Es kommen unerwartete Fragen zu Aspekten, über die der Mensch selbst nicht nachgedacht hatte.
+
+== 3. Architekturdokumentation
+
+`architecture-documentation` -- Architektur -- Wie wir Architektur mit Diagrammen, ADRs und Entscheidungsbewertung dokumentieren
+
+Ziel:: Eine qualitätsorientierte Architektur mit fundierten Entscheidungen erstellen.
+Sinn und Zweck:: Ohne diesen Contract arbeiten LLMs meist nicht mit einer Architektur. Viele arbeiten nur mit einem Technology Stack, und das ist für eine gescheite Architektur und Softwareentwicklung zu wenig. arc42 eignet sich hier sehr gut, weil die LLMs es kennen und damit immer wieder die gleiche Struktur aufbauen. Die Architektur ist quasi das Dashboard für den Software Engineer.
+Qualitätskriterien:: Alle wichtigen Entscheidungen und Risiken sind drin, und nichts, was keiner braucht. Die Architektur ist widerspruchsfrei. Weil sie das Dashboard für den Software Engineer ist, braucht sie eine gute Visualisierung. Das sind die Sichten, die arc42 vorgibt. Eine Bausteinsicht mit Drilldown zum Beispiel gibt dem Menschen die Übersicht: Was sind die kritischen Elemente, und wie werden sie umgesetzt?
+
+== 4. Querschnittliche Konzepte
+
+`crosscutting-concepts` -- Architektur -- Basis-Konzepte für arc42 Kapitel 8, die jedes System dokumentiert: Domain Model, Threat Model, Security, Test, Observability, Error Handling
+
+Ziel:: Das ganze System ist nicht nur ein Proof of Concept, sondern auch betreibbar. Dafür achtet das LLM vor allem auf die Security und auf andere Qualitätsaspekte.
+Sinn und Zweck:: Querschnittliche Konzepte sind wichtig, aber es gibt viel zu viele. Deswegen ist ihre Auflistung irgendwann aus arc42 herausgefallen. Manche sind trotzdem wichtiger als andere. Der Contract zählt sie auf, damit sie berücksichtigt werden.
+Qualitätskriterien:: Ob ein System wirklich betreibbar ist, erkennt man erst im Betrieb. Die Dokumentation kann aber schon gute Hinweise darauf geben, wenn sich jemand Gedanken zur Betreibbarkeit gemacht hat. Ein überzeugender Text allein reicht nicht: Ein Konzept ist gut, wenn man es am System nachprüfen kann, zum Beispiel an einem Test für die Wiederherstellung.
+
+== 5. Schichtgrenzen
+
+`layer-boundaries` -- Architektur -- Wie wir Grenzen zwischen Schichten handhaben
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 6. Backlog-Verwaltung
+
+`backlog-management` -- Entwicklung -- Wie wir Implementierungsaufgaben erstellen und priorisieren
+
+Ziel:: Die Arbeit liegt in Stücken bereit, die ein LLM einzeln und in der richtigen Reihenfolge abarbeiten kann. Der Mensch sieht, was zuerst kommt und was bewusst nicht gebaut wird.
+Sinn und Zweck:: Ohne Backlog baut ein LLM gern alles auf einmal. Außerdem vergisst es zwischen zwei Sessions alles, die Issues sind also sein Gedächtnis. Der Backlog ist für beide da: Der Mensch steuert damit, das LLM arbeitet ihn ab.
+Qualitätskriterien:: Ein Issue ist gut, wenn ein LLM es in einer frischen Session umsetzen kann, ohne den bisherigen Chat zu kennen. Dafür nennt es den Nutzen, den Use Case, die Akzeptanzkriterien und die Abhängigkeiten. Zurück geht alles wie „Backend implementieren“: kein Nutzen, kein Ende, nicht prüfbar.
+
+== 7. Vertikale Schnitte
+
+`vertical-slicing` -- Entwicklung -- Wie wir das erste Inkrement bauen und das System in dünnen End-to-End-Scheiben wachsen lassen
+
+Ziel:: Nach jedem Schritt gibt es etwas, das läuft und das ein Mensch ausprobieren kann. Fehler in Architektur und Verständnis zeigen sich früh, solange sie billig sind.
+Sinn und Zweck:: Ein LLM schreibt schnell sehr viel Code und schneidet gern nach Technik: erst Datenbank, dann Backend, dann Oberfläche. Dann ist lange nichts benutzbar, am Ende passt oft nichts zusammen, und der Mensch steht vor einem Berg, den er nicht mehr prüfen kann. Dünne Scheiben halten die Menge klein und holen nach jeder das Urteil des Menschen ein.
+Qualitätskriterien:: Eine Scheibe ist gut, wenn man ihren Nutzen in einem Satz sagen und in einer Minute vorführen kann. Zu dick ist sie, wenn der Satz ein „und“ braucht. Gar keine ist sie, wenn es nichts vorzuführen gibt, zum Beispiel „Datenbankschema angelegt“.
+
+== 8. Nächstes Feature
+
+`implement-next` -- Entwicklung -- Der Implementierungs-Loop für jedes Issue
+
+Ziel:: Jedes Issue endet in einem Zustand, den ein Mensch guten Gewissens mergen kann: Code, Tests und Dokumentation passen zusammen.
+Sinn und Zweck:: Ein LLM hält „der Code läuft“ gern für „fertig“. In unserem Benchmark hatten fünf Läufe zwischen 78 und 165 Tests, aber kein einziger sicherte die Gewichtung einer Berechnung ab. Und 15 von 15 geprüften Aussagen in der Dokumentation passten nicht mehr zum Code. Viele Tests und viel Dokumentation sind also kein Beweis.
+Qualitätskriterien:: Am Pull Request sieht man, welcher Test welchen Use Case absichert. Er nennt für jede Auswirkung das Risiko des Mergens: One-Way oder Two-Way Door, was ein Revert zurücklassen würde und den Blast Radius. Und er sagt, was niemand geprüft hat. Ein Pull Request, der nichts Ungeprüftes nennt, ist verdächtig.
+
+== 9. Refactoring
+
+`refactoring` -- Entwicklung -- Wie wir Refactorings sicher identifizieren und durchführen
+
+Ziel:: Der Code lässt sich danach leichter ändern, und das Programm tut genau dasselbe wie vorher.
+Sinn und Zweck:: Bittet man ein LLM aufzuräumen, fasst es gern alles auf einmal an: umbenennen, umbauen, nebenbei ein paar Fehler beheben und Funktionen ergänzen. Danach weiß niemand mehr, welche Änderung was bewirkt hat. Der Contract zwingt es, vorher zu sagen, was genau stinkt, und nur das zu beheben.
+Qualitätskriterien:: Ein Refactoring hat sich gelohnt, wenn der vorher benannte Code Smell weg ist und die nächste Änderung dadurch kleiner wird. Rückgängig macht man es, wenn niemand den Smell nennen kann oder sich das Verhalten geändert hat.
+
+== 10. Code-Qualität
+
+`code-quality` -- Entwicklung -- Coding-Konventionen und Design-Prinzipien
+
+Ziel:: Jemand, der die Architektur kennt, findet sich im Code sofort zurecht und kann ihn an einer Stelle ändern, ohne anderswo etwas kaputt zu machen.
+Sinn und Zweck:: Ein LLM schreibt Code, der funktioniert, aber es erfindet Namen und kopiert Logik. Heißt dasselbe Ding in der Spezifikation „Kunde“ und im Code mal „User“, mal „Account“, verliert der Mensch den Faden, und das LLM in der nächsten Session auch. Die gemeinsamen Begriffe sind deshalb der wichtigste Punkt des Contracts.
+Qualitätskriterien:: Jeder Baustein der Architektur ist im Code wiederzufinden, unter demselben Namen. Der Code verwendet die Begriffe der Spezifikation, und jede Geschäftsregel steht an genau einer Stelle. Nicht durchgehen darf eine Abstraktion, für die es heute nur einen einzigen Anwendungsfall und keinen Grund gibt.
+
+== 11. Qualitätsprüfung
+
+`quality-review` -- Qualität -- Wie wir Code reviewen und Sicherheitsprobleme prüfen
+
+Ziel:: Jemand, der die Arbeit nicht gemacht hat, hat gezielt nach Fehlern gesucht: im Code, in der Sicherheit und in der Architektur. Was er gefunden hat, ist behoben oder bewusst akzeptiert.
+Sinn und Zweck:: Wer etwas gebaut hat, liest beim Prüfen, was er gemeint hat, nicht was dasteht. Das gilt für LLMs genauso. Beim Skill `cinematic-deck` hat das Review durch CodeRabbit echte Fehler gefunden, die das LLM in seinem eigenen Code übersehen hatte. Beim Menschen bleibt die Abwägung: Welches Risiko tragen wir, welcher Befund ist egal?
+Qualitätskriterien:: Ein guter Befund nennt die Stelle und einen konkreten Fall, in dem etwas schiefgeht. Lärm sind Geschmacksfragen, Vermutungen ohne Beispiel und lange Listen ohne Rangfolge. Ein Review ohne Befund ist nur dann etwas wert, wenn es sagt, was geprüft wurde.
+
+== 12. Retro
+
+`retro` -- Qualität -- Wie wir aus einem Pull Request lernen, damit dieselbe Korrektur nicht zweimal nötig ist
+
+Ziel:: Denselben Fehler korrigiert der Mensch nur einmal. Danach verhindert ihn das Projekt selbst, nicht die Aufmerksamkeit des Menschen.
+Sinn und Zweck:: Ein LLM lernt aus einer Korrektur nichts für die nächste Session. Es entschuldigt sich, behebt die eine Stelle und macht den Fehler morgen wieder. Oder es schreibt eine weitere Regel in die `CLAUDE.md`, bis sie zu lang ist, um noch zu wirken. Der Contract sucht deshalb zuerst nach einem Test oder einem Design, das den Fehler unmöglich macht, und erst zuletzt nach einer Anweisung.
+Qualitätskriterien:: Eine Retro hat etwas gebracht, wenn eine neue Sicherung beim alten Code nachweislich anschlägt. In unserem Test gelang dieser Nachweis in 6 von 6 Läufen, nur mit den Anchors in 2 von 6. „Nichts geändert“ ist auch ein gutes Ergebnis. Pflichtübung ist sie, wenn am Ende nur gute Vorsätze stehen.
+
+== 13. Docs-as-Code
+
+`documentation-style` -- Dokumentation -- Wie wir Dokumentation schreiben und bauen
+
+Ziel:: Dokumentation entsteht mit einem erprobten Docs-as-Code-Stack: eine Quelle, aus der alle Ausgaben immer gleich erzeugt werden.
+Sinn und Zweck:: Ohne diesen Contract baut sich das LLM seinen Weg selbst. Schon zu oft hat es Dokumentation zum Beispiel als HTML geschrieben und das Menü immer wieder auf jede neue Seite kopiert. Auch die PDF-Erzeugung hat es immer wieder anders umgesetzt.
+Qualitätskriterien:: Gute Dokumentation stimmt mit der Realität überein. Deshalb muss sie regelmäßig auf Documentation Drift geprüft werden. Sie ist gut lesbar und auf ihre Zielgruppe ausgerichtet. Jemand hat das gebaute Ergebnis angesehen, nicht nur die Quelle. Was nicht sauber baut, geht zurück.
+
+== 14. Sokratische Code-Theorie-Rekonstruktion
+
+`socratic-code-theory-recovery` -- Dokumentation -- Die 'Theorie' eines Programms aus dem Quellcode durch rekursive Fragenverfeinerung rekonstruieren
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 15. Dokumentations-Verifikation
+
+`documentation-verification` -- Dokumentation -- Dokumentierte Aussagen gegen den Code prüfen, nie den Code gegen das Dokument
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 16. LLM-Wiki-Dokumentation
+
+`llm-wiki-documentation` -- Dokumentation -- Karpathy's LLM Wiki als Projektdokumentation: arc42-Seiten, belegte Aussagen, Änderungen nur per Review
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 17. Second-Brain-Pflege
+
+`second-brain-maintenance` -- Wissensmanagement -- Ein Second Brain im aktuellen Ordner nach BASB, PARA und LLM Wiki, mit Regeln, wo die Methoden sich widersprechen
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 18. Knappe Antwort (TLDR)
+
+`concise-response` -- Kommunikation -- Wie Antworten für Kürze strukturiert sein sollen
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 19. Einfache Erklärung (ELI5)
+
+`simple-explanation` -- Kommunikation -- Wie man komplexe Konzepte einfach erklärt
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 20. Erklären und Lehren
+
+`explaining-teaching` -- Kommunikation -- Wie man ein Thema lehrt, bis das Verständnis geprüft ist — nicht nur erklärt
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 21. Schreibstil
+
+`writing-style` -- Kommunikation -- Wie wir technische Texte schreiben — Sprache, Ton und Struktur
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 22. TDD, Hamburg Style
+
+`tdd-hamburg-style` -- Entwicklung -- Design-geführtes TDD-Rezept nach Ralf Westphal — die Lücke zwischen Anforderungen und Logik vor dem Codieren schließen, dann an Servicegrenzen mit minimalem Mocking testen
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 23. Strategische Architekturanalyse
+
+`strategic-architecture-analysis` -- Architektur -- Wie wir Architektur strategisch analysieren — Evolution kartieren, Komplexität einordnen, den Optionsraum erkunden und Tradeoffs abwägen
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 24. Präsentation planen
+
+`presentation-planning` -- Kommunikation -- Wie man eine Präsentation um ein Publikum und eine Kernbotschaft plant
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 25. Cinematic Deck
+
+`cinematic-deck` -- Kommunikation -- Wie wir einen Vortrag als Film bauen, den die vortragende Person steuert: jede Slide eine 3D-Szene, jeder Schritt ein Beat
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
