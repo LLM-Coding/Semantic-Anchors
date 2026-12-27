@@ -37,6 +37,7 @@ Was im Interview auffällt, aber nicht ins Interview gehört.
 * [ ] *Qualitätsprüfung:* Belege verlangen: „Jeder Befund nennt Stelle und Fehlerfall, die schwersten zuerst.“
 * [ ] *Retro:* Das LLM kann „wiederkehrend“ nicht erkennen, denn es blickt nur auf die aktuelle Session. Eine kurze Liste der bisherigen Ursachen im Repository verlangen. Steht eine schon darauf, ist eine Sicherung fällig.
 * [ ] *Retro:* „Sicherungen entfernen, die nichts mehr fangen“ ist gefährlich, denn ein Test, der nie anschlägt, kann genau richtig wirken. Ersetzen durch: „Sicherungen entfernen, wenn der Fehler nicht mehr auftreten kann.“
+* [ ] *Docs-as-Code:* Der Contract nennt den Stack, schließt den Eigenbau aber nicht aus. Ergänzen: „Kein HTML von Hand und keine eigenen Skripte für Menü oder PDF, beides erzeugt docToolchain.“ Vorher testen.
 
 == 1. Spezifikation
 
@@ -140,8 +141,8 @@ Qualitätskriterien:: Eine Retro hat etwas gebracht, wenn eine neue Sicherung be
 
 `documentation-style` -- Dokumentation -- Wie wir Dokumentation schreiben und bauen
 
-Ziel:: _offen_
-Sinn und Zweck:: _offen_
+Ziel:: Dokumentation entsteht mit einem erprobten Docs-as-Code-Stack.
+Sinn und Zweck:: Ohne diesen Contract baut sich das LLM seinen Weg selbst. Schon zu oft hat es Dokumentation zum Beispiel als HTML geschrieben und das Menü immer wieder auf jede neue Seite kopiert. Auch die PDF-Erzeugung hat es immer wieder anders umgesetzt.
 Qualitätskriterien:: _offen_
 
 == 14. Sokratische Code-Theorie-Rekonstruktion
