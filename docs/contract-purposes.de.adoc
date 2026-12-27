@@ -17,8 +17,8 @@ Qualitätskriterien:: Woran man erkennt, dass ein Ergebnis nach diesem Contract 
 `specification` -- Anforderungen -- Was wir meinen, wenn wir 'Spec' sagen
 
 Ziel:: Einheitliche Spezifikationen, in denen sich jemand in einem Projekt immer wiederfindet und die nichts vergessen.
-Sinn und Zweck:: Ohne den Contract fehlten in Spezifikationen teilweise wichtige Teile, zum Beispiel ein Entity-Relationship-Modell oder die Akzeptanzkriterien. Stehen die Akzeptanzkriterien in Gherkin, sind sie zugleich Vorgaben für Behavior-Driven Development: Geht das LLM in die Umsetzung, kann es gleich diese Tests umsetzen und schreibt nicht erst Code und dann die Tests. Dass das wichtig ist, haben wir über Jahrzehnte im Software Development Lifecycle gelernt.
-Qualitätskriterien:: _offen_
+Sinn und Zweck:: Ohne den Contract fehlten in Spezifikationen teilweise wichtige Teile, zum Beispiel ein Entity-Relationship-Modell oder die Akzeptanzkriterien. Stehen die Akzeptanzkriterien in Gherkin, sind sie zugleich Vorgaben für Behavior-Driven Development: Geht das LLM in die Umsetzung, kann es gleich diese Tests umsetzen und schreibt nicht erst Code und dann die Tests. Dass das wichtig ist, haben wir über Jahrzehnte im Software Development Lifecycle gelernt. Zurechtfinden soll sich in der Spezifikation vor allem das LLM.
+Qualitätskriterien:: Dass etwas fehlt, zeigt sich eigentlich erst später: wenn die Umsetzung nicht korrekt ist. _Kriterien, die vorher greifen: offen._
 
 == 2. Anforderungsermittlung
 
