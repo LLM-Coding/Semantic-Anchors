@@ -4,7 +4,7 @@
 
 Dieses Dokument hält fest, wozu es jeden Semantic Contract gibt. Die Antworten stammen aus einem Interview mit dem Maintainer. Später sollen sie auf die Seiten der Contracts.
 
-*Stand:* 9 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
+*Stand:* 10 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
 
 Jeder Contract bekommt drei Angaben:
 
@@ -32,6 +32,9 @@ Was im Interview auffällt, aber nicht ins Interview gehört.
 * [ ] *Code-Qualität:* SOLID lädt zu mehr Interfaces und Klassen ein, KISS zu weniger. Festlegen, dass im Zweifel KISS gewinnt, und YAGNI ergänzen. Vorher testen, ob der Zusatz am Ergebnis etwas ändert.
 * [ ] *Code-Qualität:* Ergänzen: „DRY gilt für Wissen, nicht für zufällig gleichen Code.“ Vorher testen.
 * [ ] *Code-Qualität:* Der Contract verlangt gleiche Begriffe, aber keine gleiche Struktur. Ergänzen: Die Struktur des Codes folgt den Bausteinen der Architektur.
+* [ ] *Qualitätsprüfung:* „OWASP Top 10“ ohne Jahr ist mehrdeutig, A03 meint 2021 Injection und 2025 die Software-Lieferkette. Die Ausgabe nennen. Vorher testen, ob die Modelle die Ausgabe 2025 kennen.
+* [ ] *Qualitätsprüfung:* Festlegen, wann welches Review dran ist: Code-Review bei jedem Pull Request, Security-Review, wenn Eingaben, Rechte oder Abhängigkeiten betroffen sind, Architektur-Review, wenn sich die Architektur ändert.
+* [ ] *Qualitätsprüfung:* Belege verlangen: „Jeder Befund nennt Stelle und Fehlerfall, die schwersten zuerst.“
 
 == 1. Spezifikation
 
@@ -119,9 +122,9 @@ Qualitätskriterien:: Jeder Baustein der Architektur ist im Code wiederzufinden,
 
 `quality-review` -- Qualität -- Wie wir Code reviewen und Sicherheitsprobleme prüfen
 
-Ziel:: _offen_
-Sinn und Zweck:: _offen_
-Qualitätskriterien:: _offen_
+Ziel:: Jemand, der die Arbeit nicht gemacht hat, hat gezielt nach Fehlern gesucht: im Code, in der Sicherheit und in der Architektur. Was er gefunden hat, ist behoben oder bewusst akzeptiert.
+Sinn und Zweck:: Wer etwas gebaut hat, liest beim Prüfen, was er gemeint hat, nicht was dasteht. Das gilt für LLMs genauso. Beim Skill `cinematic-deck` hat das Review durch CodeRabbit echte Fehler gefunden, die das LLM in seinem eigenen Code übersehen hatte. Beim Menschen bleibt die Abwägung: Welches Risiko tragen wir, welcher Befund ist egal?
+Qualitätskriterien:: Ein guter Befund nennt die Stelle und einen konkreten Fall, in dem etwas schiefgeht. Lärm sind Geschmacksfragen, Vermutungen ohne Beispiel und lange Listen ohne Rangfolge. Ein Review ohne Befund ist nur dann etwas wert, wenn es sagt, was geprüft wurde.
 
 == 12. Retro
 
