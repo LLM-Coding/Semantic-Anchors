@@ -4,7 +4,7 @@
 
 Dieses Dokument hält fest, wozu es jeden Semantic Contract gibt. Die Antworten stammen aus einem Interview mit dem Maintainer. Später sollen sie auf die Seiten der Contracts.
 
-*Stand:* 6 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
+*Stand:* 7 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
 
 Jeder Contract bekommt drei Angaben:
 
@@ -25,6 +25,8 @@ Was im Interview auffällt, aber nicht ins Interview gehört.
 * [ ] *Backlog-Verwaltung:* „Backlog regelmäßig groomen“ sagt einem LLM nichts, denn es hat keinen Kalender. Durch einen Auslöser ersetzen, zum Beispiel „nach jedem abgeschlossenen EPIC“.
 * [ ] *Backlog-Verwaltung:* Von jedem Issue den Verweis auf Use Case und Akzeptanzkriterien verlangen. Ohne ihn fehlt die Brücke zur Spezifikation.
 * [ ] *Vertikale Schnitte:* Ein Spike ist im Contract „zeitlich begrenzt“, aber ein LLM hat kein Zeitgefühl. Ersetzen durch: „Ein Spike beantwortet genau eine Frage und endet mit der Antwort.“
+* [ ] *Nächstes Feature:* Der Contract beschreibt eine Schrittfolge. Nach ADR-007 gehört sie in einen Skill. Im Contract bleiben die Regeln, darunter das Merge-Risiko im Pull Request und „Das Dokument korrigieren, nie den Code“.
+* [ ] *Nächstes Feature:* Einen Pull Request pro Scheibe verlangen statt einen pro EPIC. Sonst widerspricht der Contract den Vertikalen Schnitten, bei denen der Mensch nach jeder Scheibe urteilt.
 
 == 1. Spezifikation
 
@@ -88,9 +90,9 @@ Qualitätskriterien:: Eine Scheibe ist gut, wenn man ihren Nutzen in einem Satz 
 
 `implement-next` -- Entwicklung -- Der Implementierungs-Loop für jedes Issue
 
-Ziel:: _offen_
-Sinn und Zweck:: _offen_
-Qualitätskriterien:: _offen_
+Ziel:: Jedes Issue endet in einem Zustand, den ein Mensch guten Gewissens mergen kann: Code, Tests und Dokumentation passen zusammen.
+Sinn und Zweck:: Ein LLM hält „der Code läuft“ gern für „fertig“. In unserem Benchmark hatten fünf Läufe zwischen 78 und 165 Tests, aber kein einziger sicherte die Gewichtung einer Berechnung ab. Und 15 von 15 geprüften Aussagen in der Dokumentation passten nicht mehr zum Code. Viele Tests und viel Dokumentation sind also kein Beweis.
+Qualitätskriterien:: Am Pull Request sieht man, welcher Test welchen Use Case absichert. Er nennt für jede Auswirkung das Risiko des Mergens: One-Way oder Two-Way Door, was ein Revert zurücklassen würde und den Blast Radius. Und er sagt, was niemand geprüft hat. Ein Pull Request, der nichts Ungeprüftes nennt, ist verdächtig.
 
 == 9. Refactoring
 
