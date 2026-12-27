@@ -1,0 +1,213 @@
+= Ziel, Zweck und Qualitätskriterien der Semantic Contracts
+:toc:
+:toclevels: 1
+
+Dieses Dokument hält fest, wozu es jeden Semantic Contract gibt. Die Antworten stammen aus einem Interview mit dem Maintainer. Später sollen sie auf die Seiten der Contracts.
+
+*Stand:* 0 von 25 Contracts besprochen. Ein Feld mit _offen_ ist noch nicht beantwortet.
+
+Jeder Contract bekommt drei Angaben:
+
+Ziel:: Was am Ergebnis anders ist, wenn der Contract wirkt.
+Sinn und Zweck:: Welches Problem ihn nötig gemacht hat und wem er hilft.
+Qualitätskriterien:: Woran man erkennt, dass ein Ergebnis nach diesem Contract gut ist.
+
+== 1. Spezifikation
+
+`specification` -- Anforderungen -- Was wir meinen, wenn wir 'Spec' sagen
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 2. Anforderungsermittlung
+
+`requirements-discovery` -- Anforderungen -- Wie wir Anforderungen klären, bevor wir Specs schreiben
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 3. Architekturdokumentation
+
+`architecture-documentation` -- Architektur -- Wie wir Architektur mit Diagrammen, ADRs und Entscheidungsbewertung dokumentieren
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 4. Querschnittliche Konzepte
+
+`crosscutting-concepts` -- Architektur -- Basis-Konzepte für arc42 Kapitel 8, die jedes System dokumentiert: Domain Model, Threat Model, Security, Test, Observability, Error Handling
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 5. Schichtgrenzen
+
+`layer-boundaries` -- Architektur -- Wie wir Grenzen zwischen Schichten handhaben
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 6. Backlog-Verwaltung
+
+`backlog-management` -- Entwicklung -- Wie wir Implementierungsaufgaben erstellen und priorisieren
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 7. Vertikale Schnitte
+
+`vertical-slicing` -- Entwicklung -- Wie wir das erste Inkrement bauen und das System in dünnen End-to-End-Scheiben wachsen lassen
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 8. Nächstes Feature
+
+`implement-next` -- Entwicklung -- Der Implementierungs-Loop für jedes Issue
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 9. Refactoring
+
+`refactoring` -- Entwicklung -- Wie wir Refactorings sicher identifizieren und durchführen
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 10. Code-Qualität
+
+`code-quality` -- Entwicklung -- Coding-Konventionen und Design-Prinzipien
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 11. Qualitätsprüfung
+
+`quality-review` -- Qualität -- Wie wir Code reviewen und Sicherheitsprobleme prüfen
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 12. Retro
+
+`retro` -- Qualität -- Wie wir aus einem Pull Request lernen, damit dieselbe Korrektur nicht zweimal nötig ist
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 13. Docs-as-Code
+
+`documentation-style` -- Dokumentation -- Wie wir Dokumentation schreiben und bauen
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 14. Sokratische Code-Theorie-Rekonstruktion
+
+`socratic-code-theory-recovery` -- Dokumentation -- Die 'Theorie' eines Programms aus dem Quellcode durch rekursive Fragenverfeinerung rekonstruieren
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 15. Dokumentations-Verifikation
+
+`documentation-verification` -- Dokumentation -- Dokumentierte Aussagen gegen den Code prüfen, nie den Code gegen das Dokument
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 16. LLM-Wiki-Dokumentation
+
+`llm-wiki-documentation` -- Dokumentation -- Karpathy's LLM Wiki als Projektdokumentation: arc42-Seiten, belegte Aussagen, Änderungen nur per Review
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 17. Second-Brain-Pflege
+
+`second-brain-maintenance` -- Wissensmanagement -- Ein Second Brain im aktuellen Ordner nach BASB, PARA und LLM Wiki, mit Regeln, wo die Methoden sich widersprechen
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 18. Knappe Antwort (TLDR)
+
+`concise-response` -- Kommunikation -- Wie Antworten für Kürze strukturiert sein sollen
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 19. Einfache Erklärung (ELI5)
+
+`simple-explanation` -- Kommunikation -- Wie man komplexe Konzepte einfach erklärt
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 20. Erklären und Lehren
+
+`explaining-teaching` -- Kommunikation -- Wie man ein Thema lehrt, bis das Verständnis geprüft ist — nicht nur erklärt
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 21. Schreibstil
+
+`writing-style` -- Kommunikation -- Wie wir technische Texte schreiben — Sprache, Ton und Struktur
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 22. TDD, Hamburg Style
+
+`tdd-hamburg-style` -- Entwicklung -- Design-geführtes TDD-Rezept nach Ralf Westphal — die Lücke zwischen Anforderungen und Logik vor dem Codieren schließen, dann an Servicegrenzen mit minimalem Mocking testen
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 23. Strategische Architekturanalyse
+
+`strategic-architecture-analysis` -- Architektur -- Wie wir Architektur strategisch analysieren — Evolution kartieren, Komplexität einordnen, den Optionsraum erkunden und Tradeoffs abwägen
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 24. Präsentation planen
+
+`presentation-planning` -- Kommunikation -- Wie man eine Präsentation um ein Publikum und eine Kernbotschaft plant
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
+
+== 25. Cinematic Deck
+
+`cinematic-deck` -- Kommunikation -- Wie wir einen Vortrag als Film bauen, den die vortragende Person steuert: jede Slide eine 3D-Szene, jeder Schritt ein Beat
+
+Ziel:: _offen_
+Sinn und Zweck:: _offen_
+Qualitätskriterien:: _offen_
