@@ -4,7 +4,7 @@
 
 Dieses Dokument hält fest, wozu es jeden Semantic Contract gibt. Die Antworten stammen aus einem Interview mit dem Maintainer. Später sollen sie auf die Seiten der Contracts.
 
-*Stand:* 1 von 25 Contracts besprochen. Ein Feld mit _offen_ ist noch nicht beantwortet.
+*Stand:* 2 von 25 Contracts besprochen. Ein Feld mit _offen_ ist noch nicht beantwortet.
 
 Jeder Contract bekommt drei Angaben:
 
@@ -18,6 +18,7 @@ Was im Interview auffällt, aber nicht ins Interview gehört.
 
 * [ ] *Spezifikation:* Der Contract nennt nur fünf Abschnitte eines Use Case. Der Anchor zu den Cockburn Use Cases führt zusätzlich _Stakeholders & Interests_, _Preconditions_ und _Technology & Data Variations_ auf. Die ersten beiden ergänzen, beim dritten entscheiden, ob er hineingehört.
 * [ ] *Spezifikation:* Alle Abschnitte in fester Reihenfolge nennen und testen, ob die Struktur der Use Cases dann von Lauf zu Lauf gleich bleibt.
+* [ ] *Anforderungsermittlung:* Das LLM soll zuerst intensiv über die Anforderungen nachdenken. Der Contract sagt das bisher nicht. Einen Satz dazu ergänzen und testen, ob dann mehr unerwartete Fragen kommen.
 
 == 1. Spezifikation
 
@@ -33,9 +34,9 @@ Entschieden:: Das Entity Model bleibt „nach Bedarf“, denn nicht jedes Proble
 
 `requirements-discovery` -- Anforderungen -- Wie wir Anforderungen klären, bevor wir Specs schreiben
 
-Ziel:: _offen_
-Sinn und Zweck:: _offen_
-Qualitätskriterien:: _offen_
+Ziel:: Das LLM fragt den Menschen vor der Maschine nach offenen Punkten, bis es denkt, dass es alles verstanden hat. Dazu gehört, dass es zuerst intensiv über die Anforderungen nachdenkt.
+Sinn und Zweck:: Ohne diesen Contract fragen LLMs selten nach.
+Qualitätskriterien:: Meist zeigen schon die Rückfragen, ob der Contract gut läuft: Es kommen unerwartete Fragen zu Aspekten, über die der Mensch selbst nicht nachgedacht hatte.
 
 == 3. Architekturdokumentation
 
