@@ -22,8 +22,8 @@ Was im Interview auffällt, aber nicht ins Interview gehört.
 * [ ] *Architekturdokumentation:* Die Architektur soll widerspruchsfrei sein. Der Contract verlangt das nicht, die Regeln dafür stehen nur im Skill `arc42-documentation`. Entscheiden, ob ein Satz dazu in den Contract gehört.
 * [ ] *Querschnittliche Konzepte:* Vor der Veröffentlichung belegen, wann und warum die Auflistung der Konzepte aus arc42 herausgefallen ist. Eine erste Suche fand dazu keine Quelle.
 * [ ] *Spezifikation, Architekturdokumentation, Querschnittliche Konzepte:* Die Contract-Texte mit den Qualitätskriterien abgleichen. Freigabe durch den Menschen, Beschränkung auf das Wichtige und Nachprüfbarkeit am System stehen bisher in keinem der drei.
-* [ ] *Backlog-Pflege:* „Backlog regelmäßig groomen“ sagt einem LLM nichts, denn es hat keinen Kalender. Durch einen Auslöser ersetzen, zum Beispiel „nach jedem abgeschlossenen EPIC“.
-* [ ] *Backlog-Pflege:* Von jedem Issue den Verweis auf Use Case und Akzeptanzkriterien verlangen. Ohne ihn fehlt die Brücke zur Spezifikation.
+* [ ] *Backlog-Verwaltung:* „Backlog regelmäßig groomen“ sagt einem LLM nichts, denn es hat keinen Kalender. Durch einen Auslöser ersetzen, zum Beispiel „nach jedem abgeschlossenen EPIC“.
+* [ ] *Backlog-Verwaltung:* Von jedem Issue den Verweis auf Use Case und Akzeptanzkriterien verlangen. Ohne ihn fehlt die Brücke zur Spezifikation.
 
 == 1. Spezifikation
 
