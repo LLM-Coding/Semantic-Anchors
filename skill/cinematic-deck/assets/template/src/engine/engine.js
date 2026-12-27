@@ -32,6 +32,7 @@ export function start(deck) {
   let grabbed = null // { at, value } once the speaker has moved the handle of that beat
   const held = () => (grabbed?.at === here() ? grabbed.value : null)
   let dirty = true
+  let shownFor = null // the beat whose handle is on screen
   let dragging = null // the beat whose handle is being pulled
   const spot = new THREE.Vector3() // reused for every projection
 
@@ -158,7 +159,7 @@ export function start(deck) {
     stages[slide] = null // first of all, whatever was thrown
     for (const label of labels) label.el?.remove()
     console.error(`Slide ${slide + 1} failed; its title is shown instead.`, error)
-    report(`slide ${slide + 1} failed: ${String(error?.message ?? error)}`)
+    report(`slide ${slide + 1} failed: ${describe(error)}`)
   }
 
   function report(text) {
@@ -178,6 +179,7 @@ export function start(deck) {
     write(def, stage)
     for (const s of stages) if (s) for (const l of s.labels) l.el.hidden = true
     $('handle').hidden = true
+    shownFor = null
     if (!stage) return
     try {
       const ctx = momentWithHandle(now.slide, now.beat, now.t, held())
@@ -259,6 +261,7 @@ export function start(deck) {
       if (!at) return
       const el = $('handle')
       el.hidden = false
+      shownFor = here()
       $('handle-text').textContent = handle.text?.(ctx.handle) ?? 'drag'
       el.setAttribute('aria-label', handle.label)
       el.setAttribute('aria-valuenow', Math.round(ctx.handle * 100))
@@ -292,7 +295,7 @@ export function start(deck) {
     draw()
   }
   grip.addEventListener('pointerdown', (e) => {
-    dragging = here()
+    dragging = shownFor // what was clicked, even if a key has already gone on
     grip.setPointerCapture(e.pointerId)
   })
   grip.addEventListener('pointermove', (e) => {
@@ -420,6 +423,15 @@ export function start(deck) {
 }
 
 // ------------------------------------------------------------------ helpers
+
+/** Any thrown value as text. Nothing that a scene throws may stop the other scenes. */
+function describe(error) {
+  try {
+    return String(error?.message ?? error)
+  } catch {
+    return 'an error that cannot be shown as text'
+  }
+}
 
 /** The bounding box of the visible parts with these names. */
 function measure(stage, names) {
