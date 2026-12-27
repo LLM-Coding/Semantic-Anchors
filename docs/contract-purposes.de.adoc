@@ -4,7 +4,7 @@
 
 Dieses Dokument hält fest, wozu es jeden Semantic Contract gibt. Die Antworten stammen aus einem Interview mit dem Maintainer. Später sollen sie auf die Seiten der Contracts.
 
-*Stand:* 8 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
+*Stand:* 9 von 25 Contracts besprochen, Nummer 5 ist zurückgestellt. Ein Feld mit _offen_ ist noch nicht beantwortet.
 
 Jeder Contract bekommt drei Angaben:
 
@@ -29,6 +29,9 @@ Was im Interview auffällt, aber nicht ins Interview gehört.
 * [ ] *Nächstes Feature:* Einen Pull Request pro Scheibe verlangen statt einen pro EPIC. Sonst widerspricht der Contract den Vertikalen Schnitten, bei denen der Mensch nach jeder Scheibe urteilt.
 * [ ] *Refactoring:* Der Contract verlangt nur, dass die Testsuite grün bleibt. Ein LLM kann dafür einfach die Tests anpassen. Ergänzen: „Ein Refactoring ändert keine Erwartung in einem Test.“
 * [ ] *Refactoring:* Bei ungetestetem Code sagt eine grüne Testsuite nichts. Ergänzen: Zuerst das heutige Verhalten mit Tests festhalten, erst danach umbauen.
+* [ ] *Code-Qualität:* SOLID lädt zu mehr Interfaces und Klassen ein, KISS zu weniger. Festlegen, dass im Zweifel KISS gewinnt, und YAGNI ergänzen. Vorher testen, ob der Zusatz am Ergebnis etwas ändert.
+* [ ] *Code-Qualität:* Ergänzen: „DRY gilt für Wissen, nicht für zufällig gleichen Code.“ Vorher testen.
+* [ ] *Code-Qualität:* Der Contract verlangt gleiche Begriffe, aber keine gleiche Struktur. Ergänzen: Die Struktur des Codes folgt den Bausteinen der Architektur.
 
 == 1. Spezifikation
 
@@ -108,9 +111,9 @@ Qualitätskriterien:: Ein Refactoring hat sich gelohnt, wenn der vorher benannte
 
 `code-quality` -- Entwicklung -- Coding-Konventionen und Design-Prinzipien
 
-Ziel:: _offen_
-Sinn und Zweck:: _offen_
-Qualitätskriterien:: _offen_
+Ziel:: Jemand, der die Architektur kennt, findet sich im Code sofort zurecht und kann ihn an einer Stelle ändern, ohne anderswo etwas kaputt zu machen.
+Sinn und Zweck:: Ein LLM schreibt Code, der funktioniert, aber es erfindet Namen und kopiert Logik. Heißt dasselbe Ding in der Spezifikation „Kunde“ und im Code mal „User“, mal „Account“, verliert der Mensch den Faden, und das LLM in der nächsten Session auch. Die gemeinsamen Begriffe sind deshalb der wichtigste Punkt des Contracts.
+Qualitätskriterien:: Jeder Baustein der Architektur ist im Code wiederzufinden, unter demselben Namen. Der Code verwendet die Begriffe der Spezifikation, und jede Geschäftsregel steht an genau einer Stelle. Nicht durchgehen darf eine Abstraktion, für die es heute nur einen einzigen Anwendungsfall und keinen Grund gibt.
 
 == 11. Qualitätsprüfung
 
