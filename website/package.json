@@ -26,14 +26,14 @@
     "format:check": "prettier --check src/"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
-    "eslint": "^10.0.2",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "jsdom": "^28.1.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4.2.1",
     "vite": "^7.3.8",
     "vitest": "^4.1.12"
